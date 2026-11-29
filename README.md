@@ -1,3 +1,6 @@
+# DSP-2026
+Data Science Project 2026 - ISIC 2024 (Skin Cancer Detection)
+
 > **DSP-2026 fork**：本 repo 在原方案上做 benign 抽樣（BDS）研究，實驗結果與分析見 [RESULTS.md](RESULTS.md)。以下為原作者 README。
 
 # isic-2024
