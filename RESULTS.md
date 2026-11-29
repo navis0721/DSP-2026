@@ -253,7 +253,7 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 | `notebooks/top-model.kaggle-combo-check.ipynb` | 決定 Kaggle 版要用哪組設定 |
 | `notebooks/top-model.author-ablation.ipynb` | author 資料上的 ablation |
 | `notebooks/top-model.bds-failure-diagnostics.ipynb` | BDS 失敗原因診斷（`OOF_SOURCE` 開關） |
-| `notebooks/top-model.author-fixes.ipynb` | 三種修法（tabular-only 排序、機率抽樣 + IPW、病人上限）；以 headless 執行，notebook 未存輸出，log 數字見 §3.7 |
+| `notebooks/top-model.author-fixes.ipynb` | 三種修法（tabular-only 排序、機率抽樣 + IPW、病人上限） |
 | `notebooks/kaggle/` | Kaggle 提交用 notebook，以及產生它們的腳本 |
 | `notebooks/extract_latents_*.py`、`pretrain_old_data.py`、`train_competition.py` | 影像模型預訓練、latent 抽取 |
 | `data/artifacts/ablation_benign_sampling*.csv` | 每個 fold 的 ablation 結果（含完整 config JSON） |
