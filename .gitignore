@@ -176,3 +176,4 @@ notebooks/images/
 catboost_info/
 *.log
 notebooks/kaggle/submission.csv
+data/artifacts/author_fixes/*.parquet

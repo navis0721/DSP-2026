@@ -145,6 +145,41 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 - 預算加倍（2×）可以稀釋 risk 排序的傷害（`C_budget2x` −0.0008）。
 - 分群方式（tabular / 影像、不同 k、γ）對 A 組幾乎沒有影響，小預算下也一樣。
 
+### 3.7 author 資料：三種修法（`top-model.author-fixes.ipynb`）
+
+針對 §5 的診斷提出的三種修法，seed 1–9（45 folds），和 §3.1 同一份 CSV、同樣的 fold 切分。
+
+| 修法 | 設定 |
+|---|---|
+| 1. 改用 tabular-only OOF 分數排序 | `B_tab`、`B_tab_cap` |
+| 2. 依 risk 機率抽樣（p ∝ (1−λ)/N + λ·rank^α，λ=0.5、α=3），可選 1/p 加權 | `S_img`、`S_img_ipw` |
+| 3. 病人上限 2.0 | `B_cap`、`S_img_ipw_cap` |
+| 三者組合 | `S_tab_ipw_cap` |
+
+`risk_tab`：用去掉 18 個影像／舊資料特徵（`oof_*`、`old_set_*` 及衍生）後的 224 個特徵，以 5-fold CatBoost 產生的 OOF 分數。它本身是比影像 risk 更好的排序器（pAUC 0.171 vs 0.161），但和影像 risk 在良性上的 Spearman 只有 0.45，top-1% 良性重疊 18%。
+
+| 設定 | pAUC | vs random | 勝率 | p | 補回 B→random 差距 |
+|---|---|---|---|---|---|
+| baseline_imblearn | 0.18253 | +0.00011 | 0.56 | 0.70 | — |
+| **random** | **0.18242** | — | — | — | 100% |
+| S_img_ipw | 0.18210 | −0.00031 | 0.42 | 0.061 | 97% |
+| S_img | 0.18205 | −0.00037 | 0.44 | 0.12 | 96% |
+| S_tab_ipw_cap | 0.18186 | −0.00056 | 0.40 | 0.012 | 94% |
+| S_img_ipw_cap | 0.18179 | −0.00063 | 0.31 | 0.005 | 94% |
+| B_tab | 0.17998 | −0.00244 | 0.11 | <1e-5 | 75% |
+| B_tab_cap | 0.17897 | −0.00344 | 0.07 | <1e-5 | 65% |
+| B_cap | 0.17528 | −0.00714 | 0.13 | <1e-5 | 28% |
+| B_risk_only | 0.17255 | −0.00986 | 0.04 | <1e-5 | 0% |
+
+圖：`data/artifacts/author_fixes/fixes_vs_random.png`。
+
+**解讀**
+- **三種修法都能補回大部分損失，但沒有一種贏過 random。** 最好的 `S_img_ipw` 只是和 random 打平（p=0.06，方向仍是負的）。
+- **修法 1（換排序分數）補回 75%**：硬性只挑高風險良性時，換成非影像分數能大幅減輕傷害，支持 H1（「排序分數就是模型特徵」）。但剩下的 −0.0024 仍然非常顯著；`risk_tab` 也是模型可見特徵的函數，所以剩下的損失可以歸因於「依任何模型可見資訊截斷良性分布」。
+- **修法 2（機率抽樣）補回約 96%**：保證每個良性至少有一半的隨機抽樣機率後，結果幾乎回到 random。1/p 加權沒有額外幫助（`S_img` → `S_img_ipw` +0.00005）。換句話說，傾斜越少越好，極限就是 random。
+- **修法 3（病人上限）只在硬性選擇 + 影像 risk 時有幫助**（`B_cap` +0.0027 vs B）。搭配 `B_tab` 反而 −0.0010；搭配機率抽樣也 −0.0003，因為上限讓 1/p 權重變得極端（w_max ≈ 25，有效樣本數只剩 46%）。
+- 結論：在這個 pipeline 中，**往高風險傾斜的良性抽樣沒有任何形式是有益的**，各種修法只是讓它退回 random。
+
 ---
 
 ## 4. 良性異質性診斷
@@ -194,10 +229,12 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 
 **結論**：在這個 pipeline 中，良性樣本缺乏明顯的子群結構，所以「多樣性配額」沒有帶來好處；「挑高風險良性」則明顯有害。損失大約一半來自「排序分數本身是模型特徵」，另一半來自「低風險良性沒被涵蓋」；病人集中度會再放大損失。
 
-**下一步：在 author ablation 加入三種修法**
-1. **改用模型沒看過的分數排序**：例如只用 tabular 特徵訓練的 OOF 分數，或其他不在特徵集裡的分數。針對 H1。
-2. **依 risk 機率抽樣，並用 1/p 當 sample weight**：每個良性都有機會被抽到，權重再把分布拉回來。針對 H1′。
-3. **保留病人上限**，和上面兩種修法搭配。針對 H2。
+**三種修法的結果（§3.7）**：換成非影像排序分數補回 75% 的損失，機率抽樣補回約 96%，但沒有任何設定贏過 random；病人上限只在原始 B 有幫助。這確認了「排序分數是模型特徵」和「低風險良性沒被涵蓋」這兩個機制，也顯示往高風險傾斜的良性欠採樣在這個 pipeline 中沒有可利用的空間。
+
+**下一步（建議）**
+1. 停止在「選哪些良性」這個方向上繼續加變體；random（或 imblearn）作為最終設定。
+2. 若要做 WB360 重建的 ablation，在 sampler 加 `RISK_SOURCE` 開關（`img` / `tab_full` 訓練時才有的完整欄位 / `tab_mode` 該 MODE 可見的欄位），並同步用同一套欄位重算病人層級特徵（`*_patient_norm`、`of`、`*__cluster`）和 `cluster_labels`。依 §3.7 的結果，只需要跑 `B_tab` 類型的設定確認趨勢即可。
+3. `*_m` 特徵的修正（見下）可能比抽樣更值得做。
 
 **已知問題**：`*_m` 特徵是「分數 ÷ 病人平均分數」。author 的分數平均接近 0，病人平均也可能接近 0，這個比值就會非常不穩定。建議之後評估改成「分數 − 病人平均」。
 
@@ -216,11 +253,14 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 | `notebooks/top-model.kaggle-combo-check.ipynb` | 決定 Kaggle 版要用哪組設定 |
 | `notebooks/top-model.author-ablation.ipynb` | author 資料上的 ablation |
 | `notebooks/top-model.bds-failure-diagnostics.ipynb` | BDS 失敗原因診斷（`OOF_SOURCE` 開關） |
+| `notebooks/top-model.author-fixes.ipynb` | 三種修法（tabular-only 排序、機率抽樣 + IPW、病人上限）；以 headless 執行，notebook 未存輸出，log 數字見 §3.7 |
 | `notebooks/kaggle/` | Kaggle 提交用 notebook，以及產生它們的腳本 |
 | `notebooks/extract_latents_*.py`、`pretrain_old_data.py`、`train_competition.py` | 影像模型預訓練、latent 抽取 |
 | `data/artifacts/ablation_benign_sampling*.csv` | 每個 fold 的 ablation 結果（含完整 config JSON） |
 | `data/artifacts/benign_heterogeneity/`、`data/artifacts/bds_failure_diag/*/figures/` | 診斷圖 |
 | `tools/strip_progress.py` | 清掉 notebook 輸出中的進度條 |
 | `tools/build_bds_failure_diag.py` | 產生診斷 notebook |
+| `tools/build_author_fixes.py` | 產生三種修法的 notebook |
+| `data/artifacts/author_fixes/fixes_vs_random.png` | 修法 vs random 的 paired 差異圖 |
 
 未納入 repo：原始資料與影像（`data/original/`、`notebooks/images/`、`external_images_resized/`、`kaggle_dataset/`）、模型權重（`models/`）、OOF parquet、診斷用的 pickle 快取、log。
