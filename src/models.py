@@ -9,7 +9,7 @@ class ISICModel(nn.Module):
         self.model = timm.create_model(
             model_name, 
             pretrained=pretrained, 
-            heckpoint_path=checkpoint_path,
+            checkpoint_path=checkpoint_path,
             drop_rate=drop_rate, 
             drop_path_rate=drop_path_rate)
 

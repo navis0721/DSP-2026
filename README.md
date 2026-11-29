@@ -1,3 +1,5 @@
+> **DSP-2026 fork**：本 repo 在原方案上做 benign 抽樣（BDS）研究，實驗結果與分析見 [RESULTS.md](RESULTS.md)。以下為原作者 README。
+
 # isic-2024
 
 This repo contains first place solution for **isic-2024** competition. The competition was hosted on [Kaggle](https://www.kaggle.com/c/isic-2024) and the task was to detect malignant skin lesions.
