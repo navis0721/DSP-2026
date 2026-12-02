@@ -2,8 +2,9 @@
 
 > 基底：ISIC 2024 第一名方案（[ilyanovo/isic-2024](https://github.com/ilyanovo/isic-2024)）的 tabular stage（CatBoost / LightGBM / XGBoost + 影像模型 OOF 特徵）。
 > 本 repo 在其上研究：**把良性欠採樣從 `RandomUnderSampler` 換成「考慮多樣性 / 風險」的抽樣，能不能提升 pAUC**，以及失敗的原因。
+> 另外也測試了引入外部資料的特徵（族群發生率、膚色 ITA，見 §6）。
 >
-> 最後更新：2026-11-29
+> 最後更新：2026-12-02
 
 ## 目錄
 1. [方法與實驗設定](#1-方法與實驗設定)
@@ -11,8 +12,9 @@
 3. [結果：BDS ablation](#3-結果bds-ablation)
 4. [良性異質性診斷](#4-良性異質性診斷)
 5. [BDS 失敗原因診斷](#5-bds-失敗原因診斷)
-6. [結論與下一步](#6-結論與下一步)
-7. [檔案索引](#7-檔案索引)
+6. [外部資料特徵：族群發生率與膚色 ITA](#6-外部資料特徵族群發生率與膚色-ita)
+7. [結論與下一步](#7-結論與下一步)
+8. [檔案索引](#8-檔案索引)
 
 ---
 
@@ -130,13 +132,32 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 | `A_cap_b20` | cluster_labels | 0.5 | 2.0 | 1/20 | 0.1793 ± 0.0070 | −0.0011 | 0.33 | 1.3e-03 |
 
 ### 3.5 Kaggle 提交版本
-`notebooks/kaggle/wb360-bds-{A,B,C}.ipynb`：在 `wb360-aligned-submission-fastall.ipynb` 上，把 CatBoost / LightGBM / XGBoost 每個 fold 的良性抽樣換成 BDS（使用作者 EVA02 latent 的影像分群）。
+在 `wb360-aligned-submission-fastall.ipynb`（WB360 `MODE = "original"`）上，把 CatBoost / LightGBM / XGBoost 每個 fold 的良性抽樣換成 BDS 或 §3.7 的修法；其餘（特徵、模型、seed、ensemble）不變。
+- `notebooks/kaggle/wb360-bds-{A,B,C}.ipynb`：產生器 `make_wb360_bds_notebooks.py`，使用作者 EVA02 latent 的影像分群。
+- `notebooks/kaggle/wb360-bds-{S,Btab,Bcap}.ipynb`：產生器 `make_wb360_bds_fixes.py`。Btab 的 tabular-only OOF 分數在 kernel 內計算（5-fold CatBoost，排除 `predictions_*`、`old_set_*`）。
+
+CV 是本機單一 CatBoost 的結果（修法的數字來自 §3.7）；Kaggle 版是三種 GBDT 的 ensemble，兩者不能直接比較，只看排序是否一致。
 
 | Notebook | 設定 | CV pAUC | Public LB | Private LB |
 |---|---|---|---|---|
-| wb360-bds-A | A：EVA cluster(k=10) 配額、cluster 內隨機 | 0.1815 | _TODO_ | _TODO_ |
-| wb360-bds-B | B：只依 risk 挑最高 | 0.1727 | _TODO_ | _TODO_ |
-| wb360-bds-C | C：EVA cluster(k=29)、γ=0、risk_frac=0.5、cap 2×、預算 2× | 0.1813 | _TODO_ | _TODO_ |
+| wb360（baseline） | 原本的 `RandomUnderSampler` | 0.1825 | 0.18608 | 0.17284 |
+| **wb360-bds-S** | 修法 2：機率抽樣（λ=0.5、α=3，不加權） | 0.1821 | **0.18629** | **0.17384** |
+| wb360-bds-A | A：EVA cluster(k=10) 配額、cluster 內隨機 | 0.1815 | 0.18617 | 0.17269 |
+| wb360-bds-C | C：EVA cluster(k=29)、γ=0、risk_frac=0.5、cap 2×、預算 2× | 0.1813 | 0.18568 | 0.17145 |
+| wb360-bds-Btab | 修法 1：tabular-only OOF 分數排序，只挑最高 | 0.1800 | 0.18492 | 0.17135 |
+| wb360-bds-Bcap | 修法 3：B + 病人上限 2.0 | 0.1753 | 0.18477 | 0.16864 |
+| wb360-bds-B | B：只依影像 risk 挑最高 | 0.1727 | 0.18271 | 0.16887 |
+
+C 有兩次提交（不同 kernel 版本）：0.18568 / 0.17145 與 0.18559 / 0.17154，差異可忽略，表中列 Version 4。
+
+**LB 解讀**
+- **排序和 CV 大致一致**：B 最差；Btab 比 B 高（Public +0.0022、Private +0.0025）；S 和 A 這類「接近隨機」的抽樣最好。這和 §3.7「往高風險傾斜越少越好」的結論相符。
+- **Bcap 在 Private 上沒有幫助**（0.16864 vs B 0.16887），Public 上 +0.0021。CV 上的 +0.0027 在 Private LB 上沒有重現。
+- **S 的 Private 最高，但很可能是雜訊**：比 baseline 只高 Public +0.0002、Private +0.0010。在 CV 上 S（0.1821）和 baseline / random 打平。
+  - Public 和 Private 的排序互換（Public 最高的是 S 和 A，Private 上 A 卻低於 baseline），表示前四名之間的 LB 差距主要是隨機波動。
+  - 不建議依 Private LB 選方法（等於對 test set 調參）。
+- **§3.8 的 C 系修法沒有提交**：它們在 CV 上全部顯著輸給 `C_img_best` 和 S，一次 LB 分數也無法分辨它們的差異。
+- **若還有提交額度**：同一設定只換 seed、多交 2–3 次（baseline 與 S），量出 LB 本身的波動，比再交新變體更有資訊量。
 
 ### 3.6 ablation 小結
 - **沒有任何 BDS 設定顯著贏過 random**。最好的情況（A 系列、`C_img_best`）只是和 random 持平。
@@ -179,6 +200,81 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 - **修法 2（機率抽樣）補回約 96%**：保證每個良性至少有一半的隨機抽樣機率後，結果幾乎回到 random。1/p 加權沒有額外幫助（`S_img` → `S_img_ipw` +0.00005）。換句話說，傾斜越少越好，極限就是 random。
 - **修法 3（病人上限）只在硬性選擇 + 影像 risk 時有幫助**（`B_cap` +0.0027 vs B）。搭配 `B_tab` 反而 −0.0010；搭配機率抽樣也 −0.0003，因為上限讓 1/p 權重變得極端（w_max ≈ 25，有效樣本數只剩 46%）。
 - 結論：在這個 pipeline 中，**往高風險傾斜的良性抽樣沒有任何形式是有益的**，各種修法只是讓它退回 random。
+
+### 3.8 author 資料：以 C 為底的修法（`top-model.author-cfixes.ipynb`）
+
+§3.7 的修法都是以 B（不分群）為底。這裡保留 `C_img_best` 的**影像 cluster 配額（29 群、γ=0）＋ 病人上限 2×**，只換每群配額內的挑選方式。seed 1–9（45 folds），結果寫入同一份 CSV。
+
+| 設定 | 群內挑選 | 預算 | pAUC | vs random | p | vs C_img_best | p |
+|---|---|---|---|---|---|---|---|
+| `random` | — | 1× | 0.1824 | — | — | +0.0003 | — |
+| `C_img_best` | 一半依影像 risk 取最高、一半隨機 | 2× | 0.1821 | −0.0003 | 0.20 | — | — |
+| `C_soft_best` | 機率抽樣（同 S：p ∝ (1−λ)/n_c + λ·rank_c^α，群內 rank） | 2× | 0.1814 | −0.0010 | 1.8e-04 | −0.0007 | 7.1e-04 |
+| `C_tab_best` | 一半依 `risk_tab` 取最高、一半隨機 | 2× | 0.1812 | −0.0012 | 2.1e-04 | −0.0009 | 4.8e-04 |
+| `C_soft_tab_best` | 機率抽樣，分數用 `risk_tab` | 2× | 0.1807 | −0.0017 | 1.2e-05 | −0.0014 | 5.4e-06 |
+| `C_soft_b1` | 機率抽樣 | 1× | 0.1804 | −0.0020 | 5.2e-07 | −0.0017 | 1.2e-07 |
+| `C_tab_b1` | 一半依 `risk_tab` 取最高、一半隨機 | 1× | 0.1799 | −0.0026 | 1.9e-11 | −0.0022 | 3.2e-12 |
+
+**解讀**
+- **5 個 C 系修法全部顯著輸給 `C_img_best` 和 random**。把群內挑選換成機率抽樣或 tabular 分數都沒有幫助。
+- **2× 預算一律比 1× 好**（`C_soft_best` vs `C_soft_b1` +0.0010；`C_tab_best` vs `C_tab_b1` +0.0013）。
+- **加上 cluster 配額和病人上限反而讓機率抽樣變差**：同樣 1× 預算、同樣機率抽樣，`S_img`（不分群、無上限）0.1821，`C_soft_b1` 0.1804（−0.0017）。§3.7 中病人上限本身只造成約 −0.0003，所以主要原因推測是 γ=0「每群配額相同」讓小群被過度抽樣（未直接驗證）。一個 fold 的檢查中，`C_soft_best` 最小的抽樣機率只有平均值的 1.6%（S 是 50%），表示配額和上限把部分良性的機率壓到接近 0。
+
+### 3.9 多指標比較（`top-model.author-metrics.ipynb`、`top-model.author-cfixes.ipynb`）
+
+除了 pAUC，另外逐 fold 計算 AUROC、Sensitivity@0.5、Specificity / NNT @ 80%·90% sensitivity（NNT = (TP+FP)/TP）、Patient top-15 sensitivity。seed 1–5 × 5 fold，與 baseline 同 fold 成對比較。
+
+| 設定 | pAUC | AUROC | Sens@0.5 | Spec@80 | Spec@90 | NNT@80 | NNT@90 | PatTop15 |
+|---|---|---|---|---|---|---|---|---|
+| baseline_imblearn | 0.1820 | 0.9783 | 0.183 | 0.9749 | 0.9341 | 34.0 | 78.8 | 0.772 |
+| random | 0.1822 | 0.9784 | 0.177 | 0.9752 | 0.9346 | 33.4 | 77.6 | 0.772 |
+| A_img_k10 | 0.1825 | 0.9787 | 0.148* | 0.9747 | 0.9401 | 34.4 | 70.7 | 0.777 |
+| B_risk_only | 0.1724* | 0.9683* | 0.070* | 0.9695 | 0.9226 | 41.0 | 90.9 | 0.773 |
+| C_img | 0.1770* | 0.9732* | 0.074* | 0.9754 | 0.9303 | 33.4 | 82.4 | 0.773 |
+| C_img_best | 0.1819 | 0.9782 | 0.069* | 0.9747 | 0.9376 | 34.5 | 73.9 | 0.775 |
+| C_tab_best | 0.1811* | 0.9773* | 0.065* | 0.9735 | 0.9365 | 35.9 | 75.7 | 0.775 |
+| C_tab_b1 | 0.1795* | 0.9754* | 0.065* | 0.9721 | 0.9252* | 38.0 | 88.5* | 0.768 |
+| C_soft_best | 0.1813* | 0.9774* | 0.077* | 0.9741 | 0.9346 | 35.2 | 77.4 | 0.772 |
+| C_soft_b1 | 0.1801* | 0.9761* | 0.085* | 0.9743 | 0.9344 | 35.2 | 77.6 | 0.780 |
+| C_soft_tab_best | 0.1804* | 0.9765* | 0.073* | 0.9742 | 0.9268* | 35.0 | 87.0* | 0.774 |
+
+\* 與 baseline 成對比較 p < 0.05。
+
+**解讀**
+- **pAUC 較差的方法，在其他指標上也沒有變好**。AUROC 和 pAUC 的方向完全一致。
+- A 和 `C_img_best` 在 Spec@90 / NNT@90 有改善的趨勢（NNT@90 70.7、73.9 vs 78.8），但都不顯著（p = 0.13、0.17）。
+- PatTop15 的差異都不顯著；最大的是 `C_soft_b1` +0.008（p = 0.067）。
+- **Sens@0.5 在所有 BDS 設定都顯著下降**，但這是校準造成的：BDS 改變了訓練集的正負比例組成，模型輸出的機率尺度跟著改變，0.5 這個固定門檻的意義不同。看排序的指標（pAUC、AUROC、Spec@固定 sensitivity）才有可比性。
+
+### 3.10 seed 間多樣化抽樣與集成評估（`top-model.author-dirichlet.ipynb`）
+
+想法：最終提交是多個 seed 的集成。若每個 seed 刻意抽**不同區域**的良性，模型之間差異會變大，集成可能比 random 更好。
+為了避免整群丟棄造成盲點，不做硬性丟棄，而是每個 (seed, fold) 給各組一個隨機權重 w_g ~ Gamma(a, 1)（即 Dirichlet 比例），良性被抽中的機率 ∝ w_g（總和 = random 的預算），Bernoulli 抽樣。a 越小，seed 之間的差異越大。
+
+| 設定 | 分組 | a |
+|---|---|---|
+| `P_dir_a2` / `P_dir_a05` | 病人（patient_id） | 2 / 0.5 |
+| `F_dir_a2` / `F_dir_a05` | GBDT 特徵空間分群：195 個數值特徵 → 標準化 → PCA(32) → MiniBatchKMeans(30) | 2 / 0.5 |
+
+seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方式：每個 (seed, fold) 的驗證預測先各自轉成 rank，再對 9 個 seed 平均**。整個 seed 一起轉 rank 的話，5 個 fold 模型的分數尺度不同會互相干擾。差異檢定用病人層級 paired bootstrap（300 次）。
+
+| 設定 | fold 平均 pAUC | 單一 seed pAUC | 9-seed 集成 pAUC | 集成增益 | vs baseline（p） | vs random（p） | seed 間 OOF 相關 |
+|---|---|---|---|---|---|---|---|
+| baseline_imblearn | 0.1825 | 0.1826 | **0.1838** | +0.0012 | — | +0.0000（0.97） | 0.916 |
+| random | 0.1824 | 0.1825 | **0.1838** | +0.0013 | −0.0000（0.97） | — | 0.906 |
+| P_dir_a2 | 0.1824 | 0.1824 | **0.1838** | +0.0014 | +0.0001（0.80） | +0.0001（0.77） | 0.903 |
+| P_dir_a05 | 0.1820 | 0.1820 | 0.1835 | +0.0014 | −0.0003（0.22） | −0.0003（0.053） | 0.901 |
+| F_dir_a2 | 0.1819 | 0.1819 | 0.1836 | +0.0017 | −0.0001（0.51） | −0.0001（0.55） | 0.895 |
+| F_dir_a05 | 0.1807 | 0.1809 | 0.1832 | +0.0023 | −0.0006（0.053） | −0.0006（0.020） | 0.877 |
+
+結果表：`data/artifacts/ablation_author_dirichlet_summary_foldrank.csv`（notebook §5）。
+
+**解讀**
+- **兩種分組都沒有贏過 baseline / random**。最好的 `P_dir_a2` 和 baseline 一樣（0.1838），權重差異越大（a=0.5）越差。
+- **多樣性確實變大了，但被單一模型的損失抵消**：seed 間 OOF 相關從 0.916 降到最低 0.877，集成增益從 +0.0012 增加到 +0.0023；但單一模型同時掉了最多 0.0017，集成只能補回一半左右。
+- **集成本身能帶來的增益很小**：baseline / random 的 9-seed 集成增益只有約 +0.0013，多樣化抽樣能利用的空間上限很低。
+- **GBDT 特徵空間也沒有明顯的群結構**：silhouette 只有 0.042（影像 latent、tabular 分群也都很低，見 §4）。各群的惡性率從 0 到 9‰，差距很大，所以給群加權重等於間接改變良性的風險組成，這可能是 `F_dir` 掉得比較多的原因。
+- **外部資料（ISIC archive、PAD-UFES-20、MILK10k 等）的評估**：外部資料沒有 GBDT 需要的 3D TBP 表格特徵，無法直接放進良性抽樣池；比較可行的用法是替 2024 良性預測病灶類型當作分組（2024 train 中 99.8% 的良性只標 "Benign"）。但病人分組和特徵空間分組都沒有效果，預期類型分組也很難有效，因此沒有實作。
 
 ---
 
@@ -225,14 +321,83 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 
 ---
 
-## 6. 結論與下一步
+## 6. 外部資料特徵：族群發生率與膚色 ITA
+來源：`notebooks/top-model.author-external.ipynb`（產生器 `tools/build_author_external.py`，特徵在 `tools/external_features.py`）；描述圖 `data/artifacts/author_external_desc.png`
+
+`attribution`（醫院）是唯一能直接連到外部資料的欄位，但 train 只有 7 家醫院，任何醫院層級的外部特徵最多只有 7 種值。公開的 `test-metadata.csv` 範例中還出現了 train 沒有的 **FNQH Cairns**，因此要另外檢查特徵能不能泛化到沒看過的醫院。
+
+### 6.1 特徵
+| 特徵 | 來源 / 公式 | 說明 |
+|---|---|---|
+| `inc_rate` | IARC CI5-XII（2013–2017）[^ci5] | 醫院對應的癌症登記處 × 性別 × 年齡的黑色素瘤發生率（log10，每 10 萬人年）；`age_approx` 在相鄰兩個 5 歲組之間內插，性別缺失時用兩性合計 |
+| `inc_registry` | 同上 | 登記處的年齡標準化發生率（Segi 世界標準人口）→ 每家醫院一個常數，當作「醫院層級外部特徵」的對照 |
+| `ita_ext`、`ita_patient_med`、`ita_patient_hrank`、`ita_patient_dev` | ITA = arctan((Lext − 50) / Bext)（Chardon 1991） | 病灶周圍皮膚的 ITA、病人中位數、病人在**院內**的百分位、病灶相對病人中位數的偏差 |
+
+醫院 → 登記處：MSK → New York State；Hospital Clínic Barcelona → Girona + Tarragona（Catalonia）；Basel → Basel；Frazer → Queensland；ACEMID MIA → NSW/ACT；ViDIR → Austria；FNQH Cairns → Queensland。CI5-XII 沒有希臘，**Athens 用 Cyprus + 南義大利登記處當代理值**。整理後的發生率表：`data/external/ci5_xii_melanoma_rates.csv`。
+
+[^ci5]: Bray F, et al. (eds). *Cancer Incidence in Five Continents, Vol. XII*. IARC 2023. https://ci5.iarc.who.int/ci5-xii/download
+
+### 6.2 描述性分析
+| 特徵 | 病灶層級 AUC（整體 / 院內） | 病人層級 AUC（整體 / 院內） |
+|---|---|---|
+| `age_approx` | 0.570 / 0.557 | 0.706 / 0.698 |
+| `inc_rate` | 0.617 / 0.561 | 0.657 / 0.698 |
+| `inc_registry` | 0.603 / 0.500 | 0.508 / 0.500 |
+| `ita_patient_med` | 0.586 / 0.530 | 0.455 / 0.440 |
+| `ita_patient_hrank` | 0.515 / 0.530 | 0.441 / 0.440 |
+| `ita_patient_dev` | 0.417 / 0.412 | — |
+
+院內 AUC = 各醫院 AUC 以陽性數加權平均；病人層級 = 病人是否有任何惡性病灶。
+
+- **院內 `inc_rate` 幾乎就是年齡**：院內 Spearman(inc_rate, age) = 0.84–0.997，病人層級院內 AUC 與年齡相同（0.698）。整體 AUC 較高只是混入了醫院間陽性率的差異。
+- **醫院層級發生率和「每張影像」的陽性率相關，但和「每位病人」的陽性率無關**：7 家醫院 Spearman(ASR, 病灶陽性率) = 0.86、(ASR, 病人陽性率) = 0.00。病灶陽性率還受每位病人拍幾張影響（284–843 張/人）。
+- **ITA 量到的主要是各醫院 Vectra 的色彩校正差異**：周圍皮膚 ITA 中位數 MSK +22.8、Queensland +6.8、NSW −11.5、Austria −10.6、Barcelona −14.7。照文獻閾值，歐洲與 NSW 病人會被分成「棕色皮膚」，所以 Fitzpatrick 分級不能直接用。院內百分位修掉了這個偏移，但病人層級 AUC 只有 0.44（方向與「淺膚色風險較高」相反）。病灶層級 `ita_ext` 和既有的 `tbp_lv_Lext` 相關 0.995，而 `tbp_lv_Lext_patient_norm` 已經是特徵。
+
+### 6.3 模型 ablation
+模型、抽樣與 `baseline_imblearn` 完全相同，只加特徵；重跑的 base = 0.1825，與原 csv 的 `baseline_imblearn` 一致。
+兩種驗證：**標準 CV**（author folds，seed 1–9 × 5）與 **LOHO**（leave-one-hospital-out，seed 1–3 × 7 家）。LOHO 的 **pooled** = 把 7 家留出時的預測串起來算一個 pAUC，需要跨醫院的分數可比，最接近多家醫院混合的 hidden test。
+
+| 設定 | 標準 CV pAUC | Δ vs base（p） | LOHO 各院加權平均 Δ | LOHO pooled pAUC | Δ pooled（± SE） |
+|---|---|---|---|---|---|
+| base | 0.1825 | — | — | 0.1716 | — |
+| +inc_rate | 0.1825 | −0.0000（0.98） | −0.0001 | 0.1687 | −0.0029 ± 0.0023 |
+| +inc_registry | 0.1827 | +0.0002（0.24） | −0.0001 | **0.1559** | **−0.0157 ± 0.0079** |
+| +ita | 0.1825 | −0.0000（0.91） | −0.0003 | 0.1667 | −0.0049 ± 0.0048 |
+| +inc_rate+ita | 0.1827 | +0.0002（0.37） | −0.0001 | 0.1688 | −0.0028 ± 0.0043 |
+
+結果表：`data/artifacts/ablation_author_external_summary.csv`、逐院 `ablation_author_external_loho_per_hospital.csv`、逐 fold `ablation_author_external.csv`。
+
+**解讀**
+- **標準 CV 完全持平**，AUROC 也一樣（0.9788–0.9790）。
+- **LOHO 單看各醫院內部的排序也持平**（加權平均 Δ ≤ 0.0003），**但 pooled 全部變差**，醫院層級的 `inc_registry` 最明顯（−0.0157）。模型把這個常數學成「整家醫院的分數平移」：不影響院內排序，但醫院混在一起時排序就亂了。只有 7 個點，沒辦法用連續的醫院特徵外推到沒看過的醫院。
+- **新特徵只是取代了既有特徵**：`inc_rate` 的重要度排第 27，`age_approx` 掉到第 183；`ita_patient_hrank` 排第 21，但都沒有帶來增益。
+- 注意：author 流程用驗證 fold 做 early stopping，絕對分數偏高，但對各設定相同；LOHO 只有 3 個 seed，Athens（6 個陽性）、Basel（13 個）的單院數字雜訊很大。
+
+**小結**：族群發生率和 ITA 這兩類外部知識，對這個 pipeline 都沒有幫助；醫院層級的外部特徵在跨醫院情境下反而有害。
+
+---
+
+## 7. 結論與下一步
 
 **結論**：在這個 pipeline 中，良性樣本缺乏明顯的子群結構，所以「多樣性配額」沒有帶來好處；「挑高風險良性」則明顯有害。損失大約一半來自「排序分數本身是模型特徵」，另一半來自「低風險良性沒被涵蓋」；病人集中度會再放大損失。
 
 **三種修法的結果（§3.7）**：換成非影像排序分數補回 75% 的損失，機率抽樣補回約 96%，但沒有任何設定贏過 random；病人上限只在原始 B 有幫助。這確認了「排序分數是模型特徵」和「低風險良性沒被涵蓋」這兩個機制，也顯示往高風險傾斜的良性欠採樣在這個 pipeline 中沒有可利用的空間。
 
+**Kaggle LB（§3.5）**：提交的排序和 CV 大致一致（baseline ≈ S ≈ A > C > Btab > Bcap ≈ B），Btab 在 LB 上也補回了 B 的部分損失；病人上限在 Private LB 上沒有效果。S 的 Private 最高（比 baseline +0.0010），但在 LB 雜訊範圍內。
+
+**以 C 為底的修法（§3.8）**：群內改用機率抽樣或 tabular 分數，全部顯著輸給 `C_img_best` 和 random。
+
+**其他指標（§3.9）**：pAUC 較差的方法，在 AUROC、Spec / NNT、PatTop15 上也沒有變好。
+
+**seed 間多樣化抽樣（§3.10）**：以病人或 GBDT 特徵群做 Dirichlet 加權，模型之間的差異變大，但單一模型的損失抵消了集成的好處；9-seed 集成最好也只和 baseline 打平（0.1838）。
+
+**外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。
+
+**整體**：依風險挑、分群配額、機率抽樣、seed 間多樣化都試過了，**沒有任何一種「選哪些良性」的方式贏過 random**。良性預算（每 fold 約 96k 張）已經夠大，random 對良性分佈的覆蓋已經很好，良性抽樣不是這個 GBDT 的瓶頸。
+
 **下一步（建議）**
 1. 停止在「選哪些良性」這個方向上繼續加變體；random（或 imblearn）作為最終設定。
+   - 若還有提交額度，同一設定只換 seed 多交幾次（baseline 與 S），量出 LB 本身的波動，確認 S 在 Private 上的 +0.0010 是否在雜訊範圍內。
 2. 若要做 WB360 重建的 ablation，在 sampler 加 `RISK_SOURCE` 開關（`img` / `tab_full` 訓練時才有的完整欄位 / `tab_mode` 該 MODE 可見的欄位），並同步用同一套欄位重算病人層級特徵（`*_patient_norm`、`of`、`*__cluster`）和 `cluster_labels`。依 §3.7 的結果，只需要跑 `B_tab` 類型的設定確認趨勢即可。
 3. `*_m` 特徵的修正（見下）可能比抽樣更值得做。
 
@@ -240,7 +405,7 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 
 ---
 
-## 7. 檔案索引
+## 8. 檔案索引
 
 | 路徑 | 內容 |
 |---|---|
@@ -254,6 +419,10 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 | `notebooks/top-model.author-ablation.ipynb` | author 資料上的 ablation |
 | `notebooks/top-model.bds-failure-diagnostics.ipynb` | BDS 失敗原因診斷（`OOF_SOURCE` 開關） |
 | `notebooks/top-model.author-fixes.ipynb` | 三種修法（tabular-only 排序、機率抽樣 + IPW、病人上限） |
+| `notebooks/top-model.author-metrics.ipynb` | A / B / C 的多指標比較（seed 1–5，保存 OOF） |
+| `notebooks/top-model.author-cfixes.ipynb` | 以 C 為底的修法（群內機率抽樣 / tabular 分數）＋多指標 |
+| `notebooks/top-model.author-dirichlet.ipynb` | seed 間多樣化抽樣（病人 / 特徵群 Dirichlet 權重）＋集成評估 |
+| `notebooks/top-model.author-external.ipynb` | 外部資料特徵（CI5 發生率、ITA）：描述性分析＋標準 CV / LOHO ablation |
 | `notebooks/kaggle/` | Kaggle 提交用 notebook，以及產生它們的腳本 |
 | `notebooks/extract_latents_*.py`、`pretrain_old_data.py`、`train_competition.py` | 影像模型預訓練、latent 抽取 |
 | `data/artifacts/ablation_benign_sampling*.csv` | 每個 fold 的 ablation 結果（含完整 config JSON） |
@@ -261,6 +430,12 @@ local 結果保留作紀錄，結論方向與 author 一致；**之後所有實�
 | `tools/strip_progress.py` | 清掉 notebook 輸出中的進度條 |
 | `tools/build_bds_failure_diag.py` | 產生診斷 notebook |
 | `tools/build_author_fixes.py` | 產生三種修法的 notebook |
+| `tools/build_author_cfixes.py`、`tools/build_author_dirichlet.py` | 產生 C 系修法、seed 間多樣化抽樣的 notebook |
+| `data/artifacts/ablation_author_metrics_*.csv`、`ablation_author_cfixes_*.csv` | 多指標：逐 fold 結果、平均、vs baseline |
+| `data/artifacts/ablation_author_dirichlet_per_fold.csv`、`ablation_author_dirichlet_summary_foldrank.csv` | 多樣化抽樣：逐 fold pAUC、集成結果 |
 | `data/artifacts/author_fixes/fixes_vs_random.png` | 修法 vs random 的 paired 差異圖 |
+| `tools/external_features.py`、`tools/build_author_external.py` | 外部特徵（CI5 發生率、ITA；`python tools/external_features.py <CI5-XII 解壓目錄>` 重建發生率表）、產生外部特徵 notebook |
+| `data/external/ci5_xii_melanoma_rates.csv` | CI5-XII 黑色素瘤發生率（登記處 × 性別 × 5 歲組；cases、person-years） |
+| `data/artifacts/ablation_author_external*.csv`、`data/artifacts/author_external_desc.png` | 外部特徵：逐 fold 結果、摘要、LOHO 逐院結果、描述圖 |
 
 未納入 repo：原始資料與影像（`data/original/`、`notebooks/images/`、`external_images_resized/`、`kaggle_dataset/`）、模型權重（`models/`）、OOF parquet、診斷用的 pickle 快取、log。
