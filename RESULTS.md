@@ -12,7 +12,7 @@
 3. [結果：BDS ablation](#3-結果bds-ablation)
 4. [良性異質性診斷](#4-良性異質性診斷)
 5. [BDS 失敗原因診斷](#5-bds-失敗原因診斷)
-6. [外部資料特徵：族群發生率與膚色 ITA](#6-外部資料特徵族群發生率與膚色-ita)
+6. [外部資料特徵：族群發生率、膚色 ITA、部位別先驗](#6-外部資料特徵族群發生率膚色-ita部位別先驗)
 7. [結論與下一步](#7-結論與下一步)
 8. [檔案索引](#8-檔案索引)
 
@@ -220,7 +220,7 @@ C 有兩次提交（不同 kernel 版本）：0.18568 / 0.17145 與 0.18559 / 0.
 - **2× 預算一律比 1× 好**（`C_soft_best` vs `C_soft_b1` +0.0010；`C_tab_best` vs `C_tab_b1` +0.0013）。
 - **加上 cluster 配額和病人上限反而讓機率抽樣變差**：同樣 1× 預算、同樣機率抽樣，`S_img`（不分群、無上限）0.1821，`C_soft_b1` 0.1804（−0.0017）。§3.7 中病人上限本身只造成約 −0.0003，所以主要原因推測是 γ=0「每群配額相同」讓小群被過度抽樣（未直接驗證）。一個 fold 的檢查中，`C_soft_best` 最小的抽樣機率只有平均值的 1.6%（S 是 50%），表示配額和上限把部分良性的機率壓到接近 0。
 
-### 3.9 多指標比較（`top-model.author-metrics.ipynb`、`top-model.author-cfixes.ipynb`）
+### 3.9 多指標比較（`top-model.author-metrics.ipynb`、`top-model.author-cfixes.ipynb`、`top-model.author-metrics-S.ipynb`）
 
 除了 pAUC，另外逐 fold 計算 AUROC、Sensitivity@0.5、Specificity / NNT @ 80%·90% sensitivity（NNT = (TP+FP)/TP）、Patient top-15 sensitivity。seed 1–5 × 5 fold，與 baseline 同 fold 成對比較。
 
@@ -228,6 +228,7 @@ C 有兩次提交（不同 kernel 版本）：0.18568 / 0.17145 與 0.18559 / 0.
 |---|---|---|---|---|---|---|---|---|
 | baseline_imblearn | 0.1820 | 0.9783 | 0.183 | 0.9749 | 0.9341 | 34.0 | 78.8 | 0.772 |
 | random | 0.1822 | 0.9784 | 0.177 | 0.9752 | 0.9346 | 33.4 | 77.6 | 0.772 |
+| S_img（= Kaggle `wb360-bds-S`） | 0.1815 | 0.9779 | 0.094* | 0.9752 | 0.9374 | 33.6 | 73.9 | 0.776 |
 | A_img_k10 | 0.1825 | 0.9787 | 0.148* | 0.9747 | 0.9401 | 34.4 | 70.7 | 0.777 |
 | B_risk_only | 0.1724* | 0.9683* | 0.070* | 0.9695 | 0.9226 | 41.0 | 90.9 | 0.773 |
 | C_img | 0.1770* | 0.9732* | 0.074* | 0.9754 | 0.9303 | 33.4 | 82.4 | 0.773 |
@@ -240,10 +241,13 @@ C 有兩次提交（不同 kernel 版本）：0.18568 / 0.17145 與 0.18559 / 0.
 
 \* 與 baseline 成對比較 p < 0.05。
 
+S 的設定與 Kaggle 版相同（`SoftConfig('S_img', alpha=3.0, mix=0.5)`，不加權）。Kaggle 版本身是三種 GBDT 的 ensemble，沒有 test 標籤可以算這些指標，所以這裡是 author 流程上的單一 CatBoost。重跑的 pAUC 與 `ablation_benign_sampling_author.csv` 中 S_img 的同 seed / fold 結果一致（最大差 1.6e-5）。表中是 seed 1–5（0.1815）；§3.5 / §3.7 的 0.1821 是 seed 1–9。
+
 **解讀**
 - **pAUC 較差的方法，在其他指標上也沒有變好**。AUROC 和 pAUC 的方向完全一致。
 - A 和 `C_img_best` 在 Spec@90 / NNT@90 有改善的趨勢（NNT@90 70.7、73.9 vs 78.8），但都不顯著（p = 0.13、0.17）。
 - PatTop15 的差異都不顯著；最大的是 `C_soft_b1` +0.008（p = 0.067）。
+- **S（Kaggle 提交中 Private LB 最高的設定）在所有排序指標上都和 baseline 打平**：pAUC −0.0005（p = 0.26）、AUROC −0.0004（p = 0.33）、Spec@90 +0.0033（p = 0.25）、NNT@90 73.9 vs 78.8（p = 0.17）、PatTop15 +0.004（p = 0.17）。方向和 A、`C_img_best` 一樣，高 sensitivity 端略好，但都不顯著。這也支持 §3.5 的判斷：S 在 Private LB 的 +0.0010 是雜訊。
 - **Sens@0.5 在所有 BDS 設定都顯著下降**，但這是校準造成的：BDS 改變了訓練集的正負比例組成，模型輸出的機率尺度跟著改變，0.5 這個固定門檻的意義不同。看排序的指標（pAUC、AUROC、Spec@固定 sensitivity）才有可比性。
 
 ### 3.10 seed 間多樣化抽樣與集成評估（`top-model.author-dirichlet.ipynb`）
@@ -321,7 +325,7 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 
 ---
 
-## 6. 外部資料特徵：族群發生率與膚色 ITA
+## 6. 外部資料特徵：族群發生率、膚色 ITA、部位別先驗
 來源：`notebooks/top-model.author-external.ipynb`（產生器 `tools/build_author_external.py`，特徵在 `tools/external_features.py`）；描述圖 `data/artifacts/author_external_desc.png`
 
 `attribution`（醫院）是唯一能直接連到外部資料的欄位，但 train 只有 7 家醫院，任何醫院層級的外部特徵最多只有 7 種值。公開的 `test-metadata.csv` 範例中還出現了 train 沒有的 **FNQH Cairns**，因此要另外檢查特徵能不能泛化到沒看過的醫院。
@@ -375,6 +379,55 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 
 **小結**：族群發生率和 ITA 這兩類外部知識，對這個 pipeline 都沒有幫助；醫院層級的外部特徵在跨醫院情境下反而有害。
 
+### 6.4 部位別先驗（黑色素瘤、BCC、SCC）
+來源：`notebooks/top-model.author-site.ipynb`（產生器 `tools/build_author_site.py`，特徵在 `tools/site_features.py`）
+
+**CI5-XII detailed 的 BCC/SCC 不能用**：C44 雖有 SCC（141）、BCC（142）分項，但對應的登記處大多沒登錄角質細胞癌：New York State 的 SCC 0 例、BCC 36 例，Queensland 的 BCC 1 例，NSW/ACT 的 C44 只有 77 例，Austria 的 C44 為 0；Basel 只有 SCC（BCC = 0）。只有 Catalonia 與南義大利完整，但 train 的 236 個 BCC/SCC 陽性中只有 30 個（Barcelona）落在這些登記處。全資料庫中，C44 有病例的登記處裡有 91 個 BCC = 0、219 個 SCC = 0，表示「0」多半是「沒登錄」。黑色素瘤則有 C43.0–C43.7 部位分項，8 個登記處都完整（未指明部位占 4–26%，Austria 最高）。
+
+| 特徵 | 來源 | 說明 |
+|---|---|---|
+| `mel_rtd_fine` | UTHSC 2024[^uthsc] Table 1 病例數＋Table 4 %BSA | 黑色素瘤的相對腫瘤密度 RTD =（部位病例 %）/（部位體表面積 %），性別 × 細部位（`tbp_lv_location`，去掉左右） |
+| `mel_rtd_ci5`、`mel_site_inc` | CI5-XII detailed（C43.0–C43.7），C43.8/C43.9 依比例分攤 | 登記處 × 性別 × 年齡內的部位占比 / %BSA；`mel_site_inc` 為 log10（部位別發生率 / %BSA），含登記處層級 |
+| `mel_rr_lesion`、`pat_site_share` | CI5 部位占比＋病人自己的病灶分布 | log2（族群部位占比 / 病人在該部位的病灶占比）：用病人自己的 TBP 病灶分布取代族群 BSA 當分母 |
+| `kc_rtd_bcc`、`kc_rtd_scc` | Subramaniam 2017[^qskin] Table 1 | BCC / SCC 的 RTD × 細部位（上臂/前臂+手、大腿/小腿+足、胸腹、背臀），Lund–Browder %BSA |
+| `kc_rtd_*_age`、`kc_rtd_*_sex` | 同上 Table 2、補充資料 eTable 2 | 依年齡（40–54 / 55–69 歲，47–62 歲間線性內插）或性別分層的 RTD |
+
+整理後的表：`data/external/ci5_xii_melanoma_site_rates.csv`、`melanoma_rtd_uthsc2024.csv`、`kc_rtd_subramaniam2017.csv`。細部位合併回四大區域後，與論文的大區域 RTD 一致（例：上肢 BCC 0.72 / SCC 1.84）。
+
+**用哪一國的 BCC/SCC 資料**：比較了 Queensland（Subramaniam 2017）、Vaud（Franceschi 1996[^vaud]）、Saarland（Stang 2003[^saar]）三個來源。歐洲兩個登記處約 3/4 的 BCC/SCC 在臉上，但 ISIC 的 BCC 只有 22% 在頭頸部，SCC 只有 38%，因為各醫院 TBP 病灶中頭頸部只占 2.5–3.7%。用各來源的部位比例去解釋 ISIC 陽性的部位分布，對數概似（每例）以 Queensland 最好：BCC −1.35（Vaud −1.88、Saarland −1.94），SCC −1.50（−1.72、−1.67）。Queensland 也是唯一有細部位、病理確認、且有年齡與性別分層的來源。歐洲醫院的 BCC/SCC 陽性太少（Barcelona 30、Vienna 9、Basel 2），沒辦法驗證「依醫院選來源」，所以四家都用 Queensland。
+
+**描述性分析**（單變量 AUC，各惡性類型 vs 全部良性）：`kc_rtd_scc` 對 SCC 0.785、`kc_rtd_bcc` 對 BCC 0.621、`mel_rtd_fine` 對黑色素瘤 0.582；院內 AUC 與整體相近（約 0.59–0.62），訊號來自部位而非醫院。依性別分層沒有更好（SCC 0.778、BCC 0.608）。
+
+**模型 ablation**（設定同 §6.3；`base_rerun` 在本 notebook 重跑 base，與沿用的 base 快取最大差 7e-5）：
+
+| 設定 | 標準 CV pAUC | Δ vs base（p） | LOHO 各院加權平均 Δ | LOHO pooled pAUC | Δ pooled（± SE） |
+|---|---|---|---|---|---|
+| base | 0.1825 | — | — | 0.1716 | — |
+| +rtd_fine | 0.1826 | +0.0001（0.52） | −0.0003 | 0.1675 | −0.0041 ± 0.0017 |
+| +rtd_ci5 | 0.1825 | −0.0000（0.78） | +0.0003 | 0.1630 | −0.0086 ± 0.0049 |
+| +site_inc | 0.1826 | +0.0000（0.84） | −0.0007 | 0.1675 | −0.0041 ± 0.0004 |
+| +rr_lesion | 0.1825 | +0.0000（0.93） | +0.0006 | 0.1677 | −0.0039 ± 0.0041 |
+| +rtd_kc | 0.1826 | +0.0001（0.51） | −0.0004 | 0.1694 | −0.0022 ± 0.0031 |
+| +rtd_kc_age | 0.1825 | −0.0000（0.81） | −0.0002 | 0.1634 | −0.0082 ± 0.0016 |
+| +rtd_kc_sex | 0.1825 | −0.0000（0.79） | −0.0001 | 0.1642 | −0.0074 ± 0.0052 |
+| +rtd_all（mel_rtd_fine + kc_rtd_*_sex） | 0.1825 | −0.0000（0.96） | −0.0002 | 0.1675 | −0.0041 ± 0.0003 |
+| 安慰劑 `placebo_noise`（純隨機數） | 0.1825 | +0.0000（0.95） | −0.0002 | 0.1703 | −0.0013 ± 0.0014 |
+| 安慰劑 `placebo_site`（每個性別 × 細部位一個隨機常數） | 0.1826 | +0.0000（0.80） | +0.0002 | 0.1641 | −0.0075 ± 0.0037 |
+
+結果表：`data/artifacts/ablation_author_site_summary.csv`、`ablation_author_site_loho_per_hospital.csv`、`ablation_author_site.csv`。
+
+**解讀**
+- **標準 CV 與 LOHO 院內排序都持平**：外部先驗和 ISIC 的部位分布確實吻合，但模型本來就把 `anatom_site_general`、`tbp_lv_location` 當類別特徵，可以從 40 萬個病灶直接學到同樣的部位風險。
+- **LOHO pooled 的下降不是外部資料造成的**：結構相同、數值隨機的 `placebo_site` 也掉 0.0075，與真正的先驗相當；純隨機數只掉 0.0013。也就是說，任何「部位層級的數值欄位」都會讓跨醫院 pooled 變差，外部 RTD 的數值沒有比隨機常數好。
+- 體表面積比例的個人差異不是問題：部位常數對樹模型等同類別重新編號，%BSA 的精確度不影響模型；`mel_rr_lesion` 改用病人自己的病灶分布當分母，也沒有幫助。
+
+**小結**：部位別外部先驗（CI5 detailed、UTHSC 2024、Subramaniam 2017）對這個 pipeline 沒有幫助，不納入正式特徵。
+
+[^uthsc]: A retrospective single-institute study reveals a vertical gradient of the density of cutaneous melanoma from head to toe. *Skin Health Dis* 2024. doi:10.1002/ski2.463
+[^qskin]: Subramaniam P, Olsen CM, Thompson BS, Whiteman DC, Neale RE. Anatomical distributions of basal cell carcinoma and squamous cell carcinoma in a population-based study in Queensland, Australia. *JAMA Dermatol* 2017;153(2):175–182（含補充資料 eTable 2）.
+[^vaud]: Franceschi S, Levi F, Randimbison L, La Vecchia C. Site distribution of different types of skin cancer: new aetiological clues. *Int J Cancer* 1996;67(1):24–28.
+[^saar]: Stang A, et al. Nonmelanoma skin cancer in the Federal State of Saarland, Germany, 1995–1999. *Br J Cancer* 2003;89. PMC2394312.
+
 ---
 
 ## 7. 結論與下一步
@@ -391,7 +444,7 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 
 **seed 間多樣化抽樣（§3.10）**：以病人或 GBDT 特徵群做 Dirichlet 加權，模型之間的差異變大，但單一模型的損失抵消了集成的好處；9-seed 集成最好也只和 baseline 打平（0.1838）。
 
-**外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。
+**外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。部位別先驗（黑色素瘤、BCC、SCC 的相對腫瘤密度，§6.4）同樣持平；pooled 的下降與隨機部位常數（安慰劑）相同，外部數值沒有額外價值。
 
 **整體**：依風險挑、分群配額、機率抽樣、seed 間多樣化都試過了，**沒有任何一種「選哪些良性」的方式贏過 random**。良性預算（每 fold 約 96k 張）已經夠大，random 對良性分佈的覆蓋已經很好，良性抽樣不是這個 GBDT 的瓶頸。
 
@@ -421,6 +474,7 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 | `notebooks/top-model.author-fixes.ipynb` | 三種修法（tabular-only 排序、機率抽樣 + IPW、病人上限） |
 | `notebooks/top-model.author-metrics.ipynb` | A / B / C 的多指標比較（seed 1–5，保存 OOF） |
 | `notebooks/top-model.author-cfixes.ipynb` | 以 C 為底的修法（群內機率抽樣 / tabular 分數）＋多指標 |
+| `notebooks/top-model.author-metrics-S.ipynb`、`tools/build_author_metrics_s.py` | S（= Kaggle `wb360-bds-S`）的 6 項指標（seed 1–5），併入 §3.9 的比較 |
 | `notebooks/top-model.author-dirichlet.ipynb` | seed 間多樣化抽樣（病人 / 特徵群 Dirichlet 權重）＋集成評估 |
 | `notebooks/top-model.author-external.ipynb` | 外部資料特徵（CI5 發生率、ITA）：描述性分析＋標準 CV / LOHO ablation |
 | `notebooks/kaggle/` | Kaggle 提交用 notebook，以及產生它們的腳本 |
@@ -431,11 +485,15 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 | `tools/build_bds_failure_diag.py` | 產生診斷 notebook |
 | `tools/build_author_fixes.py` | 產生三種修法的 notebook |
 | `tools/build_author_cfixes.py`、`tools/build_author_dirichlet.py` | 產生 C 系修法、seed 間多樣化抽樣的 notebook |
-| `data/artifacts/ablation_author_metrics_*.csv`、`ablation_author_cfixes_*.csv` | 多指標：逐 fold 結果、平均、vs baseline |
+| `data/artifacts/ablation_author_metrics_*.csv`、`ablation_author_cfixes_*.csv` | 多指標：逐 fold 結果、平均、vs baseline（S 為 `ablation_author_metrics_S_*.csv`） |
 | `data/artifacts/ablation_author_dirichlet_per_fold.csv`、`ablation_author_dirichlet_summary_foldrank.csv` | 多樣化抽樣：逐 fold pAUC、集成結果 |
 | `data/artifacts/author_fixes/fixes_vs_random.png` | 修法 vs random 的 paired 差異圖 |
 | `tools/external_features.py`、`tools/build_author_external.py` | 外部特徵（CI5 發生率、ITA；`python tools/external_features.py <CI5-XII 解壓目錄>` 重建發生率表）、產生外部特徵 notebook |
 | `data/external/ci5_xii_melanoma_rates.csv` | CI5-XII 黑色素瘤發生率（登記處 × 性別 × 5 歲組；cases、person-years） |
 | `data/artifacts/ablation_author_external*.csv`、`data/artifacts/author_external_desc.png` | 外部特徵：逐 fold 結果、摘要、LOHO 逐院結果、描述圖 |
+| `notebooks/top-model.author-site.ipynb` | 部位別先驗（CI5 detailed、UTHSC 2024、Subramaniam 2017）＋安慰劑：描述性分析＋標準 CV / LOHO ablation |
+| `tools/site_features.py`、`tools/build_author_site.py` | 部位特徵（`python tools/site_features.py <CI5-XIId 解壓目錄>` 重建三張表）、產生部位先驗 notebook |
+| `data/external/ci5_xii_melanoma_site_rates.csv`、`melanoma_rtd_uthsc2024.csv`、`kc_rtd_subramaniam2017.csv` | CI5-XII 黑色素瘤部位別病例與人年；UTHSC 2024 黑色素瘤部位病例數與 %BSA；Subramaniam 2017 BCC/SCC 部位病例數與 RTD（年齡、性別分層） |
+| `data/artifacts/ablation_author_site*.csv` | 部位先驗：逐 fold 結果、摘要、LOHO 逐院結果 |
 
 未納入 repo：原始資料與影像（`data/original/`、`notebooks/images/`、`external_images_resized/`、`kaggle_dataset/`）、模型權重（`models/`）、OOF parquet、診斷用的 pickle 快取、log。

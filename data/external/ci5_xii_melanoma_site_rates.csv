@@ -1,0 +1,1009 @@
+registry,sex,age_lo,site,cases_spec,cases,person_years,rate_per_100k
+"USA, New York State",male,0,head_neck,0,0.0,2997925,0.0
+"USA, New York State",male,0,trunk,1,1.0,2997925,0.033356404846685624
+"USA, New York State",male,0,upper_limb,0,0.0,2997925,0.0
+"USA, New York State",male,0,lower_limb,0,0.0,2997925,0.0
+"USA, New York State",male,5,head_neck,0,0.0,2897856,0.0
+"USA, New York State",male,5,trunk,0,0.0,2897856,0.0
+"USA, New York State",male,5,upper_limb,0,0.0,2897856,0.0
+"USA, New York State",male,5,lower_limb,1,1.0,2897856,0.03450827094237947
+"USA, New York State",male,10,head_neck,1,1.0,2943103,0.0339777438981918
+"USA, New York State",male,10,trunk,1,1.0,2943103,0.0339777438981918
+"USA, New York State",male,10,upper_limb,0,0.0,2943103,0.0
+"USA, New York State",male,10,lower_limb,2,2.0,2943103,0.0679554877963836
+"USA, New York State",male,15,head_neck,8,8.0,3145992,0.25429181002367457
+"USA, New York State",male,15,trunk,4,4.0,3145992,0.12714590501183728
+"USA, New York State",male,15,upper_limb,3,3.0,3145992,0.09535942875887796
+"USA, New York State",male,15,lower_limb,5,5.0,3145992,0.1589323812647966
+"USA, New York State",male,20,head_neck,10,11.0,3490740,0.3151194302640701
+"USA, New York State",male,20,trunk,19,20.9,3490740,0.5987269175017331
+"USA, New York State",male,20,upper_limb,4,4.4,3490740,0.12604777210562804
+"USA, New York State",male,20,lower_limb,7,7.7,3490740,0.22058360118484907
+"USA, New York State",male,25,head_neck,16,16.372093023255815,3684118,0.44439654276154605
+"USA, New York State",male,25,trunk,35,35.81395348837209,3684118,0.972117437290882
+"USA, New York State",male,25,upper_limb,20,20.46511627906977,3684118,0.5554956784519325
+"USA, New York State",male,25,lower_limb,15,15.348837209302326,3684118,0.4166217588389494
+"USA, New York State",male,30,head_neck,47,49.48557692307692,3397517,1.4565218341240653
+"USA, New York State",male,30,trunk,97,102.1298076923077,3397517,3.0060131470220077
+"USA, New York State",male,30,upper_limb,27,28.427884615384617,3397517,0.8367253089648886
+"USA, New York State",male,30,lower_limb,37,38.95673076923077,3397517,1.1466235715444768
+"USA, New York State",male,35,head_neck,41,43.506550218340614,3056826,1.4232589692164557
+"USA, New York State",male,35,trunk,110,116.72489082969432,3056826,3.818499673507563
+"USA, New York State",male,35,upper_limb,42,44.56768558951965,3056826,1.4579726026119788
+"USA, New York State",male,35,lower_limb,36,38.200873362445414,3056826,1.2496908022388389
+"USA, New York State",male,40,head_neck,49,50.96604938271605,2983882,1.7080450695676321
+"USA, New York State",male,40,trunk,147,152.89814814814815,2983882,5.124135208702897
+"USA, New York State",male,40,upper_limb,68,70.72839506172839,2983882,2.3703482598081425
+"USA, New York State",male,40,lower_limb,60,62.407407407407405,2983882,2.091483758654243
+"USA, New York State",male,45,head_neck,85,89.13084112149532,3219904,2.7681210719790195
+"USA, New York State",male,45,trunk,248,260.0523364485981,3219904,8.07640030412702
+"USA, New York State",male,45,upper_limb,113,118.49158878504673,3219904,3.679972719219167
+"USA, New York State",male,45,lower_limb,89,93.32523364485981,3219904,2.898385593013326
+"USA, New York State",male,50,head_neck,141,148.67821782178217,3394704,4.3797108031151515
+"USA, New York State",male,50,trunk,364,383.8217821782178,3394704,11.3064874633611
+"USA, New York State",male,50,upper_limb,191,201.4009900990099,3394704,5.9327997403900286
+"USA, New York State",male,50,lower_limb,112,118.0990099009901,3394704,3.4789192194957232
+"USA, New York State",male,55,head_neck,212,221.36395759717314,3261417,6.787355238449212
+"USA, New York State",male,55,trunk,544,568.0282685512368,3261417,17.416609668473452
+"USA, New York State",male,55,upper_limb,262,273.5724381625442,3261417,8.38814656827214
+"USA, New York State",male,55,lower_limb,114,119.03533568904594,3261417,3.6498042319962747
+"USA, New York State",male,60,head_neck,270,284.71337579617835,2770852,10.27530073046768
+"USA, New York State",male,60,trunk,657,692.8025477707006,2770852,25.003231777471356
+"USA, New York State",male,60,upper_limb,349,368.0184005661713,2770852,13.281777610863779
+"USA, New York State",male,60,lower_limb,137,144.46567586694977,2770852,5.213763703978046
+"USA, New York State",male,65,head_neck,373,391.81888745148774,2238928,17.50028975703943
+"USA, New York State",male,65,trunk,626,657.5834411384217,2238928,29.370459485004506
+"USA, New York State",male,65,upper_limb,407,427.53428201811124,2238928,19.095490431943826
+"USA, New York State",male,65,lower_limb,140,147.0633893919793,2238928,6.568473367253405
+"USA, New York State",male,70,head_neck,412,433.24287652645864,1559347,27.78360919836692
+"USA, New York State",male,70,trunk,548,576.2550881953867,1559347,36.954897671614255
+"USA, New York State",male,70,upper_limb,387,406.9538670284939,1559347,26.09771058196116
+"USA, New York State",male,70,lower_limb,127,133.5481682496608,1559347,8.56436497134126
+"USA, New York State",male,75,head_neck,410,428.0561883067578,1085004,39.452037808778385
+"USA, New York State",male,75,trunk,460,480.2581624905087,1085004,44.26326193180013
+"USA, New York State",male,75,upper_limb,335,349.75322703113136,1085004,32.235201624245754
+"USA, New York State",male,75,lower_limb,112,116.93242217160213,1085004,10.777142035568728
+"USA, New York State",male,80,head_neck,375,393.1501230516817,760626,51.68770500241665
+"USA, New York State",male,80,trunk,408,427.7473338802297,760626,56.23622304262932
+"USA, New York State",male,80,upper_limb,316,331.29450369155046,760626,43.55550608203644
+"USA, New York State",male,80,lower_limb,120,125.80803937653815,760626,16.54006560077333
+"USA, New York State",male,85,head_neck,461,491.5765306122449,732176,67.1391210053655
+"USA, New York State",male,85,trunk,325,346.5561224489796,732176,47.33235211875009
+"USA, New York State",male,85,upper_limb,282,300.7040816326531,732176,41.069917838423144
+"USA, New York State",male,85,lower_limb,108,115.16326530612245,732176,15.72890470407695
+"USA, New York State",female,0,head_neck,0,0.0,2862345,0.0
+"USA, New York State",female,0,trunk,1,1.0,2862345,0.0349363895686928
+"USA, New York State",female,0,upper_limb,3,3.0,2862345,0.10480916870607841
+"USA, New York State",female,0,lower_limb,0,0.0,2862345,0.0
+"USA, New York State",female,5,head_neck,1,1.0,2770360,0.03609639180467521
+"USA, New York State",female,5,trunk,1,1.0,2770360,0.03609639180467521
+"USA, New York State",female,5,upper_limb,0,0.0,2770360,0.0
+"USA, New York State",female,5,lower_limb,2,2.0,2770360,0.07219278360935041
+"USA, New York State",female,10,head_neck,0,0.0,2817896,0.0
+"USA, New York State",female,10,trunk,2,2.0,2817896,0.07097494016812544
+"USA, New York State",female,10,upper_limb,2,2.0,2817896,0.07097494016812544
+"USA, New York State",female,10,lower_limb,4,4.0,2817896,0.1419498803362509
+"USA, New York State",female,15,head_neck,2,2.0,3037516,0.06584327457040555
+"USA, New York State",female,15,trunk,13,13.0,3037516,0.42798128470763613
+"USA, New York State",female,15,upper_limb,6,6.0,3037516,0.19752982371121666
+"USA, New York State",female,15,lower_limb,7,7.0,3037516,0.23045146099641944
+"USA, New York State",female,20,head_neck,12,12.180451127819548,3440151,0.35406733971327276
+"USA, New York State",female,20,trunk,52,52.78195488721804,3440151,1.5342918054241816
+"USA, New York State",female,20,upper_limb,28,28.42105263157895,3440151,0.8261571259976364
+"USA, New York State",female,20,lower_limb,41,41.61654135338346,3440151,1.2097300773536819
+"USA, New York State",female,25,head_neck,20,20.546875,3698095,0.5556070084732815
+"USA, New York State",female,25,trunk,119,122.25390625,3698095,3.305861700416025
+"USA, New York State",female,25,upper_limb,31,31.84765625,3698095,0.8611908631335864
+"USA, New York State",female,25,lower_limb,86,88.3515625,3698095,2.3891101364351104
+"USA, New York State",female,30,head_neck,27,27.464183381088827,3447983,0.7965289672567651
+"USA, New York State",female,30,trunk,149,151.56160458452723,3447983,4.395659856342889
+"USA, New York State",female,30,upper_limb,75,76.28939828080229,3447983,2.2125804646021248
+"USA, New York State",female,30,lower_limb,98,99.68481375358166,3447983,2.8911051404134436
+"USA, New York State",female,35,head_neck,24,24.558139534883722,3143789,0.7811637337901406
+"USA, New York State",female,35,trunk,126,128.93023255813952,3143789,4.101109602398237
+"USA, New York State",female,35,upper_limb,82,83.90697674418605,3143789,2.668976090449647
+"USA, New York State",female,35,lower_limb,112,114.6046511627907,3143789,3.6454307576873224
+"USA, New York State",female,40,head_neck,40,41.129411764705885,3113395,1.3210470166717003
+"USA, New York State",female,40,trunk,130,133.6705882352941,3113395,4.2934028041830254
+"USA, New York State",female,40,upper_limb,118,121.33176470588235,3113395,3.897088699181516
+"USA, New York State",female,40,lower_limb,137,140.86823529411765,3113395,4.524586032100573
+"USA, New York State",female,45,head_neck,47,47.883760683760684,3384685,1.414718376562684
+"USA, New York State",female,45,trunk,186,189.4974358974359,3384685,5.598672724269346
+"USA, New York State",female,45,upper_limb,143,145.6888888888889,3384685,4.304355911669443
+"USA, New York State",female,45,lower_limb,209,212.92991452991453,3384685,6.29098171705534
+"USA, New York State",female,50,head_neck,62,63.93992490613267,3615956,1.768271652258287
+"USA, New York State",female,50,trunk,226,233.07133917396746,3615956,6.445635377586659
+"USA, New York State",female,50,upper_limb,236,243.38423028785982,3615956,6.730840482789608
+"USA, New York State",female,50,lower_limb,275,283.60450563204006,3615956,7.843140393081112
+"USA, New York State",female,55,head_neck,102,105.82935153583618,3514674,3.0110716253011285
+"USA, New York State",female,55,trunk,229,237.59726962457339,3514674,6.760151001901553
+"USA, New York State",female,55,upper_limb,280,290.51194539249144,3514674,8.265686814552117
+"USA, New York State",female,55,lower_limb,268,278.061433447099,3514674,7.9114430939284555
+"USA, New York State",female,60,head_neck,93,96.40893470790378,3072553,3.1377468414020453
+"USA, New York State",female,60,trunk,223,231.17411225658648,3072553,7.523844576695226
+"USA, New York State",female,60,upper_limb,273,283.0068728522337,3072553,9.210805244115681
+"USA, New York State",female,60,lower_limb,284,294.4100801832761,3072553,9.581936590948182
+"USA, New York State",female,65,head_neck,123,127.52004454342985,2599178,4.906168201771093
+"USA, New York State",female,65,trunk,232,240.52561247216036,2599178,9.253910754560108
+"USA, New York State",female,65,upper_limb,290,300.65701559020044,2599178,11.567388443200137
+"USA, New York State",female,65,lower_limb,253,262.29732739420933,2599178,10.091549228033221
+"USA, New York State",female,70,head_neck,115,119.8152709359606,1939940,6.176235911211718
+"USA, New York State",female,70,trunk,190,197.95566502463055,1939940,10.204215853306316
+"USA, New York State",female,70,upper_limb,271,282.3472906403941,1939940,14.554434190768482
+"USA, New York State",female,70,lower_limb,236,245.88177339901478,1939940,12.674710217791002
+"USA, New York State",female,75,head_neck,132,138.60944206008583,1461366,9.484923151358785
+"USA, New York State",female,75,trunk,139,145.95994277539342,1461366,9.987911500294478
+"USA, New York State",female,75,upper_limb,238,249.91702432045778,1461366,17.10160386381357
+"USA, New York State",female,75,lower_limb,190,199.51359084406295,1461366,13.6525408996831
+"USA, New York State",female,80,head_neck,126,133.15191986644408,1138722,11.693101553008027
+"USA, New York State",female,80,trunk,106,112.01669449081803,1138722,9.837053687451197
+"USA, New York State",female,80,upper_limb,209,220.86310517529216,1138722,19.395700195068873
+"USA, New York State",female,80,lower_limb,158,166.96828046744574,1138722,14.662778137898956
+"USA, New York State",female,85,head_neck,245,259.9938800489596,1473641,17.64295917723242
+"USA, New York State",female,85,trunk,131,139.0171358629131,1473641,9.433582253948764
+"USA, New York State",female,85,upper_limb,220,233.4638922888617,1473641,15.842657220371969
+"USA, New York State",female,85,lower_limb,221,234.5250917992656,1473641,15.914669298646386
+"Spain, Girona+Tarragona (Catalonia)",male,0,head_neck,0,0.0,210492,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,0,trunk,0,0.0,210492,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,0,upper_limb,0,0.0,210492,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,0,lower_limb,0,0.0,210492,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,5,head_neck,0,0.0,234455,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,5,trunk,0,0.0,234455,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,5,upper_limb,0,0.0,234455,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,5,lower_limb,0,0.0,234455,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,10,head_neck,0,0.0,211242,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,10,trunk,0,0.0,211242,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,10,upper_limb,0,0.0,211242,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,10,lower_limb,0,0.0,211242,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,15,head_neck,0,0.0,192915,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,15,trunk,0,0.0,192915,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,15,upper_limb,0,0.0,192915,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,15,lower_limb,0,0.0,192915,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,20,head_neck,0,0.0,194579,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,20,trunk,2,2.0,194579,1.0278601493480797
+"Spain, Girona+Tarragona (Catalonia)",male,20,upper_limb,0,0.0,194579,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,20,lower_limb,0,0.0,194579,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,25,head_neck,1,1.0,209480,0.4773725415314111
+"Spain, Girona+Tarragona (Catalonia)",male,25,trunk,1,1.0,209480,0.4773725415314111
+"Spain, Girona+Tarragona (Catalonia)",male,25,upper_limb,2,2.0,209480,0.9547450830628222
+"Spain, Girona+Tarragona (Catalonia)",male,25,lower_limb,3,3.0,209480,1.4321176245942333
+"Spain, Girona+Tarragona (Catalonia)",male,30,head_neck,0,0.0,264220,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,30,trunk,1,2.0,264220,0.7569449701006736
+"Spain, Girona+Tarragona (Catalonia)",male,30,upper_limb,0,0.0,264220,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,30,lower_limb,0,0.0,264220,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,35,head_neck,2,2.4285714285714284,338526,0.7173958362345665
+"Spain, Girona+Tarragona (Catalonia)",male,35,trunk,7,8.5,338526,2.5108854268209826
+"Spain, Girona+Tarragona (Catalonia)",male,35,upper_limb,2,2.4285714285714284,338526,0.7173958362345665
+"Spain, Girona+Tarragona (Catalonia)",male,35,lower_limb,3,3.642857142857143,338526,1.0760937543518496
+"Spain, Girona+Tarragona (Catalonia)",male,40,head_neck,3,3.125,337528,0.9258491147401104
+"Spain, Girona+Tarragona (Catalonia)",male,40,trunk,16,16.666666666666668,337528,4.93786194528059
+"Spain, Girona+Tarragona (Catalonia)",male,40,upper_limb,2,2.0833333333333335,337528,0.6172327431600737
+"Spain, Girona+Tarragona (Catalonia)",male,40,lower_limb,3,3.125,337528,0.9258491147401104
+"Spain, Girona+Tarragona (Catalonia)",male,45,head_neck,3,3.1578947368421053,310233,1.0179106467855144
+"Spain, Girona+Tarragona (Catalonia)",male,45,trunk,19,20.0,310233,6.446767429641592
+"Spain, Girona+Tarragona (Catalonia)",male,45,upper_limb,9,9.473684210526315,310233,3.0537319403565433
+"Spain, Girona+Tarragona (Catalonia)",male,45,lower_limb,7,7.368421052631579,310233,2.3751248424995337
+"Spain, Girona+Tarragona (Catalonia)",male,50,head_neck,1,1.074074074074074,278922,0.38508044330460633
+"Spain, Girona+Tarragona (Catalonia)",male,50,trunk,17,18.25925925925926,278922,6.546367536178307
+"Spain, Girona+Tarragona (Catalonia)",male,50,upper_limb,5,5.37037037037037,278922,1.9254022165230318
+"Spain, Girona+Tarragona (Catalonia)",male,50,lower_limb,4,4.296296296296296,278922,1.5403217732184253
+"Spain, Girona+Tarragona (Catalonia)",male,55,head_neck,5,6.166666666666666,244853,2.5185179134691698
+"Spain, Girona+Tarragona (Catalonia)",male,55,trunk,15,18.5,244853,7.55555374040751
+"Spain, Girona+Tarragona (Catalonia)",male,55,upper_limb,7,8.633333333333333,244853,3.5259250788568375
+"Spain, Girona+Tarragona (Catalonia)",male,55,lower_limb,3,3.7,244853,1.511110748081502
+"Spain, Girona+Tarragona (Catalonia)",male,60,head_neck,6,7.241379310344827,210964,3.432518965484551
+"Spain, Girona+Tarragona (Catalonia)",male,60,trunk,15,18.10344827586207,210964,8.581297413711377
+"Spain, Girona+Tarragona (Catalonia)",male,60,upper_limb,4,4.827586206896552,210964,2.2883459769897008
+"Spain, Girona+Tarragona (Catalonia)",male,60,lower_limb,4,4.827586206896552,210964,2.2883459769897008
+"Spain, Girona+Tarragona (Catalonia)",male,65,head_neck,12,13.224489795918368,187837,7.040407265830676
+"Spain, Girona+Tarragona (Catalonia)",male,65,trunk,24,26.448979591836736,187837,14.080814531661352
+"Spain, Girona+Tarragona (Catalonia)",male,65,upper_limb,6,6.612244897959184,187837,3.520203632915338
+"Spain, Girona+Tarragona (Catalonia)",male,65,lower_limb,7,7.714285714285714,187837,4.106904238401228
+"Spain, Girona+Tarragona (Catalonia)",male,70,head_neck,11,14.193548387096774,145251,9.771738843172697
+"Spain, Girona+Tarragona (Catalonia)",male,70,trunk,13,16.774193548387096,145251,11.548418632840459
+"Spain, Girona+Tarragona (Catalonia)",male,70,upper_limb,6,7.741935483870968,145251,5.3300393690032895
+"Spain, Girona+Tarragona (Catalonia)",male,70,lower_limb,1,1.2903225806451613,145251,0.8883398948338815
+"Spain, Girona+Tarragona (Catalonia)",male,75,head_neck,17,19.42857142857143,109671,17.715322581695645
+"Spain, Girona+Tarragona (Catalonia)",male,75,trunk,15,17.142857142857142,109671,15.631166983849097
+"Spain, Girona+Tarragona (Catalonia)",male,75,upper_limb,5,5.714285714285714,109671,5.210388994616366
+"Spain, Girona+Tarragona (Catalonia)",male,75,lower_limb,5,5.714285714285714,109671,5.210388994616366
+"Spain, Girona+Tarragona (Catalonia)",male,80,head_neck,11,13.972972972972974,90819,15.385517317932342
+"Spain, Girona+Tarragona (Catalonia)",male,80,trunk,11,13.972972972972974,90819,15.385517317932342
+"Spain, Girona+Tarragona (Catalonia)",male,80,upper_limb,7,8.891891891891891,90819,9.790783747775125
+"Spain, Girona+Tarragona (Catalonia)",male,80,lower_limb,8,10.162162162162161,90819,11.189467140314429
+"Spain, Girona+Tarragona (Catalonia)",male,85,head_neck,14,16.5,74892,22.03172568498638
+"Spain, Girona+Tarragona (Catalonia)",male,85,trunk,8,9.428571428571429,74892,12.589557534277931
+"Spain, Girona+Tarragona (Catalonia)",male,85,upper_limb,3,3.5357142857142856,74892,4.7210840753542245
+"Spain, Girona+Tarragona (Catalonia)",male,85,lower_limb,3,3.5357142857142856,74892,4.7210840753542245
+"Spain, Girona+Tarragona (Catalonia)",female,0,head_neck,0,0.0,195793,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,0,trunk,0,0.0,195793,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,0,upper_limb,0,0.0,195793,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,0,lower_limb,0,0.0,195793,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,5,head_neck,0,0.0,217038,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,5,trunk,0,0.0,217038,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,5,upper_limb,0,0.0,217038,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,5,lower_limb,0,0.0,217038,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,10,head_neck,0,0.0,197615,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,10,trunk,0,0.0,197615,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,10,upper_limb,0,0.0,197615,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,10,lower_limb,0,0.0,197615,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,15,head_neck,0,0.0,179644,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,15,trunk,1,1.0,179644,0.5566564984079624
+"Spain, Girona+Tarragona (Catalonia)",female,15,upper_limb,0,0.0,179644,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,15,lower_limb,0,0.0,179644,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,20,head_neck,0,0.0,185642,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,20,trunk,4,5.0,185642,2.6933560293468073
+"Spain, Girona+Tarragona (Catalonia)",female,20,upper_limb,0,0.0,185642,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,20,lower_limb,0,0.0,185642,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,25,head_neck,0,0.0,213264,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,25,trunk,5,5.0,213264,2.3445119663890766
+"Spain, Girona+Tarragona (Catalonia)",female,25,upper_limb,2,2.0,213264,0.9378047865556306
+"Spain, Girona+Tarragona (Catalonia)",female,25,lower_limb,2,2.0,213264,0.9378047865556306
+"Spain, Girona+Tarragona (Catalonia)",female,30,head_neck,1,1.0434782608695652,263057,0.3966738238745082
+"Spain, Girona+Tarragona (Catalonia)",female,30,trunk,8,8.347826086956522,263057,3.173390590996066
+"Spain, Girona+Tarragona (Catalonia)",female,30,upper_limb,4,4.173913043478261,263057,1.586695295498033
+"Spain, Girona+Tarragona (Catalonia)",female,30,lower_limb,10,10.434782608695652,263057,3.9667382387450827
+"Spain, Girona+Tarragona (Catalonia)",female,35,head_neck,0,0.0,318558,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,35,trunk,14,15.68,318558,4.922180576221598
+"Spain, Girona+Tarragona (Catalonia)",female,35,upper_limb,3,3.36,318558,1.054752980618914
+"Spain, Girona+Tarragona (Catalonia)",female,35,lower_limb,8,8.96,318558,2.812674614983771
+"Spain, Girona+Tarragona (Catalonia)",female,40,head_neck,3,3.193548387096774,309829,1.0307454715655326
+"Spain, Girona+Tarragona (Catalonia)",female,40,trunk,8,8.516129032258064,309829,2.7486545908414204
+"Spain, Girona+Tarragona (Catalonia)",female,40,upper_limb,10,10.64516129032258,309829,3.435818238551775
+"Spain, Girona+Tarragona (Catalonia)",female,40,lower_limb,10,10.64516129032258,309829,3.435818238551775
+"Spain, Girona+Tarragona (Catalonia)",female,45,head_neck,0,0.0,287571,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,45,trunk,17,20.885714285714286,287571,7.262802676804784
+"Spain, Girona+Tarragona (Catalonia)",female,45,upper_limb,9,11.057142857142857,287571,3.845013181837827
+"Spain, Girona+Tarragona (Catalonia)",female,45,lower_limb,9,11.057142857142857,287571,3.845013181837827
+"Spain, Girona+Tarragona (Catalonia)",female,50,head_neck,6,7.2727272727272725,268661,2.707027545020406
+"Spain, Girona+Tarragona (Catalonia)",female,50,trunk,9,10.909090909090908,268661,4.060541317530609
+"Spain, Girona+Tarragona (Catalonia)",female,50,upper_limb,7,8.484848484848484,268661,3.1581988025238066
+"Spain, Girona+Tarragona (Catalonia)",female,50,lower_limb,11,13.333333333333332,268661,4.96288383253741
+"Spain, Girona+Tarragona (Catalonia)",female,55,head_neck,3,3.3870967741935485,242418,1.3972133975998269
+"Spain, Girona+Tarragona (Catalonia)",female,55,trunk,13,14.67741935483871,242418,6.05459138959925
+"Spain, Girona+Tarragona (Catalonia)",female,55,upper_limb,5,5.645161290322581,242418,2.3286889959997117
+"Spain, Girona+Tarragona (Catalonia)",female,55,lower_limb,10,11.290322580645162,242418,4.657377991999423
+"Spain, Girona+Tarragona (Catalonia)",female,60,head_neck,2,2.3783783783783785,212129,1.121194357385543
+"Spain, Girona+Tarragona (Catalonia)",female,60,trunk,14,16.64864864864865,212129,7.8483605016988
+"Spain, Girona+Tarragona (Catalonia)",female,60,upper_limb,8,9.513513513513514,212129,4.484777429542172
+"Spain, Girona+Tarragona (Catalonia)",female,60,lower_limb,13,15.45945945945946,212129,7.28776332300603
+"Spain, Girona+Tarragona (Catalonia)",female,65,head_neck,1,1.0810810810810811,194424,0.5560430199363665
+"Spain, Girona+Tarragona (Catalonia)",female,65,trunk,13,14.054054054054054,194424,7.228559259172764
+"Spain, Girona+Tarragona (Catalonia)",female,65,upper_limb,14,15.135135135135135,194424,7.784602279109131
+"Spain, Girona+Tarragona (Catalonia)",female,65,lower_limb,9,9.72972972972973,194424,5.004387179427298
+"Spain, Girona+Tarragona (Catalonia)",female,70,head_neck,3,3.576923076923077,156369,2.287488617899377
+"Spain, Girona+Tarragona (Catalonia)",female,70,trunk,7,8.346153846153847,156369,5.337473441765213
+"Spain, Girona+Tarragona (Catalonia)",female,70,upper_limb,8,9.538461538461538,156369,6.0999696477316725
+"Spain, Girona+Tarragona (Catalonia)",female,70,lower_limb,8,9.538461538461538,156369,6.0999696477316725
+"Spain, Girona+Tarragona (Catalonia)",female,75,head_neck,3,3.375,130810,2.580077975689932
+"Spain, Girona+Tarragona (Catalonia)",female,75,trunk,4,4.5,130810,3.440103967586576
+"Spain, Girona+Tarragona (Catalonia)",female,75,upper_limb,8,9.0,130810,6.880207935173152
+"Spain, Girona+Tarragona (Catalonia)",female,75,lower_limb,9,10.125,130810,7.740233927069796
+"Spain, Girona+Tarragona (Catalonia)",female,80,head_neck,14,17.652173913043477,127802,13.812126502749157
+"Spain, Girona+Tarragona (Catalonia)",female,80,trunk,0,0.0,127802,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,80,upper_limb,1,1.2608695652173914,127802,0.9865804644820827
+"Spain, Girona+Tarragona (Catalonia)",female,80,lower_limb,8,10.08695652173913,127802,7.892643715856662
+"Spain, Girona+Tarragona (Catalonia)",female,85,head_neck,12,15.724137931034482,141808,11.088329241674998
+"Spain, Girona+Tarragona (Catalonia)",female,85,trunk,0,0.0,141808,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,85,upper_limb,7,9.172413793103448,141808,6.4681920576437495
+"Spain, Girona+Tarragona (Catalonia)",female,85,lower_limb,10,13.10344827586207,141808,9.240274368062499
+"Switzerland, Basel",male,0,head_neck,0,0.0,57061,0.0
+"Switzerland, Basel",male,0,trunk,0,0.0,57061,0.0
+"Switzerland, Basel",male,0,upper_limb,0,0.0,57061,0.0
+"Switzerland, Basel",male,0,lower_limb,0,0.0,57061,0.0
+"Switzerland, Basel",male,5,head_neck,0,0.0,54611,0.0
+"Switzerland, Basel",male,5,trunk,0,0.0,54611,0.0
+"Switzerland, Basel",male,5,upper_limb,0,0.0,54611,0.0
+"Switzerland, Basel",male,5,lower_limb,0,0.0,54611,0.0
+"Switzerland, Basel",male,10,head_neck,0,0.0,53459,0.0
+"Switzerland, Basel",male,10,trunk,0,0.0,53459,0.0
+"Switzerland, Basel",male,10,upper_limb,0,0.0,53459,0.0
+"Switzerland, Basel",male,10,lower_limb,0,0.0,53459,0.0
+"Switzerland, Basel",male,15,head_neck,0,0.0,57454,0.0
+"Switzerland, Basel",male,15,trunk,0,0.0,57454,0.0
+"Switzerland, Basel",male,15,upper_limb,0,0.0,57454,0.0
+"Switzerland, Basel",male,15,lower_limb,0,0.0,57454,0.0
+"Switzerland, Basel",male,20,head_neck,0,0.0,63373,0.0
+"Switzerland, Basel",male,20,trunk,0,0.0,63373,0.0
+"Switzerland, Basel",male,20,upper_limb,0,0.0,63373,0.0
+"Switzerland, Basel",male,20,lower_limb,1,1.0,63373,1.5779590677417827
+"Switzerland, Basel",male,25,head_neck,0,0.0,75292,0.0
+"Switzerland, Basel",male,25,trunk,2,2.0,75292,2.6563247091324445
+"Switzerland, Basel",male,25,upper_limb,0,0.0,75292,0.0
+"Switzerland, Basel",male,25,lower_limb,0,0.0,75292,0.0
+"Switzerland, Basel",male,30,head_neck,2,2.0,82620,2.420721374969741
+"Switzerland, Basel",male,30,trunk,2,2.0,82620,2.420721374969741
+"Switzerland, Basel",male,30,upper_limb,0,0.0,82620,0.0
+"Switzerland, Basel",male,30,lower_limb,0,0.0,82620,0.0
+"Switzerland, Basel",male,35,head_neck,0,0.0,80420,0.0
+"Switzerland, Basel",male,35,trunk,2,5.0,80420,6.217358865953742
+"Switzerland, Basel",male,35,upper_limb,0,0.0,80420,0.0
+"Switzerland, Basel",male,35,lower_limb,0,0.0,80420,0.0
+"Switzerland, Basel",male,40,head_neck,0,0.0,81669,0.0
+"Switzerland, Basel",male,40,trunk,4,4.0,81669,4.8978192459807275
+"Switzerland, Basel",male,40,upper_limb,1,1.0,81669,1.2244548114951819
+"Switzerland, Basel",male,40,lower_limb,2,2.0,81669,2.4489096229903637
+"Switzerland, Basel",male,45,head_neck,0,0.0,92161,0.0
+"Switzerland, Basel",male,45,trunk,6,6.0,92161,6.510346024891223
+"Switzerland, Basel",male,45,upper_limb,3,3.0,92161,3.2551730124456113
+"Switzerland, Basel",male,45,lower_limb,2,2.0,92161,2.1701153416304075
+"Switzerland, Basel",male,50,head_neck,2,2.6666666666666665,92957,2.868709905296714
+"Switzerland, Basel",male,50,trunk,3,4.0,92957,4.303064857945071
+"Switzerland, Basel",male,50,upper_limb,3,4.0,92957,4.303064857945071
+"Switzerland, Basel",male,50,lower_limb,1,1.3333333333333333,92957,1.434354952648357
+"Switzerland, Basel",male,55,head_neck,2,2.0,80919,2.471607409879015
+"Switzerland, Basel",male,55,trunk,6,6.0,80919,7.4148222296370445
+"Switzerland, Basel",male,55,upper_limb,4,4.0,80919,4.94321481975803
+"Switzerland, Basel",male,55,lower_limb,5,5.0,80919,6.179018524697537
+"Switzerland, Basel",male,60,head_neck,5,5.1923076923076925,68704,7.5575042098097525
+"Switzerland, Basel",male,60,trunk,13,13.5,68704,19.649510945505355
+"Switzerland, Basel",male,60,upper_limb,5,5.1923076923076925,68704,7.5575042098097525
+"Switzerland, Basel",male,60,lower_limb,3,3.1153846153846154,68704,4.534502525885852
+"Switzerland, Basel",male,65,head_neck,9,9.264705882352942,62327,14.86467483169885
+"Switzerland, Basel",male,65,trunk,15,15.441176470588236,62327,24.774458052831417
+"Switzerland, Basel",male,65,upper_limb,4,4.117647058823529,62327,6.6065221474217095
+"Switzerland, Basel",male,65,lower_limb,6,6.176470588235294,62327,9.909783221132566
+"Switzerland, Basel",male,70,head_neck,7,8.06060606060606,53320,15.117415717565756
+"Switzerland, Basel",male,70,trunk,13,14.969696969696969,53320,28.0752006183364
+"Switzerland, Basel",male,70,upper_limb,8,9.212121212121213,53320,17.277046534360863
+"Switzerland, Basel",male,70,lower_limb,5,5.757575757575758,53320,10.79815408397554
+"Switzerland, Basel",male,75,head_neck,10,10.882352941176471,40550,26.836875317327916
+"Switzerland, Basel",male,75,trunk,14,15.235294117647058,40550,37.571625444259084
+"Switzerland, Basel",male,75,upper_limb,6,6.529411764705882,40550,16.102125190396748
+"Switzerland, Basel",male,75,lower_limb,4,4.352941176470588,40550,10.734750126931166
+"Switzerland, Basel",male,80,head_neck,3,3.3636363636363638,30082,11.181558286139099
+"Switzerland, Basel",male,80,trunk,14,15.696969696969697,30082,52.180605335315796
+"Switzerland, Basel",male,80,upper_limb,11,12.333333333333334,30082,40.9990470491767
+"Switzerland, Basel",male,80,lower_limb,5,5.606060606060606,30082,18.6359304768985
+"Switzerland, Basel",male,85,head_neck,8,9.454545454545455,24398,38.75131344596055
+"Switzerland, Basel",male,85,trunk,5,5.909090909090909,24398,24.219570903725344
+"Switzerland, Basel",male,85,upper_limb,8,9.454545454545455,24398,38.75131344596055
+"Switzerland, Basel",male,85,lower_limb,1,1.1818181818181819,24398,4.8439141807450685
+"Switzerland, Basel",female,0,head_neck,0,0.0,53946,0.0
+"Switzerland, Basel",female,0,trunk,0,0.0,53946,0.0
+"Switzerland, Basel",female,0,upper_limb,0,0.0,53946,0.0
+"Switzerland, Basel",female,0,lower_limb,0,0.0,53946,0.0
+"Switzerland, Basel",female,5,head_neck,0,0.0,51810,0.0
+"Switzerland, Basel",female,5,trunk,0,0.0,51810,0.0
+"Switzerland, Basel",female,5,upper_limb,0,0.0,51810,0.0
+"Switzerland, Basel",female,5,lower_limb,0,0.0,51810,0.0
+"Switzerland, Basel",female,10,head_neck,0,0.0,49885,0.0
+"Switzerland, Basel",female,10,trunk,0,0.0,49885,0.0
+"Switzerland, Basel",female,10,upper_limb,0,0.0,49885,0.0
+"Switzerland, Basel",female,10,lower_limb,0,0.0,49885,0.0
+"Switzerland, Basel",female,15,head_neck,0,0.0,54004,0.0
+"Switzerland, Basel",female,15,trunk,0,0.0,54004,0.0
+"Switzerland, Basel",female,15,upper_limb,0,0.0,54004,0.0
+"Switzerland, Basel",female,15,lower_limb,0,0.0,54004,0.0
+"Switzerland, Basel",female,20,head_neck,0,0.0,63111,0.0
+"Switzerland, Basel",female,20,trunk,1,1.0,63111,1.584509831883507
+"Switzerland, Basel",female,20,upper_limb,0,0.0,63111,0.0
+"Switzerland, Basel",female,20,lower_limb,0,0.0,63111,0.0
+"Switzerland, Basel",female,25,head_neck,1,1.0,77367,1.29254074734706
+"Switzerland, Basel",female,25,trunk,1,1.0,77367,1.29254074734706
+"Switzerland, Basel",female,25,upper_limb,0,0.0,77367,0.0
+"Switzerland, Basel",female,25,lower_limb,1,1.0,77367,1.29254074734706
+"Switzerland, Basel",female,30,head_neck,0,0.0,83461,0.0
+"Switzerland, Basel",female,30,trunk,2,2.0,83461,2.3963288242412624
+"Switzerland, Basel",female,30,upper_limb,1,1.0,83461,1.1981644121206312
+"Switzerland, Basel",female,30,lower_limb,1,1.0,83461,1.1981644121206312
+"Switzerland, Basel",female,35,head_neck,1,1.1666666666666667,79895,1.4602499113419698
+"Switzerland, Basel",female,35,trunk,1,1.1666666666666667,79895,1.4602499113419698
+"Switzerland, Basel",female,35,upper_limb,3,3.5,79895,4.380749734025909
+"Switzerland, Basel",female,35,lower_limb,1,1.1666666666666667,79895,1.4602499113419698
+"Switzerland, Basel",female,40,head_neck,1,1.0,82084,1.2182642171434142
+"Switzerland, Basel",female,40,trunk,3,3.0,82084,3.6547926514302422
+"Switzerland, Basel",female,40,upper_limb,3,3.0,82084,3.6547926514302422
+"Switzerland, Basel",female,40,lower_limb,0,0.0,82084,0.0
+"Switzerland, Basel",female,45,head_neck,0,0.0,92717,0.0
+"Switzerland, Basel",female,45,trunk,4,4.705882352941177,92717,5.075533454427102
+"Switzerland, Basel",female,45,upper_limb,5,5.882352941176471,92717,6.344416818033879
+"Switzerland, Basel",female,45,lower_limb,8,9.411764705882353,92717,10.151066908854204
+"Switzerland, Basel",female,50,head_neck,0,0.0,92548,0.0
+"Switzerland, Basel",female,50,trunk,5,5.5,92548,5.942862082378873
+"Switzerland, Basel",female,50,upper_limb,5,5.5,92548,5.942862082378873
+"Switzerland, Basel",female,50,lower_limb,10,11.0,92548,11.885724164757747
+"Switzerland, Basel",female,55,head_neck,4,4.181818181818182,81075,5.157962604771115
+"Switzerland, Basel",female,55,trunk,6,6.2727272727272725,81075,7.7369439071566735
+"Switzerland, Basel",female,55,upper_limb,7,7.318181818181818,81075,9.026434558349452
+"Switzerland, Basel",female,55,lower_limb,5,5.2272727272727275,81075,6.447453255963895
+"Switzerland, Basel",female,60,head_neck,1,1.1428571428571428,72109,1.584902221438576
+"Switzerland, Basel",female,60,trunk,5,5.714285714285714,72109,7.924511107192881
+"Switzerland, Basel",female,60,upper_limb,3,3.4285714285714284,72109,4.754706664315728
+"Switzerland, Basel",female,60,lower_limb,5,5.714285714285714,72109,7.924511107192881
+"Switzerland, Basel",female,65,head_neck,1,1.125,69269,1.6241031341581371
+"Switzerland, Basel",female,65,trunk,6,6.75,69269,9.744618804948823
+"Switzerland, Basel",female,65,upper_limb,8,9.0,69269,12.992825073265097
+"Switzerland, Basel",female,65,lower_limb,9,10.125,69269,14.616928207423234
+"Switzerland, Basel",female,70,head_neck,4,4.0,62709,6.378669728428136
+"Switzerland, Basel",female,70,trunk,6,6.0,62709,9.568004592642204
+"Switzerland, Basel",female,70,upper_limb,6,6.0,62709,9.568004592642204
+"Switzerland, Basel",female,70,lower_limb,11,11.0,62709,17.541341753177374
+"Switzerland, Basel",female,75,head_neck,3,3.2,53401,5.992397146120859
+"Switzerland, Basel",female,75,trunk,2,2.1333333333333333,53401,3.9949314307472394
+"Switzerland, Basel",female,75,upper_limb,4,4.266666666666667,53401,7.989862861494479
+"Switzerland, Basel",female,75,lower_limb,6,6.4,53401,11.984794292241718
+"Switzerland, Basel",female,80,head_neck,6,6.0,44776,13.400035733428622
+"Switzerland, Basel",female,80,trunk,3,3.0,44776,6.700017866714311
+"Switzerland, Basel",female,80,upper_limb,7,7.0,44776,15.633375022333393
+"Switzerland, Basel",female,80,lower_limb,14,14.0,44776,31.266750044666786
+"Switzerland, Basel",female,85,head_neck,10,10.967741935483872,50471,21.73077992408288
+"Switzerland, Basel",female,85,trunk,5,5.483870967741936,50471,10.86538996204144
+"Switzerland, Basel",female,85,upper_limb,7,7.67741935483871,50471,15.211545946858019
+"Switzerland, Basel",female,85,lower_limb,9,9.870967741935484,50471,19.557701931674593
+"Australia, Queensland",male,0,head_neck,2,2.0,813645,0.24580744673659888
+"Australia, Queensland",male,0,trunk,0,0.0,813645,0.0
+"Australia, Queensland",male,0,upper_limb,0,0.0,813645,0.0
+"Australia, Queensland",male,0,lower_limb,0,0.0,813645,0.0
+"Australia, Queensland",male,5,head_neck,0,0.0,830699,0.0
+"Australia, Queensland",male,5,trunk,0,0.0,830699,0.0
+"Australia, Queensland",male,5,upper_limb,0,0.0,830699,0.0
+"Australia, Queensland",male,5,lower_limb,0,0.0,830699,0.0
+"Australia, Queensland",male,10,head_neck,0,0.0,780820,0.0
+"Australia, Queensland",male,10,trunk,0,0.0,780820,0.0
+"Australia, Queensland",male,10,upper_limb,0,0.0,780820,0.0
+"Australia, Queensland",male,10,lower_limb,0,0.0,780820,0.0
+"Australia, Queensland",male,15,head_neck,7,7.0,785733,0.890887871579786
+"Australia, Queensland",male,15,trunk,9,9.0,785733,1.145427263459725
+"Australia, Queensland",male,15,upper_limb,7,7.0,785733,0.890887871579786
+"Australia, Queensland",male,15,lower_limb,2,2.0,785733,0.25453939187993885
+"Australia, Queensland",male,20,head_neck,14,14.202898550724637,858514,1.654358408916411
+"Australia, Queensland",male,20,trunk,34,34.492753623188406,858514,4.017727564511285
+"Australia, Queensland",male,20,upper_limb,9,9.130434782608695,858514,1.0635161200176928
+"Australia, Queensland",male,20,lower_limb,12,12.173913043478262,858514,1.418021493356924
+"Australia, Queensland",male,25,head_neck,31,32.06285714285714,863572,3.7128180560343713
+"Australia, Queensland",male,25,trunk,92,95.15428571428572,863572,11.01868584371491
+"Australia, Queensland",male,25,upper_limb,27,27.925714285714285,863572,3.2337447584815493
+"Australia, Queensland",male,25,lower_limb,25,25.857142857142858,863572,2.9942081097051387
+"Australia, Queensland",male,30,head_neck,48,49.56734693877551,833153,5.949369076121133
+"Australia, Queensland",male,30,trunk,108,111.5265306122449,833153,13.386080421272553
+"Australia, Queensland",male,30,upper_limb,49,50.6,833153,6.0733142652069905
+"Australia, Queensland",male,30,lower_limb,40,41.30612244897959,833153,4.957807563434279
+"Australia, Queensland",male,35,head_neck,48,50.45045045045045,772372,6.531884953163818
+"Australia, Queensland",male,35,trunk,159,167.11711711711712,772372,21.63686890735515
+"Australia, Queensland",male,35,upper_limb,58,60.96096096096096,772372,7.8926943184062806
+"Australia, Queensland",male,35,lower_limb,68,71.47147147147147,772372,9.253503683648743
+"Australia, Queensland",male,40,head_neck,75,77.151051625239,824874,9.353071090280334
+"Australia, Queensland",male,40,trunk,250,257.17017208413,824874,31.17690363426778
+"Australia, Queensland",male,40,upper_limb,117,120.35564053537286,824874,14.590790900837321
+"Australia, Queensland",male,40,lower_limb,81,83.32313575525812,824874,10.10131677750276
+"Australia, Queensland",male,45,head_neck,94,99.08872180451128,784234,12.63509638762299
+"Australia, Queensland",male,45,trunk,308,324.6736842105263,784234,41.40010305731788
+"Australia, Queensland",male,45,upper_limb,143,150.74135338345866,784234,19.22147641946902
+"Australia, Queensland",male,45,lower_limb,120,126.49624060150376,784234,16.1299102820719
+"Australia, Queensland",male,50,head_neck,128,134.883295194508,769084,17.53817465901098
+"Australia, Queensland",male,50,trunk,444,467.87643020594965,769084,60.83554334844433
+"Australia, Queensland",male,50,upper_limb,169,178.08810068649885,769084,23.155871229475434
+"Australia, Queensland",male,50,lower_limb,133,140.15217391304347,769084,18.223259606628595
+"Australia, Queensland",male,55,head_neck,181,189.18434782608696,709089,26.679915754734168
+"Australia, Queensland",male,55,trunk,541,565.4626086956522,709089,79.74494156525516
+"Australia, Queensland",male,55,upper_limb,272,284.2991304347826,709089,40.093575056838084
+"Australia, Queensland",male,55,lower_limb,156,163.05391304347827,709089,22.994844517892435
+"Australia, Queensland",male,60,head_neck,247,257.5036544850498,633890,40.622766487095525
+"Australia, Queensland",male,60,trunk,676,704.7468438538206,633890,111.17809775415617
+"Australia, Queensland",male,60,upper_limb,345,359.67109634551497,633890,56.74030136861521
+"Australia, Queensland",male,60,lower_limb,237,247.07840531561462,633890,38.978120070613926
+"Australia, Queensland",male,65,head_neck,335,351.45089285714283,579769,60.61912466122591
+"Australia, Queensland",male,65,trunk,791,829.84375,579769,143.13351524486475
+"Australia, Queensland",male,65,upper_limb,407,426.98660714285717,579769,73.64771264811625
+"Australia, Queensland",male,65,lower_limb,259,271.71875,579769,46.866726230619435
+"Australia, Queensland",male,70,head_neck,339,357.2585278276481,426652,83.73534586211903
+"Australia, Queensland",male,70,trunk,718,756.6714542190305,426652,177.3509685221282
+"Australia, Queensland",male,70,upper_limb,388,408.89766606822263,426652,95.83868493953447
+"Australia, Queensland",male,70,lower_limb,226,238.17235188509875,426652,55.82356390807936
+"Australia, Queensland",male,75,head_neck,345,364.94646680942185,288794,126.36913052536474
+"Australia, Queensland",male,75,trunk,544,575.4518201284797,288794,199.26031016173454
+"Australia, Queensland",male,75,upper_limb,336,355.42612419700214,288794,123.07254451165957
+"Australia, Queensland",male,75,lower_limb,176,186.17558886509636,288794,64.46657093467881
+"Australia, Queensland",male,80,head_neck,274,290.8291746641075,183259,158.69844027529751
+"Australia, Queensland",male,80,trunk,374,396.97120921305185,183259,216.6175790619025
+"Australia, Queensland",male,80,upper_limb,259,274.90786948176583,183259,150.01056945730676
+"Australia, Queensland",male,80,lower_limb,135,143.29174664107487,183259,78.19083736191666
+"Australia, Queensland",male,85,head_neck,270,285.4462242562929,150493,189.6740873371472
+"Australia, Queensland",male,85,trunk,274,289.675057208238,150493,192.48407381621604
+"Australia, Queensland",male,85,upper_limb,216,228.35697940503434,150493,151.73926986971776
+"Australia, Queensland",male,85,lower_limb,114,120.52173913043478,150493,80.08461465346214
+"Australia, Queensland",female,0,head_neck,0,0.0,773365,0.0
+"Australia, Queensland",female,0,trunk,1,1.0,773365,0.12930505000872808
+"Australia, Queensland",female,0,upper_limb,0,0.0,773365,0.0
+"Australia, Queensland",female,0,lower_limb,0,0.0,773365,0.0
+"Australia, Queensland",female,5,head_neck,0,0.0,786841,0.0
+"Australia, Queensland",female,5,trunk,0,0.0,786841,0.0
+"Australia, Queensland",female,5,upper_limb,0,0.0,786841,0.0
+"Australia, Queensland",female,5,lower_limb,0,0.0,786841,0.0
+"Australia, Queensland",female,10,head_neck,1,1.0,739853,0.13516198488078038
+"Australia, Queensland",female,10,trunk,2,2.0,739853,0.27032396976156076
+"Australia, Queensland",female,10,upper_limb,0,0.0,739853,0.0
+"Australia, Queensland",female,10,lower_limb,1,1.0,739853,0.13516198488078038
+"Australia, Queensland",female,15,head_neck,9,9.0,752893,1.195388986217165
+"Australia, Queensland",female,15,trunk,12,12.0,752893,1.5938519816228867
+"Australia, Queensland",female,15,upper_limb,11,11.0,752893,1.4610309831543127
+"Australia, Queensland",female,15,lower_limb,6,6.0,752893,0.7969259908114433
+"Australia, Queensland",female,20,head_neck,11,11.0,837602,1.3132728909434315
+"Australia, Queensland",female,20,trunk,39,39.0,837602,4.65614934061762
+"Australia, Queensland",female,20,upper_limb,32,32.0,837602,3.820430228199073
+"Australia, Queensland",female,20,lower_limb,27,27.0,837602,3.223488005042968
+"Australia, Queensland",female,25,head_neck,37,37.43529411764706,863743,4.334077858535127
+"Australia, Queensland",female,25,trunk,93,94.09411764705882,863743,10.893763266047749
+"Australia, Queensland",female,25,upper_limb,70,70.82352941176471,863743,8.19960675939078
+"Australia, Queensland",female,25,lower_limb,55,55.64705882352941,863743,6.442548168092756
+"Australia, Queensland",female,30,head_neck,42,42.93593314763231,844700,5.082980128759597
+"Australia, Queensland",female,30,trunk,107,109.38440111420613,844700,12.949496994697068
+"Australia, Queensland",female,30,upper_limb,99,101.20612813370474,844700,11.981310303504763
+"Australia, Queensland",female,30,lower_limb,111,113.47353760445682,844700,13.43359034029322
+"Australia, Queensland",female,35,head_neck,49,50.557457212713935,790292,6.397313551537145
+"Australia, Queensland",female,35,trunk,136,140.32273838630806,790292,17.755809041001058
+"Australia, Queensland",female,35,upper_limb,120,123.81418092909536,790292,15.66689033029505
+"Australia, Queensland",female,35,lower_limb,104,107.30562347188264,790292,13.577971619589043
+"Australia, Queensland",female,40,head_neck,49,49.44064748201439,847329,5.834882021270887
+"Australia, Queensland",female,40,trunk,170,171.52877697841726,847329,20.24346823706226
+"Australia, Queensland",female,40,upper_limb,174,175.56474820143885,847329,20.719785136757842
+"Australia, Queensland",female,40,lower_limb,163,164.4658273381295,847329,19.409913662594988
+"Australia, Queensland",female,45,head_neck,64,65.60235640648011,816253,8.037012593703192
+"Australia, Queensland",female,45,trunk,223,228.58321060382917,816253,28.003965756184563
+"Australia, Queensland",female,45,upper_limb,217,222.43298969072166,816253,27.25049582552489
+"Australia, Queensland",female,45,lower_limb,175,179.38144329896906,816253,21.976206310907163
+"Australia, Queensland",female,50,head_neck,61,63.29442282749676,796091,7.95065172543048
+"Australia, Queensland",female,50,trunk,248,257.32814526588845,796091,32.32396111322556
+"Australia, Queensland",female,50,upper_limb,246,255.25291828793775,796091,32.06328400747374
+"Australia, Queensland",female,50,lower_limb,216,224.12451361867704,796091,28.15312742119645
+"Australia, Queensland",female,55,head_neck,87,90.3764553686934,732338,12.340811943213843
+"Australia, Queensland",female,55,trunk,238,247.23673997412678,732338,33.75992232741258
+"Australia, Queensland",female,55,upper_limb,248,257.6248382923674,732338,35.178406458816475
+"Australia, Queensland",female,55,lower_limb,200,207.76196636481242,732338,28.369682628077804
+"Australia, Queensland",female,60,head_neck,100,104.4340723453909,649273,16.08477055805353
+"Australia, Queensland",female,60,trunk,233,243.3313885647608,649273,37.47751540026473
+"Australia, Queensland",female,60,upper_limb,263,274.66161026837807,649273,42.302946567680785
+"Australia, Queensland",female,60,lower_limb,261,272.57292882147027,649273,41.98125115651972
+"Australia, Queensland",female,65,head_neck,111,114.85495403472932,579151,19.8316076523617
+"Australia, Queensland",female,65,trunk,240,248.33503575076608,579151,42.87915168078206
+"Australia, Queensland",female,65,upper_limb,350,362.1552604698672,579151,62.5320962011405
+"Australia, Queensland",female,65,lower_limb,278,287.6547497446374,579151,49.66835069690588
+"Australia, Queensland",female,70,head_neck,107,109.9498746867168,431816,25.462204894380196
+"Australia, Queensland",female,70,trunk,200,205.51378446115288,431816,47.592906344635885
+"Australia, Queensland",female,70,upper_limb,273,280.5263157894737,431816,64.96431716042798
+"Australia, Queensland",female,70,lower_limb,218,224.01002506265664,431816,51.87626791565311
+"Australia, Queensland",female,75,head_neck,101,104.54385964912281,309263,33.80419243463421
+"Australia, Queensland",female,75,trunk,151,156.2982456140351,309263,50.53894116465115
+"Australia, Queensland",female,75,upper_limb,235,243.24561403508773,309263,78.6533190310796
+"Australia, Queensland",female,75,lower_limb,197,203.91228070175438,309263,65.93490999626674
+"Australia, Queensland",female,80,head_neck,102,104.96265560165975,225140,46.621060496428775
+"Australia, Queensland",female,80,trunk,77,79.23651452282158,225140,35.1943299825982
+"Australia, Queensland",female,80,upper_limb,165,169.79253112033194,225140,75.41642139128184
+"Australia, Queensland",female,80,lower_limb,138,142.00829875518673,225140,63.075552436344815
+"Australia, Queensland",female,85,head_neck,166,173.04078303425774,258361,66.9763559648158
+"Australia, Queensland",female,85,trunk,74,77.13866231647634,258361,29.856929767448005
+"Australia, Queensland",female,85,upper_limb,199,207.44045676998368,258361,80.29093275300208
+"Australia, Queensland",female,85,lower_limb,174,181.38009787928223,258361,70.20413215589127
+"Australia, NSW/ACT",male,0,head_neck,1,1.0,1344764,0.0743624903700575
+"Australia, NSW/ACT",male,0,trunk,0,0.0,1344764,0.0
+"Australia, NSW/ACT",male,0,upper_limb,0,0.0,1344764,0.0
+"Australia, NSW/ACT",male,0,lower_limb,0,0.0,1344764,0.0
+"Australia, NSW/ACT",male,5,head_neck,1,1.0,1315198,0.07603417888409197
+"Australia, NSW/ACT",male,5,trunk,0,0.0,1315198,0.0
+"Australia, NSW/ACT",male,5,upper_limb,0,0.0,1315198,0.0
+"Australia, NSW/ACT",male,5,lower_limb,0,0.0,1315198,0.0
+"Australia, NSW/ACT",male,10,head_neck,2,2.0,1219315,0.16402652308878346
+"Australia, NSW/ACT",male,10,trunk,0,0.0,1219315,0.0
+"Australia, NSW/ACT",male,10,upper_limb,1,1.0,1219315,0.08201326154439173
+"Australia, NSW/ACT",male,10,lower_limb,0,0.0,1219315,0.0
+"Australia, NSW/ACT",male,15,head_neck,7,7.0,1255396,0.5575929826126577
+"Australia, NSW/ACT",male,15,trunk,8,8.0,1255396,0.6372491229858945
+"Australia, NSW/ACT",male,15,upper_limb,1,1.0,1255396,0.07965614037323682
+"Australia, NSW/ACT",male,15,lower_limb,7,7.0,1255396,0.5575929826126577
+"Australia, NSW/ACT",male,20,head_neck,21,21.666666666666668,1419891,1.5259387281605892
+"Australia, NSW/ACT",male,20,trunk,21,21.666666666666668,1419891,1.5259387281605892
+"Australia, NSW/ACT",male,20,upper_limb,11,11.34920634920635,1419891,0.7993012385603085
+"Australia, NSW/ACT",male,20,lower_limb,10,10.317460317460318,1419891,0.7266374896002805
+"Australia, NSW/ACT",male,25,head_neck,32,33.85123966942149,1489528,2.272615195513041
+"Australia, NSW/ACT",male,25,trunk,47,49.71900826446281,1489528,3.3379035684097786
+"Australia, NSW/ACT",male,25,upper_limb,22,23.272727272727273,1489528,1.5624229469152158
+"Australia, NSW/ACT",male,25,lower_limb,20,21.15702479338843,1489528,1.4203844971956505
+"Australia, NSW/ACT",male,30,head_neck,59,61.977064220183486,1465436,4.229257655754566
+"Australia, NSW/ACT",male,30,trunk,78,81.93577981651376,1465436,5.591221985573833
+"Australia, NSW/ACT",male,30,upper_limb,34,35.71559633027523,1465436,2.4371993270450045
+"Australia, NSW/ACT",male,30,lower_limb,47,49.37155963302752,1465436,3.3690696579739763
+"Australia, NSW/ACT",male,35,head_neck,54,55.21935483870968,1343433,4.110316989288612
+"Australia, NSW/ACT",male,35,trunk,144,147.2516129032258,1343433,10.960845304769633
+"Australia, NSW/ACT",male,35,upper_limb,53,54.196774193548386,1343433,4.034200008005489
+"Australia, NSW/ACT",male,35,lower_limb,59,60.332258064516125,1343433,4.490901895704224
+"Australia, NSW/ACT",male,40,head_neck,74,76.40650406504065,1357127,5.6300187134321735
+"Australia, NSW/ACT",male,40,trunk,228,235.41463414634146,1357127,17.346544144088316
+"Australia, NSW/ACT",male,40,upper_limb,109,112.54471544715447,1357127,8.29286540221766
+"Australia, NSW/ACT",male,40,lower_limb,81,83.63414634146342,1357127,6.162588051189271
+"Australia, NSW/ACT",male,45,head_neck,89,92.03095975232198,1271996,7.2351610973872535
+"Australia, NSW/ACT",male,45,trunk,316,326.7616099071207,1271996,25.688886592970476
+"Australia, NSW/ACT",male,45,upper_limb,135,139.59752321981424,1271996,10.974682563452577
+"Australia, NSW/ACT",male,45,lower_limb,106,109.60990712074303,1271996,8.617158160933135
+"Australia, NSW/ACT",male,50,head_neck,135,139.85823336968375,1282603,10.904249668033192
+"Australia, NSW/ACT",male,50,trunk,449,465.15812431842966,1282603,36.266726673680765
+"Australia, NSW/ACT",male,50,upper_limb,183,189.5856052344602,1282603,14.781316216667214
+"Australia, NSW/ACT",male,50,lower_limb,150,155.39803707742638,1282603,12.115832964481324
+"Australia, NSW/ACT",male,55,head_neck,229,241.46135646687696,1201486,20.096893053009104
+"Australia, NSW/ACT",male,55,trunk,589,621.051261829653,1201486,51.690262044639134
+"Australia, NSW/ACT",male,55,upper_limb,281,296.2910094637224,1201486,24.660379685133442
+"Australia, NSW/ACT",male,55,lower_limb,169,178.19637223974763,1201486,14.8313315544041
+"Australia, NSW/ACT",male,60,head_neck,224,237.41588156123822,1064927,22.294099178745416
+"Australia, NSW/ACT",male,60,trunk,707,749.3438761776581,1064927,70.36575053291523
+"Australia, NSW/ACT",male,60,upper_limb,353,374.1419919246299,1064927,35.13311165221934
+"Australia, NSW/ACT",male,60,lower_limb,202,214.09825033647377,1064927,20.104500152261494
+"Australia, NSW/ACT",male,65,head_neck,419,441.20155844155846,965799,45.68254455032139
+"Australia, NSW/ACT",male,65,trunk,864,909.7807792207792,965799,94.19980546892047
+"Australia, NSW/ACT",male,65,upper_limb,437,460.15532467532466,965799,47.64504049759056
+"Australia, NSW/ACT",male,65,lower_limb,205,215.86233766233767,965799,22.3506482883434
+"Australia, NSW/ACT",male,70,head_neck,439,458.7938808373591,722542,63.49719197463388
+"Australia, NSW/ACT",male,70,trunk,786,821.43961352657,722542,113.68745533499369
+"Australia, NSW/ACT",male,70,upper_limb,414,432.6666666666667,722542,59.88117876423332
+"Australia, NSW/ACT",male,70,lower_limb,224,234.09983896940417,722542,32.39947836518904
+"Australia, NSW/ACT",male,75,head_neck,386,406.84543761638736,516784,78.72639973690892
+"Australia, NSW/ACT",male,75,trunk,708,746.2346368715084,516784,144.39971765215415
+"Australia, NSW/ACT",male,75,upper_limb,344,362.5772811918063,516784,70.16031479144213
+"Australia, NSW/ACT",male,75,lower_limb,173,182.34264432029795,516784,35.284111799184565
+"Australia, NSW/ACT",male,80,head_neck,388,410.5900865460268,352648,116.43057285055545
+"Australia, NSW/ACT",male,80,trunk,455,481.49095200629426,352648,136.53585218299673
+"Australia, NSW/ACT",male,80,upper_limb,282,298.4185680566483,352648,84.62222047385731
+"Australia, NSW/ACT",male,80,lower_limb,146,154.50039339103068,352648,43.81150421696159
+"Australia, NSW/ACT",male,85,head_neck,444,473.3311312964492,304509,155.44076900730332
+"Australia, NSW/ACT",male,85,trunk,407,433.88687035507843,304509,142.48737159002803
+"Australia, NSW/ACT",male,85,upper_limb,242,257.9867877786953,304509,84.72222094542207
+"Australia, NSW/ACT",male,85,lower_limb,118,125.79521056977704,304509,41.31083500644547
+"Australia, NSW/ACT",female,0,head_neck,2,2.0,1271378,0.15730962782115154
+"Australia, NSW/ACT",female,0,trunk,0,0.0,1271378,0.0
+"Australia, NSW/ACT",female,0,upper_limb,0,0.0,1271378,0.0
+"Australia, NSW/ACT",female,0,lower_limb,0,0.0,1271378,0.0
+"Australia, NSW/ACT",female,5,head_neck,0,0.0,1243980,0.0
+"Australia, NSW/ACT",female,5,trunk,0,0.0,1243980,0.0
+"Australia, NSW/ACT",female,5,upper_limb,0,0.0,1243980,0.0
+"Australia, NSW/ACT",female,5,lower_limb,0,0.0,1243980,0.0
+"Australia, NSW/ACT",female,10,head_neck,1,1.0,1150358,0.08692946022020971
+"Australia, NSW/ACT",female,10,trunk,0,0.0,1150358,0.0
+"Australia, NSW/ACT",female,10,upper_limb,0,0.0,1150358,0.0
+"Australia, NSW/ACT",female,10,lower_limb,1,1.0,1150358,0.08692946022020971
+"Australia, NSW/ACT",female,15,head_neck,5,5.0,1191093,0.41978250228991354
+"Australia, NSW/ACT",female,15,trunk,5,5.0,1191093,0.41978250228991354
+"Australia, NSW/ACT",female,15,upper_limb,9,9.0,1191093,0.7556085041218444
+"Australia, NSW/ACT",female,15,lower_limb,6,6.0,1191093,0.5037390027478963
+"Australia, NSW/ACT",female,20,head_neck,13,13.135416666666666,1361993,0.9644261509909864
+"Australia, NSW/ACT",female,20,trunk,25,25.260416666666668,1361993,1.8546656749826667
+"Australia, NSW/ACT",female,20,upper_limb,20,20.208333333333332,1361993,1.483732539986133
+"Australia, NSW/ACT",female,20,lower_limb,38,38.395833333333336,1361993,2.819091825973653
+"Australia, NSW/ACT",female,25,head_neck,25,25.282485875706215,1489449,1.697438843203508
+"Australia, NSW/ACT",female,25,trunk,62,62.70056497175141,1489449,4.2096483311447
+"Australia, NSW/ACT",female,25,upper_limb,41,41.463276836158194,1489449,2.783799702853753
+"Australia, NSW/ACT",female,25,lower_limb,49,49.55367231638418,1489449,3.326980132678875
+"Australia, NSW/ACT",female,30,head_neck,32,32.34163701067616,1480904,2.183911787035227
+"Australia, NSW/ACT",female,30,trunk,88,88.93950177935943,1480904,6.005757414346874
+"Australia, NSW/ACT",female,30,upper_limb,73,73.77935943060498,1480904,4.982048764174111
+"Australia, NSW/ACT",female,30,lower_limb,88,88.93950177935943,1480904,6.005757414346874
+"Australia, NSW/ACT",female,35,head_neck,48,48.96275071633238,1349814,3.6273701944365953
+"Australia, NSW/ACT",female,35,trunk,109,111.18624641833811,1349814,8.237153149866435
+"Australia, NSW/ACT",female,35,upper_limb,104,106.08595988538681,1349814,7.859302087945954
+"Australia, NSW/ACT",female,35,lower_limb,88,89.76504297994269,1349814,6.650178689800423
+"Australia, NSW/ACT",female,40,head_neck,67,68.10642201834862,1386040,4.913741451787006
+"Australia, NSW/ACT",female,40,trunk,169,171.7908256880734,1386040,12.394362766447824
+"Australia, NSW/ACT",female,40,upper_limb,162,164.67522935779817,1386040,11.880986793873062
+"Australia, NSW/ACT",female,40,lower_limb,147,149.42752293577982,1386040,10.78089542407
+"Australia, NSW/ACT",female,45,head_neck,47,48.205128205128204,1322701,3.6444463416243127
+"Australia, NSW/ACT",female,45,trunk,191,195.89743589743588,1322701,14.810409601069015
+"Australia, NSW/ACT",female,45,upper_limb,225,230.76923076923077,1322701,17.44681759288235
+"Australia, NSW/ACT",female,45,lower_limb,200,205.12820512820514,1322701,15.508282304784311
+"Australia, NSW/ACT",female,50,head_neck,72,73.51297898640297,1318458,5.575678480952975
+"Australia, NSW/ACT",female,50,trunk,241,246.06427688504326,1318458,18.66303491541204
+"Australia, NSW/ACT",female,50,upper_limb,253,258.31644004944377,1318458,19.592314662237534
+"Australia, NSW/ACT",female,50,lower_limb,243,248.10630407911,1318458,18.817914873216285
+"Australia, NSW/ACT",female,55,head_neck,101,103.12985571587126,1246369,8.27442400411686
+"Australia, NSW/ACT",female,55,trunk,248,253.2297447280799,1246369,20.31739755466318
+"Australia, NSW/ACT",female,55,upper_limb,289,295.0943396226415,1246369,23.67632215039378
+"Australia, NSW/ACT",female,55,lower_limb,263,268.5460599334073,1246369,21.54627240675974
+"Australia, NSW/ACT",female,60,head_neck,90,92.95228628230616,1108254,8.387272798682085
+"Australia, NSW/ACT",female,60,trunk,280,289.1848906560636,1108254,26.09373759589982
+"Australia, NSW/ACT",female,60,upper_limb,339,350.12027833001986,1108254,31.592060875035855
+"Australia, NSW/ACT",female,60,lower_limb,297,306.74254473161034,1108254,27.678000235650885
+"Australia, NSW/ACT",female,65,head_neck,153,157.71806167400882,984915,16.01336782098037
+"Australia, NSW/ACT",female,65,trunk,290,298.942731277533,984915,30.35213508551835
+"Australia, NSW/ACT",female,65,upper_limb,372,383.47136563876654,984915,38.9344629372856
+"Australia, NSW/ACT",female,65,lower_limb,320,329.8678414096916,984915,33.49201112884783
+"Australia, NSW/ACT",female,70,head_neck,141,146.13765182186233,754179,19.377051312998947
+"Australia, NSW/ACT",female,70,trunk,238,246.67206477732793,754179,32.70736320917553
+"Australia, NSW/ACT",female,70,upper_limb,329,340.98785425101215,754179,45.21311973033088
+"Australia, NSW/ACT",female,70,lower_limb,280,290.2024291497976,754179,38.479250834324155
+"Australia, NSW/ACT",female,75,head_neck,119,123.88432835820896,581290,21.31196620588845
+"Australia, NSW/ACT",female,75,trunk,186,193.63432835820896,581290,33.31114045626261
+"Australia, NSW/ACT",female,75,upper_limb,261,271.71268656716416,581290,46.743051930562046
+"Australia, NSW/ACT",female,75,lower_limb,238,247.76865671641792,581290,42.6239324117769
+"Australia, NSW/ACT",female,80,head_neck,135,142.14705882352942,446221,31.855752827305174
+"Australia, NSW/ACT",female,80,trunk,155,163.2058823529412,446221,36.57512361653557
+"Australia, NSW/ACT",female,80,upper_limb,199,209.53529411764706,446221,46.95773935284243
+"Australia, NSW/ACT",female,80,lower_limb,191,201.11176470588236,446221,45.06999103715028
+"Australia, NSW/ACT",female,85,head_neck,248,261.69850402761796,531567,49.23151813931601
+"Australia, NSW/ACT",female,85,trunk,133,140.3463751438435,531567,26.402386744068664
+"Australia, NSW/ACT",female,85,upper_limb,271,285.96892980437286,531567,53.79734441836548
+"Australia, NSW/ACT",female,85,lower_limb,217,228.98619102416572,531567,43.07757837190151
+Austria,male,0,head_neck,0,0.0,1061964,0.0
+Austria,male,0,trunk,0,0.0,1061964,0.0
+Austria,male,0,upper_limb,0,0.0,1061964,0.0
+Austria,male,0,lower_limb,0,0.0,1061964,0.0
+Austria,male,5,head_neck,0,0.0,1047459,0.0
+Austria,male,5,trunk,1,1.0,1047459,0.09546913053398749
+Austria,male,5,upper_limb,0,0.0,1047459,0.0
+Austria,male,5,lower_limb,0,0.0,1047459,0.0
+Austria,male,10,head_neck,2,2.2857142857142856,1073572,0.21290740497277177
+Austria,male,10,trunk,3,3.4285714285714284,1073572,0.3193611074591577
+Austria,male,10,upper_limb,1,1.1428571428571428,1073572,0.10645370248638589
+Austria,male,10,lower_limb,1,1.1428571428571428,1073572,0.10645370248638589
+Austria,male,15,head_neck,3,3.9130434782608696,1192966,0.3280096396930734
+Austria,male,15,trunk,12,15.652173913043478,1192966,1.3120385587722936
+Austria,male,15,upper_limb,3,3.9130434782608696,1192966,0.3280096396930734
+Austria,male,15,lower_limb,5,6.521739130434782,1192966,0.5466827328217889
+Austria,male,20,head_neck,7,8.333333333333334,1404423,0.5933634904393714
+Austria,male,20,trunk,20,23.80952380952381,1404423,1.6953242583982042
+Austria,male,20,upper_limb,7,8.333333333333334,1404423,0.5933634904393714
+Austria,male,20,lower_limb,8,9.523809523809524,1404423,0.6781297033592817
+Austria,male,25,head_neck,13,15.010309278350515,1469619,1.0213741982344073
+Austria,male,25,trunk,61,70.43298969072166,1469619,4.792602007099912
+Austria,male,25,upper_limb,11,12.70103092783505,1469619,0.8642397061983447
+Austria,male,25,lower_limb,12,13.855670103092784,1469619,0.9428069522163761
+Austria,male,30,head_neck,10,13.762376237623762,1478085,0.9310950478236205
+Austria,male,30,trunk,54,74.31683168316832,1478085,5.027913258247551
+Austria,male,30,upper_limb,22,30.277227722772277,1478085,2.0484091052119653
+Austria,male,30,lower_limb,15,20.643564356435643,1478085,1.3966425717354307
+Austria,male,35,head_neck,13,16.9126213592233,1399016,1.2088940626285405
+Austria,male,35,trunk,54,70.25242718446601,1399016,5.021559952457014
+Austria,male,35,upper_limb,19,24.718446601941746,1399016,1.7668451684570976
+Austria,male,35,lower_limb,17,22.116504854368934,1399016,1.5808614665142453
+Austria,male,40,head_neck,25,30.142857142857142,1505946,2.001589508711278
+Austria,male,40,trunk,86,103.69142857142857,1505946,6.885467909966797
+Austria,male,40,upper_limb,34,40.994285714285716,1505946,2.7221617318473386
+Austria,male,40,lower_limb,30,36.17142857142857,1505946,2.401907410453534
+Austria,male,45,head_neck,28,37.88235294117647,1752842,2.161196099886725
+Austria,male,45,trunk,106,143.41176470588235,1752842,8.181670949571174
+Austria,male,45,upper_limb,50,67.64705882352942,1752842,3.8592787497977237
+Austria,male,45,lower_limb,37,50.05882352941177,1752842,2.8558662748503156
+Austria,male,50,head_neck,49,67.26199261992619,1741091,3.863209483015316
+Austria,male,50,trunk,126,172.95940959409594,1741091,9.933967242039385
+Austria,male,50,upper_limb,60,82.36162361623616,1741091,4.730460591447326
+Austria,male,50,lower_limb,36,49.4169741697417,1741091,2.838276354868396
+Austria,male,55,head_neck,56,77.13907284768212,1461544,5.2779165627365385
+Austria,male,55,trunk,145,199.73509933774835,1461544,13.666033957085682
+Austria,male,55,upper_limb,67,92.29139072847681,1461544,6.314650173274073
+Austria,male,55,lower_limb,34,46.83443708609272,1461544,3.20444934166147
+Austria,male,60,head_neck,56,76.46783625730994,1173723,6.514981495404788
+Austria,male,60,trunk,147,200.7280701754386,1173723,17.10182642543757
+Austria,male,60,upper_limb,94,128.3567251461988,1173723,10.935861795858036
+Austria,male,60,lower_limb,45,61.44736842105263,1173723,5.235252987378847
+Austria,male,65,head_neck,75,103.02631578947368,1027980,10.022210139251122
+Austria,male,65,trunk,173,237.64736842105265,1027980,23.117898054539257
+Austria,male,65,upper_limb,93,127.75263157894737,1027980,12.427540572671392
+Austria,male,65,lower_limb,39,53.57368421052632,1027980,5.211549272410584
+Austria,male,70,head_neck,109,162.04666666666668,930014,17.424110461419577
+Austria,male,70,trunk,196,291.38666666666666,930014,31.331427985671898
+Austria,male,70,upper_limb,104,154.61333333333334,930014,16.624839339336113
+Austria,male,70,lower_limb,41,60.95333333333333,930014,6.554023201084428
+Austria,male,75,head_neck,96,133.00680272108843,699474,19.01526042727656
+Austria,male,75,trunk,176,243.84580498866214,699474,34.86131078334036
+Austria,male,75,upper_limb,126,174.57142857142856,699474,24.957529310800478
+Austria,male,75,lower_limb,43,59.57596371882086,699474,8.517252066384291
+Austria,male,80,head_neck,77,116.76923076923077,421049,27.732931504226535
+Austria,male,80,trunk,95,144.06593406593407,421049,34.2159544532665
+Austria,male,80,upper_limb,76,115.25274725274726,421049,27.372763562613198
+Austria,male,80,lower_limb,25,37.91208791208791,421049,9.00419854033329
+Austria,male,85,head_neck,85,127.6706827309237,323453,39.471169762198436
+Austria,male,85,trunk,63,94.62650602409639,323453,29.25510229433531
+Austria,male,85,upper_limb,68,102.13654618473896,323453,31.576935809758748
+Austria,male,85,lower_limb,33,49.566265060240966,323453,15.324101201794685
+Austria,female,0,head_neck,0,0.1919254658385093,997972,0.01923154816352656
+Austria,female,0,trunk,0,0.256832298136646,997972,0.025735421247955453
+Austria,female,0,upper_limb,0,0.23385093167701862,997972,0.023432614509927997
+Austria,female,0,lower_limb,0,0.3173913043478261,997972,0.03180362819275752
+Austria,female,5,head_neck,0,0.0,996050,0.0
+Austria,female,5,trunk,0,0.0,996050,0.0
+Austria,female,5,upper_limb,1,1.0,996050,0.10039656643742784
+Austria,female,5,lower_limb,1,1.0,996050,0.10039656643742784
+Austria,female,10,head_neck,0,0.0,1018919,0.0
+Austria,female,10,trunk,0,0.0,1018919,0.0
+Austria,female,10,upper_limb,1,1.25,1018919,0.12267903533058075
+Austria,female,10,lower_limb,3,3.75,1018919,0.3680371059917422
+Austria,female,15,head_neck,2,2.5,1113964,0.22442376952935641
+Austria,female,15,trunk,5,6.25,1113964,0.561059423823391
+Austria,female,15,upper_limb,2,2.5,1113964,0.22442376952935641
+Austria,female,15,lower_limb,7,8.75,1113964,0.7854831933527475
+Austria,female,20,head_neck,7,8.123456790123457,1335498,0.6082717301054331
+Austria,female,20,trunk,31,35.97530864197531,1335498,2.6937748047526324
+Austria,female,20,upper_limb,20,23.209876543209877,1335498,1.7379192288726661
+Austria,female,20,lower_limb,23,26.691358024691358,1335498,1.9986071132035659
+Austria,female,25,head_neck,5,6.009174311926605,1423777,0.4220586729471402
+Austria,female,25,trunk,39,46.87155963302752,1423777,3.292057648987694
+Austria,female,25,upper_limb,20,24.03669724770642,1423777,1.688234691788561
+Austria,female,25,lower_limb,45,54.08256880733945,1423777,3.7985280565242623
+Austria,female,30,head_neck,11,13.006756756756758,1450788,0.8965304894138053
+Austria,female,30,trunk,58,68.58108108108108,1450788,4.727160762363701
+Austria,female,30,upper_limb,33,39.020270270270274,1450788,2.689591468241416
+Austria,female,30,lower_limb,46,54.39189189189189,1450788,3.749127501185004
+Austria,female,35,head_neck,12,13.714285714285714,1385649,0.9897373515432634
+Austria,female,35,trunk,64,73.14285714285714,1385649,5.278599208230738
+Austria,female,35,upper_limb,33,37.714285714285715,1385649,2.7217777167439743
+Austria,female,35,lower_limb,59,67.42857142857143,1385649,4.866208645087712
+Austria,female,40,head_neck,15,18.858921161825727,1523965,1.2374904385485053
+Austria,female,40,trunk,81,101.83817427385893,1523965,6.682448368161928
+Austria,female,40,upper_limb,63,79.20746887966806,1523965,5.197459841903722
+Austria,female,40,lower_limb,82,103.0954356846473,1523965,6.764947730731828
+Austria,female,45,head_neck,25,31.451612903225808,1735805,1.8119323831436025
+Austria,female,45,trunk,98,123.29032258064515,1735805,7.102774941922921
+Austria,female,45,upper_limb,64,80.51612903225806,1735805,4.638546900847622
+Austria,female,45,lower_limb,92,115.74193548387098,1735805,6.667911169968457
+Austria,female,50,head_neck,32,40.81733746130031,1726367,2.364348800764861
+Austria,female,50,trunk,106,135.20743034055727,1726367,7.831905402533602
+Austria,female,50,upper_limb,74,94.39009287925697,1726367,5.467556601768741
+Austria,female,50,lower_limb,111,141.58513931888547,1726367,8.201334902653112
+Austria,female,55,head_neck,25,36.34361233480176,1496451,2.4286536836021866
+Austria,female,55,trunk,63,91.58590308370044,1496451,6.120207282677511
+Austria,female,55,upper_limb,56,81.40969162995594,1496451,5.4401842512688985
+Austria,female,55,lower_limb,83,120.66079295154185,1496451,8.063130229559262
+Austria,female,60,head_neck,29,39.593607305936075,1257358,3.1489525899494075
+Austria,female,60,trunk,67,91.47488584474885,1257358,7.275166328503804
+Austria,female,60,upper_limb,53,72.3607305936073,1257358,5.754982319562711
+Austria,female,60,lower_limb,70,95.57077625570776,1257358,7.600920044705466
+Austria,female,65,head_neck,54,72.36437246963563,1150434,6.290180268458306
+Austria,female,65,trunk,56,75.04453441295547,1150434,6.523149908030836
+Austria,female,65,upper_limb,51,68.34412955465586,1150434,5.940725809099511
+Austria,female,65,lower_limb,86,115.24696356275304,1150434,10.017694501618783
+Austria,female,70,head_neck,78,109.87375415282392,1105509,9.93874804753502
+Austria,female,70,trunk,66,92.9700996677741,1105509,8.409709886375786
+Austria,female,70,upper_limb,68,95.7873754152824,1105509,8.664549579902326
+Austria,female,70,lower_limb,89,125.3687707641196,1105509,11.340366361930984
+Austria,female,75,head_neck,109,143.38485804416405,899234,15.945222049451427
+Austria,female,75,trunk,47,61.82649842271293,899234,6.875462718570797
+Austria,female,75,upper_limb,71,93.397476340694,899234,10.386337298266524
+Austria,female,75,lower_limb,90,118.39116719242902,899234,13.165779673858976
+Austria,female,80,head_neck,89,113.04435483870968,647406,17.461122516428592
+Austria,female,80,trunk,28,35.564516129032256,647406,5.493386859101129
+Austria,female,80,upper_limb,74,93.99193548387098,647406,14.518236699052986
+Austria,female,80,lower_limb,57,72.3991935483871,647406,11.1829661060273
+Austria,female,85,head_neck,125,176.72413793103448,756194,23.37021160324394
+Austria,female,85,trunk,18,25.448275862068964,756194,3.365310470867127
+Austria,female,85,upper_limb,69,97.55172413793103,756194,12.900356804990656
+Austria,female,85,lower_limb,78,110.27586206896552,756194,14.58301204042422
+PROXY Cyprus + southern Italy,male,0,head_neck,0,0.0,744458,0.0
+PROXY Cyprus + southern Italy,male,0,trunk,0,0.0,744458,0.0
+PROXY Cyprus + southern Italy,male,0,upper_limb,0,0.0,744458,0.0
+PROXY Cyprus + southern Italy,male,0,lower_limb,0,0.0,744458,0.0
+PROXY Cyprus + southern Italy,male,5,head_neck,0,0.0,798386,0.0
+PROXY Cyprus + southern Italy,male,5,trunk,0,0.0,798386,0.0
+PROXY Cyprus + southern Italy,male,5,upper_limb,0,0.0,798386,0.0
+PROXY Cyprus + southern Italy,male,5,lower_limb,0,0.0,798386,0.0
+PROXY Cyprus + southern Italy,male,10,head_neck,0,0.0,822462,0.0
+PROXY Cyprus + southern Italy,male,10,trunk,0,0.0,822462,0.0
+PROXY Cyprus + southern Italy,male,10,upper_limb,1,1.25,822462,0.15198270558396618
+PROXY Cyprus + southern Italy,male,10,lower_limb,3,3.75,822462,0.45594811675189856
+PROXY Cyprus + southern Italy,male,15,head_neck,0,0.0,877255,0.0
+PROXY Cyprus + southern Italy,male,15,trunk,4,4.0,877255,0.4559677630791503
+PROXY Cyprus + southern Italy,male,15,upper_limb,1,1.0,877255,0.11399194076978758
+PROXY Cyprus + southern Italy,male,15,lower_limb,1,1.0,877255,0.11399194076978758
+PROXY Cyprus + southern Italy,male,20,head_neck,4,5.333333333333333,997202,0.5348297870775763
+PROXY Cyprus + southern Italy,male,20,trunk,10,13.333333333333334,997202,1.3370744676939412
+PROXY Cyprus + southern Italy,male,20,upper_limb,4,5.333333333333333,997202,0.5348297870775763
+PROXY Cyprus + southern Italy,male,20,lower_limb,0,0.0,997202,0.0
+PROXY Cyprus + southern Italy,male,25,head_neck,2,2.1363636363636362,1017496,0.2099628535506416
+PROXY Cyprus + southern Italy,male,25,trunk,28,29.90909090909091,1017496,2.9394799497089825
+PROXY Cyprus + southern Italy,male,25,upper_limb,5,5.340909090909091,1017496,0.524907133876604
+PROXY Cyprus + southern Italy,male,25,lower_limb,9,9.613636363636363,1017496,0.9448328409778872
+PROXY Cyprus + southern Italy,male,30,head_neck,2,2.107142857142857,994411,0.21189858691656238
+PROXY Cyprus + southern Italy,male,30,trunk,33,34.767857142857146,994411,3.4963266841232796
+PROXY Cyprus + southern Italy,male,30,upper_limb,10,10.535714285714286,994411,1.059492934582812
+PROXY Cyprus + southern Italy,male,30,lower_limb,11,11.589285714285714,994411,1.165442228041093
+PROXY Cyprus + southern Italy,male,35,head_neck,7,7.604938271604938,1040577,0.7308385897059937
+PROXY Cyprus + southern Italy,male,35,trunk,49,53.23456790123457,1040577,5.115870127941957
+PROXY Cyprus + southern Italy,male,35,upper_limb,17,18.469135802469136,1040577,1.7748937178574133
+PROXY Cyprus + southern Italy,male,35,lower_limb,8,8.691358024691358,1040577,0.8352441025211356
+PROXY Cyprus + southern Italy,male,40,head_neck,10,11.981981981981981,1083169,1.1061969075907805
+PROXY Cyprus + southern Italy,male,40,trunk,67,80.27927927927928,1083169,7.41151928085823
+PROXY Cyprus + southern Italy,male,40,upper_limb,13,15.576576576576576,1083169,1.4380559798680146
+PROXY Cyprus + southern Italy,male,40,lower_limb,21,25.16216216216216,1083169,2.323013505940639
+PROXY Cyprus + southern Italy,male,45,head_neck,13,15.294117647058822,1090924,1.401941624444858
+PROXY Cyprus + southern Italy,male,45,trunk,74,87.05882352941177,1090924,7.980283092993807
+PROXY Cyprus + southern Italy,male,45,upper_limb,24,28.235294117647058,1090924,2.5881999220520457
+PROXY Cyprus + southern Italy,male,45,lower_limb,25,29.411764705882355,1090924,2.6960415854708812
+PROXY Cyprus + southern Italy,male,50,head_neck,9,10.434782608695652,1047689,0.9959809264672677
+PROXY Cyprus + southern Italy,male,50,trunk,90,104.34782608695652,1047689,9.959809264672677
+PROXY Cyprus + southern Italy,male,50,upper_limb,18,20.869565217391305,1047689,1.9919618529345353
+PROXY Cyprus + southern Italy,male,50,lower_limb,21,24.347826086956523,1047689,2.3239554950902916
+PROXY Cyprus + southern Italy,male,55,head_neck,19,23.11464968152866,942363,2.4528392648617
+PROXY Cyprus + southern Italy,male,55,trunk,80,97.32484076433121,942363,10.327744273101896
+PROXY Cyprus + southern Italy,male,55,upper_limb,33,40.146496815286625,942363,4.2601945126545315
+PROXY Cyprus + southern Italy,male,55,lower_limb,25,30.414012738853504,942363,3.227420085344342
+PROXY Cyprus + southern Italy,male,60,head_neck,19,22.184971098265898,851130,2.606531446226299
+PROXY Cyprus + southern Italy,male,60,trunk,91,106.25433526011561,851130,12.483913768768062
+PROXY Cyprus + southern Italy,male,60,upper_limb,31,36.19653179190752,851130,4.252761833316593
+PROXY Cyprus + southern Italy,male,60,lower_limb,32,37.36416184971098,851130,4.38994769890745
+PROXY Cyprus + southern Italy,male,65,head_neck,21,23.986666666666668,787800,3.044766015063045
+PROXY Cyprus + southern Italy,male,65,trunk,121,138.20888888888888,787800,17.54365180107754
+PROXY Cyprus + southern Italy,male,65,upper_limb,40,45.68888888888889,787800,5.7995543144058
+PROXY Cyprus + southern Italy,male,65,lower_limb,43,49.11555555555556,787800,6.234520887986235
+PROXY Cyprus + southern Italy,male,70,head_neck,37,40.41847826086956,596222,6.779098768725334
+PROXY Cyprus + southern Italy,male,70,trunk,91,99.40760869565217,596222,16.672918593351497
+PROXY Cyprus + southern Italy,male,70,upper_limb,35,38.233695652173914,596222,6.4126609974428845
+PROXY Cyprus + southern Italy,male,70,lower_limb,21,22.940217391304348,596222,3.84759659846573
+PROXY Cyprus + southern Italy,male,75,head_neck,40,46.78362573099415,493363,9.482597140643737
+PROXY Cyprus + southern Italy,male,75,trunk,64,74.85380116959064,493363,15.172155425029976
+PROXY Cyprus + southern Italy,male,75,upper_limb,46,53.801169590643276,493363,10.904986711740294
+PROXY Cyprus + southern Italy,male,75,lower_limb,21,24.56140350877193,493363,4.978363498837962
+PROXY Cyprus + southern Italy,male,80,head_neck,26,30.216216216216218,340423,8.876079529355014
+PROXY Cyprus + southern Italy,male,80,trunk,47,54.62162162162162,340423,16.045220687680217
+PROXY Cyprus + southern Italy,male,80,upper_limb,24,27.89189189189189,340423,8.19330418094309
+PROXY Cyprus + southern Italy,male,80,lower_limb,14,16.27027027027027,340423,4.779427438883468
+PROXY Cyprus + southern Italy,male,85,head_neck,20,23.783783783783782,242087,9.824477887612215
+PROXY Cyprus + southern Italy,male,85,trunk,30,35.67567567567568,242087,14.736716831418324
+PROXY Cyprus + southern Italy,male,85,upper_limb,13,15.45945945945946,242087,6.385910626947941
+PROXY Cyprus + southern Italy,male,85,lower_limb,11,13.08108108108108,242087,5.4034628381867185
+PROXY Cyprus + southern Italy,female,0,head_neck,0,0.0,706484,0.0
+PROXY Cyprus + southern Italy,female,0,trunk,0,0.0,706484,0.0
+PROXY Cyprus + southern Italy,female,0,upper_limb,1,1.0,706484,0.14154602227368207
+PROXY Cyprus + southern Italy,female,0,lower_limb,0,0.0,706484,0.0
+PROXY Cyprus + southern Italy,female,5,head_neck,0,0.0,753316,0.0
+PROXY Cyprus + southern Italy,female,5,trunk,0,0.0,753316,0.0
+PROXY Cyprus + southern Italy,female,5,upper_limb,0,0.0,753316,0.0
+PROXY Cyprus + southern Italy,female,5,lower_limb,0,0.0,753316,0.0
+PROXY Cyprus + southern Italy,female,10,head_neck,0,0.0,778830,0.0
+PROXY Cyprus + southern Italy,female,10,trunk,0,0.0,778830,0.0
+PROXY Cyprus + southern Italy,female,10,upper_limb,1,1.0,778830,0.12839772479231668
+PROXY Cyprus + southern Italy,female,10,lower_limb,0,0.0,778830,0.0
+PROXY Cyprus + southern Italy,female,15,head_neck,0,0.0,832668,0.0
+PROXY Cyprus + southern Italy,female,15,trunk,2,3.333333333333333,832668,0.4003196151807603
+PROXY Cyprus + southern Italy,female,15,upper_limb,1,1.6666666666666665,832668,0.20015980759038016
+PROXY Cyprus + southern Italy,female,15,lower_limb,3,5.0,832668,0.6004794227711405
+PROXY Cyprus + southern Italy,female,20,head_neck,2,2.206896551724138,960443,0.22977902402580247
+PROXY Cyprus + southern Italy,female,20,trunk,13,14.344827586206897,960443,1.493563656167716
+PROXY Cyprus + southern Italy,female,20,upper_limb,4,4.413793103448276,960443,0.45955804805160494
+PROXY Cyprus + southern Italy,female,20,lower_limb,10,11.03448275862069,960443,1.1488951201290125
+PROXY Cyprus + southern Italy,female,25,head_neck,1,1.0454545454545454,994431,0.10513092868731419
+PROXY Cyprus + southern Italy,female,25,trunk,32,33.45454545454545,994431,3.364189717994054
+PROXY Cyprus + southern Italy,female,25,upper_limb,7,7.318181818181818,994431,0.7359165008111994
+PROXY Cyprus + southern Italy,female,25,lower_limb,26,27.18181818181818,994431,2.733404145870169
+PROXY Cyprus + southern Italy,female,30,head_neck,3,3.3506493506493507,1010278,0.33165617291966676
+PROXY Cyprus + southern Italy,female,30,trunk,22,24.57142857142857,1010278,2.4321452680775555
+PROXY Cyprus + southern Italy,female,30,upper_limb,23,25.68831168831169,1010278,2.5426973257174454
+PROXY Cyprus + southern Italy,female,30,lower_limb,29,32.38961038961039,1010278,3.2060096715567785
+PROXY Cyprus + southern Italy,female,35,head_neck,4,4.660550458715596,1077744,0.4324357601355791
+PROXY Cyprus + southern Italy,female,35,trunk,50,58.25688073394495,1077744,5.405447001694739
+PROXY Cyprus + southern Italy,female,35,upper_limb,25,29.128440366972477,1077744,2.7027235008473696
+PROXY Cyprus + southern Italy,female,35,lower_limb,30,34.95412844036697,1077744,3.243268201016844
+PROXY Cyprus + southern Italy,female,40,head_neck,4,4.611111111111111,1143831,0.4031287061734741
+PROXY Cyprus + southern Italy,female,40,trunk,62,71.47222222222223,1143831,6.24849494568885
+PROXY Cyprus + southern Italy,female,40,upper_limb,23,26.51388888888889,1143831,2.3179900604974764
+PROXY Cyprus + southern Italy,female,40,lower_limb,55,63.40277777777778,1143831,5.54301970988527
+PROXY Cyprus + southern Italy,female,45,head_neck,6,6.795180722891566,1162093,0.5847363957008231
+PROXY Cyprus + southern Italy,female,45,trunk,78,88.33734939759036,1162093,7.6015731441107
+PROXY Cyprus + southern Italy,female,45,upper_limb,34,38.506024096385545,1162093,3.313506242304664
+PROXY Cyprus + southern Italy,female,45,lower_limb,48,54.36144578313253,1162093,4.677891165606585
+PROXY Cyprus + southern Italy,female,50,head_neck,9,10.445255474452555,1126815,0.9269716390403531
+PROXY Cyprus + southern Italy,female,50,trunk,52,60.35036496350365,1126815,5.3558361366775955
+PROXY Cyprus + southern Italy,female,50,upper_limb,28,32.496350364963504,1126815,2.883911765903321
+PROXY Cyprus + southern Italy,female,50,lower_limb,48,55.70802919708029,1126815,4.94384874154855
+PROXY Cyprus + southern Italy,female,55,head_neck,5,5.633802816901408,1021010,0.5517872319469357
+PROXY Cyprus + southern Italy,female,55,trunk,57,64.22535211267606,1021010,6.290374444195068
+PROXY Cyprus + southern Italy,female,55,upper_limb,25,28.16901408450704,1021010,2.7589361597346787
+PROXY Cyprus + southern Italy,female,55,lower_limb,55,61.971830985915496,1021010,6.069659551416293
+PROXY Cyprus + southern Italy,female,60,head_neck,12,13.374045801526718,922812,1.449270902581102
+PROXY Cyprus + southern Italy,female,60,trunk,47,52.38167938931298,922812,5.676311035109316
+PROXY Cyprus + southern Italy,female,60,upper_limb,21,23.404580152671755,922812,2.5362240795169284
+PROXY Cyprus + southern Italy,female,60,lower_limb,51,56.83969465648855,922812,6.159401335969683
+PROXY Cyprus + southern Italy,female,65,head_neck,7,8.108333333333334,867158,0.935046823454703
+PROXY Cyprus + southern Italy,female,65,trunk,45,52.125,867158,6.011015293637376
+PROXY Cyprus + southern Italy,female,65,upper_limb,25,28.958333333333332,867158,3.3394529409096534
+PROXY Cyprus + southern Italy,female,65,lower_limb,43,49.80833333333334,867158,5.743859058364605
+PROXY Cyprus + southern Italy,female,70,head_neck,12,13.75609756097561,698431,1.9695714481424236
+PROXY Cyprus + southern Italy,female,70,trunk,32,36.6829268292683,698431,5.2521905283797965
+PROXY Cyprus + southern Italy,female,70,upper_limb,25,28.65853658536585,698431,4.103273850296715
+PROXY Cyprus + southern Italy,female,70,lower_limb,54,61.90243902439025,698431,8.863071516640906
+PROXY Cyprus + southern Italy,female,75,head_neck,19,21.714285714285715,631227,3.440012184885265
+PROXY Cyprus + southern Italy,female,75,trunk,18,20.571428571428573,631227,3.2589589119965674
+PROXY Cyprus + southern Italy,female,75,upper_limb,13,14.857142857142858,631227,2.3536925475530763
+PROXY Cyprus + southern Italy,female,75,lower_limb,48,54.857142857142854,631227,8.690557098657512
+PROXY Cyprus + southern Italy,female,80,head_neck,22,25.575,502583,5.088711715278869
+PROXY Cyprus + southern Italy,female,80,trunk,18,20.925,502583,4.163491403409984
+PROXY Cyprus + southern Italy,female,80,upper_limb,17,19.7625,502583,3.9321863254427627
+PROXY Cyprus + southern Italy,female,80,lower_limb,23,26.7375,502583,5.320016793246091
+PROXY Cyprus + southern Italy,female,85,head_neck,26,31.4025974025974,470065,6.680479806536841
+PROXY Cyprus + southern Italy,female,85,trunk,7,8.454545454545455,470065,1.7985907171445343
+PROXY Cyprus + southern Italy,female,85,upper_limb,12,14.493506493506494,470065,3.083298372247773
+PROXY Cyprus + southern Italy,female,85,lower_limb,32,38.64935064935065,470065,8.222128992660728
