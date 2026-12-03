@@ -1,0 +1,14 @@
+site,n_female,n_male,pct_bsa,site4
+scalp,30,347,3.7,head_neck
+ear,38,312,0.5,head_neck
+face,345,818,2.4,head_neck
+neck,96,331,2.4,head_neck
+upper_arm,616,709,8.0,upper_limb
+back,535,1023,10.0,trunk
+chest,194,305,10.0,trunk
+forearm_hand,252,365,11.0,upper_limb
+abdomen,64,77,6.0,trunk
+buttock_groin,21,8,6.0,trunk
+thigh_hip,241,51,19.0,lower_limb
+lower_leg,266,98,14.0,lower_limb
+foot,55,26,7.0,lower_limb

@@ -1,0 +1,253 @@
+registry,sex,age_lo,cases,person_years,rate_per_100k
+"USA, New York State",male,0,1,2997925,0.033356404846685624
+"USA, New York State",male,5,1,2897856,0.03450827094237947
+"USA, New York State",male,10,4,2943103,0.1359109755927672
+"USA, New York State",male,15,20,3145992,0.6357295250591865
+"USA, New York State",male,20,44,3490740,1.2604777210562803
+"USA, New York State",male,25,88,3684118,2.38863141734331
+"USA, New York State",male,30,219,3397517,6.445883861655439
+"USA, New York State",male,35,243,3056826,7.949422047574838
+"USA, New York State",male,40,337,2983882,11.294012296732914
+"USA, New York State",male,45,561,3219904,17.422879688338533
+"USA, New York State",male,50,852,3394704,25.097917226362004
+"USA, New York State",male,55,1182,3261417,36.241915707191076
+"USA, New York State",male,60,1490,2770852,53.77407382278086
+"USA, New York State",male,65,1624,2238928,72.53471304124116
+"USA, New York State",male,70,1550,1559347,99.4005824232836
+"USA, New York State",male,75,1375,1085004,126.72764340039299
+"USA, New York State",male,80,1278,760626,168.01949972785573
+"USA, New York State",male,85,1254,732176,171.27029566661568
+"USA, New York State",female,0,4,2862345,0.1397455582747712
+"USA, New York State",female,5,4,2770360,0.14438556721870083
+"USA, New York State",female,10,8,2817896,0.2838997606725018
+"USA, New York State",female,15,28,3037516,0.9218058439856778
+"USA, New York State",female,20,135,3440151,3.9242463484887726
+"USA, New York State",female,25,263,3698095,7.111769708458003
+"USA, New York State",female,30,355,3447983,10.295874428615223
+"USA, New York State",female,35,352,3143789,11.196680184325347
+"USA, New York State",female,40,437,3113395,14.036124552136815
+"USA, New York State",female,45,596,3384685,17.608728729556812
+"USA, New York State",female,50,824,3615956,22.787887905715667
+"USA, New York State",female,55,912,3514674,25.948352535683252
+"USA, New York State",female,60,905,3072553,29.454333253161135
+"USA, New York State",female,65,931,2599178,35.81901662756456
+"USA, New York State",female,70,846,1939940,43.60959617307752
+"USA, New York State",female,75,734,1461366,50.226979415149934
+"USA, New York State",female,80,633,1138722,55.58863357342705
+"USA, New York State",female,85,867,1473641,58.83386795019954
+"Spain, Girona+Tarragona (Catalonia)",male,0,0,210492,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,5,0,234455,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,10,0,211242,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,15,0,192915,0.0
+"Spain, Girona+Tarragona (Catalonia)",male,20,2,194579,1.0278601493480797
+"Spain, Girona+Tarragona (Catalonia)",male,25,7,209480,3.341607790719878
+"Spain, Girona+Tarragona (Catalonia)",male,30,2,264220,0.7569449701006736
+"Spain, Girona+Tarragona (Catalonia)",male,35,17,338526,5.021770853641965
+"Spain, Girona+Tarragona (Catalonia)",male,40,25,337528,7.406792917920884
+"Spain, Girona+Tarragona (Catalonia)",male,45,40,310233,12.893534859283184
+"Spain, Girona+Tarragona (Catalonia)",male,50,29,278922,10.39717196922437
+"Spain, Girona+Tarragona (Catalonia)",male,55,37,244853,15.11110748081502
+"Spain, Girona+Tarragona (Catalonia)",male,60,35,210964,16.59050833317533
+"Spain, Girona+Tarragona (Catalonia)",male,65,54,187837,28.748329668808594
+"Spain, Girona+Tarragona (Catalonia)",male,70,40,145251,27.53853673985033
+"Spain, Girona+Tarragona (Catalonia)",male,75,48,109671,43.76726755477747
+"Spain, Girona+Tarragona (Catalonia)",male,80,47,90819,51.75128552395424
+"Spain, Girona+Tarragona (Catalonia)",male,85,33,74892,44.06345136997276
+"Spain, Girona+Tarragona (Catalonia)",female,0,0,195793,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,5,0,217038,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,10,0,197615,0.0
+"Spain, Girona+Tarragona (Catalonia)",female,15,1,179644,0.5566564984079624
+"Spain, Girona+Tarragona (Catalonia)",female,20,5,185642,2.6933560293468073
+"Spain, Girona+Tarragona (Catalonia)",female,25,9,213264,4.2201215395003375
+"Spain, Girona+Tarragona (Catalonia)",female,30,24,263057,9.12349794911369
+"Spain, Girona+Tarragona (Catalonia)",female,35,28,318558,8.789608171824284
+"Spain, Girona+Tarragona (Catalonia)",female,40,33,309829,10.651036539510503
+"Spain, Girona+Tarragona (Catalonia)",female,45,43,287571,14.952829040480438
+"Spain, Girona+Tarragona (Catalonia)",female,50,40,268661,14.888651497612232
+"Spain, Girona+Tarragona (Catalonia)",female,55,35,242418,14.43787177519821
+"Spain, Girona+Tarragona (Catalonia)",female,60,44,212129,20.742095611632543
+"Spain, Girona+Tarragona (Catalonia)",female,65,40,194424,20.573591737645557
+"Spain, Girona+Tarragona (Catalonia)",female,70,31,156369,19.824901355127935
+"Spain, Girona+Tarragona (Catalonia)",female,75,27,130810,20.640623805519457
+"Spain, Girona+Tarragona (Catalonia)",female,80,29,127802,22.6913506830879
+"Spain, Girona+Tarragona (Catalonia)",female,85,38,141808,26.796795667381247
+"Switzerland, Basel",male,0,0,57061,0.0
+"Switzerland, Basel",male,5,0,54611,0.0
+"Switzerland, Basel",male,10,0,53459,0.0
+"Switzerland, Basel",male,15,0,57454,0.0
+"Switzerland, Basel",male,20,1,63373,1.5779590677417827
+"Switzerland, Basel",male,25,2,75292,2.6563247091324445
+"Switzerland, Basel",male,30,4,82620,4.841442749939482
+"Switzerland, Basel",male,35,5,80420,6.217358865953742
+"Switzerland, Basel",male,40,7,81669,8.571183680466273
+"Switzerland, Basel",male,45,11,92161,11.935634378967242
+"Switzerland, Basel",male,50,12,92957,12.909194573835213
+"Switzerland, Basel",male,55,17,80919,21.008662983971625
+"Switzerland, Basel",male,60,27,68704,39.29902189101071
+"Switzerland, Basel",male,65,35,62327,56.15543825308454
+"Switzerland, Basel",male,70,38,53320,71.26781695423855
+"Switzerland, Basel",male,75,37,40550,91.24537607891492
+"Switzerland, Basel",male,80,37,30082,122.99714114753009
+"Switzerland, Basel",male,85,26,24398,106.56611197639151
+"Switzerland, Basel",female,0,0,53946,0.0
+"Switzerland, Basel",female,5,0,51810,0.0
+"Switzerland, Basel",female,10,0,49885,0.0
+"Switzerland, Basel",female,15,0,54004,0.0
+"Switzerland, Basel",female,20,1,63111,1.584509831883507
+"Switzerland, Basel",female,25,3,77367,3.8776222420411806
+"Switzerland, Basel",female,30,4,83461,4.792657648482525
+"Switzerland, Basel",female,35,7,79895,8.761499468051818
+"Switzerland, Basel",female,40,7,82084,8.5278495200039
+"Switzerland, Basel",female,45,20,92717,21.571017181315185
+"Switzerland, Basel",female,50,22,92548,23.771448329515493
+"Switzerland, Basel",female,55,23,81075,28.368794326241133
+"Switzerland, Basel",female,60,16,72109,22.188631100140064
+"Switzerland, Basel",female,65,27,69269,38.97847521979529
+"Switzerland, Basel",female,70,27,62709,43.05602066688992
+"Switzerland, Basel",female,75,16,53401,29.961985730604297
+"Switzerland, Basel",female,80,30,44776,67.00017866714312
+"Switzerland, Basel",female,85,34,50471,67.36541776465693
+"Australia, Queensland",male,0,2,813645,0.24580744673659888
+"Australia, Queensland",male,5,0,830699,0.0
+"Australia, Queensland",male,10,0,780820,0.0
+"Australia, Queensland",male,15,25,785733,3.1817423984992357
+"Australia, Queensland",male,20,70,858514,8.153623586802311
+"Australia, Queensland",male,25,181,863572,20.95945676793597
+"Australia, Queensland",male,30,253,833153,30.366571326034954
+"Australia, Queensland",male,35,350,772372,45.31495186257399
+"Australia, Queensland",male,40,538,824874,65.2220824028882
+"Australia, Queensland",male,45,701,784234,89.38658614648179
+"Australia, Queensland",male,50,921,769084,119.75284884355935
+"Australia, Queensland",male,55,1202,709089,169.51327689471984
+"Australia, Queensland",male,60,1569,633890,247.51928568048083
+"Australia, Queensland",male,65,1880,579769,324.26707878482637
+"Australia, Queensland",male,70,1761,426652,412.7485632318611
+"Australia, Queensland",male,75,1482,288794,513.1685561334376
+"Australia, Queensland",male,80,1106,183259,603.5174261564234
+"Australia, Queensland",male,85,924,150493,613.9820456765431
+"Australia, Queensland",female,0,1,773365,0.12930505000872808
+"Australia, Queensland",female,5,0,786841,0.0
+"Australia, Queensland",female,10,4,739853,0.5406479395231215
+"Australia, Queensland",female,15,38,752893,5.047197941805808
+"Australia, Queensland",female,20,109,837602,13.013340464803093
+"Australia, Queensland",female,25,258,863743,29.869996052066412
+"Australia, Queensland",female,30,367,844700,43.44737776725464
+"Australia, Queensland",female,35,422,790292,53.39798454242229
+"Australia, Queensland",female,40,561,847329,66.20804905768597
+"Australia, Queensland",female,45,696,816253,85.2676804863198
+"Australia, Queensland",female,50,800,796091,100.49102426732622
+"Australia, Queensland",female,55,803,732338,109.64882335752071
+"Australia, Queensland",female,60,895,649273,137.84648368251877
+"Australia, Queensland",female,65,1013,579151,174.91120623119014
+"Australia, Queensland",female,70,820,431816,189.89569631509718
+"Australia, Queensland",female,75,708,309263,228.9313626266317
+"Australia, Queensland",female,80,496,225140,220.30736430665362
+"Australia, Queensland",female,85,639,258361,247.32835064115713
+"Australia, NSW/ACT",male,0,1,1344764,0.0743624903700575
+"Australia, NSW/ACT",male,5,1,1315198,0.07603417888409197
+"Australia, NSW/ACT",male,10,3,1219315,0.2460397846331752
+"Australia, NSW/ACT",male,15,23,1255396,1.8320912285844466
+"Australia, NSW/ACT",male,20,65,1419891,4.577816184481766
+"Australia, NSW/ACT",male,25,128,1489528,8.593326208033686
+"Australia, NSW/ACT",male,30,229,1465436,15.62674862634738
+"Australia, NSW/ACT",male,35,317,1343433,23.596264197767958
+"Australia, NSW/ACT",male,40,508,1357127,37.43201631092742
+"Australia, NSW/ACT",male,45,668,1271996,52.51588841474344
+"Australia, NSW/ACT",male,50,950,1282603,74.06812552286249
+"Australia, NSW/ACT",male,55,1337,1201486,111.27886633718579
+"Australia, NSW/ACT",male,60,1575,1064927,147.89746151614148
+"Australia, NSW/ACT",male,65,2027,965799,209.8780388051758
+"Australia, NSW/ACT",male,70,1947,722542,269.46530443904993
+"Australia, NSW/ACT",male,75,1698,516784,328.5705439796898
+"Australia, NSW/ACT",male,80,1345,352648,381.40014972437103
+"Australia, NSW/ACT",male,85,1291,304509,423.96119654919886
+"Australia, NSW/ACT",female,0,2,1271378,0.15730962782115154
+"Australia, NSW/ACT",female,5,0,1243980,0.0
+"Australia, NSW/ACT",female,10,2,1150358,0.17385892044041942
+"Australia, NSW/ACT",female,15,25,1191093,2.098912511449568
+"Australia, NSW/ACT",female,20,97,1361993,7.121916191933439
+"Australia, NSW/ACT",female,25,179,1489449,12.017867009880835
+"Australia, NSW/ACT",female,30,284,1480904,19.177475379903086
+"Australia, NSW/ACT",female,35,356,1349814,26.37400412204941
+"Australia, NSW/ACT",female,40,554,1386040,39.96998643617789
+"Australia, NSW/ACT",female,45,680,1322701,51.40995584035999
+"Australia, NSW/ACT",female,50,826,1318458,62.64894293181884
+"Australia, NSW/ACT",female,55,920,1246369,73.81441611593357
+"Australia, NSW/ACT",female,60,1039,1108254,93.75107150526864
+"Australia, NSW/ACT",female,65,1170,984915,118.79197697263216
+"Australia, NSW/ACT",female,70,1024,754179,135.7767850868295
+"Australia, NSW/ACT",female,75,837,581290,143.99009100449
+"Australia, NSW/ACT",female,80,716,446221,160.45860683383347
+"Australia, NSW/ACT",female,85,917,531567,172.50882767365167
+Austria,male,0,0,1061964,0.0
+Austria,male,5,1,1047459,0.09546913053398749
+Austria,male,10,8,1073572,0.7451759174047013
+Austria,male,15,30,1192966,2.514740570980229
+Austria,male,20,50,1404423,3.5601809426362285
+Austria,male,25,112,1469619,7.621022863749039
+Austria,male,30,139,1478085,9.404059983018568
+Austria,male,35,134,1399016,9.578160650056898
+Austria,male,40,211,1505946,14.011126560978946
+Austria,male,45,299,1752842,17.05801207410594
+Austria,male,50,372,1741091,21.36591367137042
+Austria,male,55,416,1461544,28.463050034757764
+Austria,male,60,467,1173723,39.78792270407924
+Austria,male,65,522,1027980,50.77919803887235
+Austria,male,70,669,930014,71.93440098751202
+Austria,male,75,611,699474,87.35135258780168
+Austria,male,80,414,421049,98.32584806043953
+Austria,male,85,374,323453,115.62730906808717
+Austria,female,0,1,997972,0.10020321211416754
+Austria,female,5,2,996050,0.20079313287485567
+Austria,female,10,5,1018919,0.490716141322323
+Austria,female,15,20,1113964,1.7953901562348513
+Austria,female,20,94,1335498,7.038572876934297
+Austria,female,25,131,1423777,9.200879070247659
+Austria,female,30,175,1450788,12.062410221203924
+Austria,female,35,192,1385649,13.856322921605688
+Austria,female,40,303,1523965,19.882346379345982
+Austria,female,45,351,1735805,20.2211653958826
+Austria,female,50,412,1726367,23.865145707720316
+Austria,female,55,330,1496451,22.052175447107857
+Austria,female,60,299,1257358,23.78002128272139
+Austria,female,65,331,1150434,28.771750487207438
+Austria,female,70,424,1105509,38.35337387574411
+Austria,female,75,417,899234,46.37280174014773
+Austria,female,80,315,647406,48.65571218061
+Austria,female,85,410,756194,54.21889091952594
+PROXY Cyprus + southern Italy,male,0,0,744458,0.0
+PROXY Cyprus + southern Italy,male,5,0,798386,0.0
+PROXY Cyprus + southern Italy,male,10,5,822462,0.6079308223358647
+PROXY Cyprus + southern Italy,male,15,6,877255,0.6839516446187255
+PROXY Cyprus + southern Italy,male,20,24,997202,2.4067340418490937
+PROXY Cyprus + southern Italy,male,25,47,1017496,4.619182778114116
+PROXY Cyprus + southern Italy,male,30,59,994411,5.933160433663747
+PROXY Cyprus + southern Italy,male,35,88,1040577,8.456846538026499
+PROXY Cyprus + southern Italy,male,40,133,1083169,12.278785674257664
+PROXY Cyprus + southern Italy,male,45,160,1090924,14.666466224961592
+PROXY Cyprus + southern Italy,male,50,160,1047689,15.27170753916477
+PROXY Cyprus + southern Italy,male,55,191,942363,20.268198135962468
+PROXY Cyprus + southern Italy,male,60,202,851130,23.733154747218403
+PROXY Cyprus + southern Italy,male,65,257,787800,32.62249301853262
+PROXY Cyprus + southern Italy,male,70,201,596222,33.71227495798545
+PROXY Cyprus + southern Italy,male,75,200,493363,40.53810277625197
+PROXY Cyprus + southern Italy,male,80,129,340423,37.894031836861785
+PROXY Cyprus + southern Italy,male,85,88,242087,36.3505681841652
+PROXY Cyprus + southern Italy,female,0,1,706484,0.14154602227368207
+PROXY Cyprus + southern Italy,female,5,0,753316,0.0
+PROXY Cyprus + southern Italy,female,10,1,778830,0.12839772479231668
+PROXY Cyprus + southern Italy,female,15,10,832668,1.200958845542281
+PROXY Cyprus + southern Italy,female,20,32,960443,3.331795848374136
+PROXY Cyprus + southern Italy,female,25,69,994431,6.938641293362737
+PROXY Cyprus + southern Italy,female,30,86,1010278,8.512508438271446
+PROXY Cyprus + southern Italy,female,35,127,1077744,11.783874463694533
+PROXY Cyprus + southern Italy,female,40,166,1143831,14.51263342224507
+PROXY Cyprus + southern Italy,female,45,188,1162093,16.177706947722772
+PROXY Cyprus + southern Italy,female,50,159,1126815,14.110568283169819
+PROXY Cyprus + southern Italy,female,55,160,1021010,15.670757387292975
+PROXY Cyprus + southern Italy,female,60,146,922812,15.821207353177028
+PROXY Cyprus + southern Italy,female,65,139,867158,16.029374116366338
+PROXY Cyprus + southern Italy,female,70,141,698431,20.18810734345984
+PROXY Cyprus + southern Italy,female,75,112,631227,17.743220743092422
+PROXY Cyprus + southern Italy,female,80,93,502583,18.504406237377708
+PROXY Cyprus + southern Italy,female,85,93,470065,19.784497888589875
