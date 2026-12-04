@@ -47,6 +47,7 @@
 - 模型：CatBoost（GPU、2000 iterations、原方案 Optuna 參數），242 個特徵。
 - 指標：競賽 pAUC（TPR ≥ 0.8，範圍 0–0.2）。
 - 比較：與 reference 在同一 (seed, fold) 上做 paired t-test，並報告勝率（45 folds 中贏的比例）。
+- pAUC 一律是**逐 fold 計算再平均**，不是把 OOF 合併後算一次；兩種算法的比較見 §3.11。
 
 ---
 
@@ -280,6 +281,41 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 - **GBDT 特徵空間也沒有明顯的群結構**：silhouette 只有 0.042（影像 latent、tabular 分群也都很低，見 §4）。各群的惡性率從 0 到 9‰，差距很大，所以給群加權重等於間接改變良性的風險組成，這可能是 `F_dir` 掉得比較多的原因。
 - **外部資料（ISIC archive、PAD-UFES-20、MILK10k 等）的評估**：外部資料沒有 GBDT 需要的 3D TBP 表格特徵，無法直接放進良性抽樣池；比較可行的用法是替 2024 良性預測病灶類型當作分組（2024 train 中 99.8% 的良性只標 "Benign"）。但病人分組和特徵空間分組都沒有效果，預期類型分組也很難有效，因此沒有實作。
 
+### 3.11 Pooled OOF pAUC vs 逐 fold 平均（`top-model.author-pooled.ipynb`）
+
+本文件其他 CV 數字都是**逐 fold 平均**：每個 (seed, fold) 各算一次 pAUC，再對 45 個值平均。這裡另外計算 **pooled OOF**，確認結論不受計算方式影響。S_img、C_soft_best、random 重跑 seed 1–9 × 5 fold 並保存 OOF（設定同 ablation csv）。baseline_imblearn 與 Dirichlet 的 OOF 取自 §3.10。
+
+| 欄位 | 算法 |
+|---|---|
+| 逐 fold 平均 | 現行做法：45 個 (seed, fold) 的 pAUC 平均 |
+| pooled | 同一個 seed 的 5 個 fold OOF 合併，算一次 pAUC；再對 9 個 seed 平均 |
+| pooled（fold 內 rank） | 同上，但先把每個 fold 的預測轉成 fold 內 percentile rank，去掉 fold 模型之間的分數尺度差異 |
+| seed 平均預測 | 每張影像的 9 個原始預測取平均，全部影像算一次 pAUC（不先轉 rank） |
+
+| 設定 | 逐 fold 平均 | pooled（± seed 間 std） | pooled（fold 內 rank） | seed 平均預測 | pooled − random（p） | pooled 贏 random 的 seed 數 |
+|---|---|---|---|---|---|---|
+| baseline_imblearn | 0.1825 | **0.1798** ± 0.0023 | 0.1826 | **0.1830** | +0.0040（0.25） | 4/9 |
+| random | 0.1824 | 0.1758 ± 0.0094 | 0.1825 | 0.1771 | — | — |
+| P_dir_a2 | 0.1824 | 0.1766 ± 0.0095 | 0.1824 | 0.1750 | +0.0008（0.63） | 3/9 |
+| S_img（= Kaggle `wb360-bds-S`） | 0.1821 | 0.1777 ± 0.0056 | 0.1821 | 0.1816 | +0.0019（0.44） | 4/9 |
+| P_dir_a05 | 0.1820 | 0.1771 ± 0.0068 | 0.1820 | 0.1771 | +0.0013（0.49） | 4/9 |
+| F_dir_a2 | 0.1819 | 0.1776 ± 0.0070 | 0.1819 | 0.1769 | +0.0019（0.29） | 3/9 |
+| C_soft_best（= Kaggle `wb360-bds-Csoft`） | 0.1815 | 0.1746 ± 0.0105 | 0.1816 | 0.1697 | −0.0012（0.30） | 3/9 |
+| F_dir_a05 | 0.1807 | 0.1741 ± 0.0102 | 0.1809 | 0.1735 | −0.0017（0.26） | 2/9 |
+
+p 為與 random 同 seed 的 paired t-test（n = 9）。seed 1–5 的舊 OOF（`ablation_author_oof_preds.parquet`）結果相同：pooled 比逐 fold 低 0.002–0.012，B_risk_only 0.1724 → 0.1608、C_img 0.1770 → 0.1709，兩者在 pooled 下仍每個 seed 都輸 random；A / C_img_best / baseline / random 仍在 0.001 內。
+
+**解讀**
+- **pooled 一律比逐 fold 低，但排序能力沒有變差**：轉成 fold 內 rank 後再 pooled，所有設定都和逐 fold 平均相差 ≤ 0.0002。差距完全來自 5 個 fold 模型的分數尺度（calibration）不同，合在同一條 ROC 上互相干擾。
+- **pooled 很不穩定，由少數 seed 決定**：seed 6 除了 baseline 以外全部大跌（random 0.1549、S 0.1644、C_soft 0.1479），random 在 seed 7 也掉到 0.1673。所以 random 在逐 fold 排第 2，pooled 卻排第 6；pooled 下沒有任何設定和 random 有顯著差異（p ≥ 0.25）。**主要指標維持逐 fold 平均**，pooled 只用來看分數尺度在 fold 間是否一致。
+- **S**：逐 fold 略低於 random（−0.0004，p = 0.13），pooled 與 seed 平均預測則略高（+0.0019；0.1816 vs 0.1771），seed 間 std 也較小（0.0056 vs 0.0094）。都不顯著，與 §3.9 的結論一致：S ≈ random。
+- **C_soft_best**：逐 fold 顯著輸 random（−0.0009，p = 0.0004），pooled（−0.0012）與 seed 平均預測（0.1697）也最差，兩種算法方向一致。
+- **baseline_imblearn 在 pooled 下最穩定**（std 0.0023，其他 0.006–0.010）。推測（未驗證）：imblearn 路徑 5 個 fold 用同一個抽樣 random_state，其他設定每個 fold 的抽樣 seed 不同，fold 模型之間的分數尺度可能差更多。
+- **與 §3.10 集成的關係**：§3.10 的 9-seed 集成先在每個 (seed, fold) 內轉 rank 再平均，random = 0.1838；這裡的 seed 平均預測直接平均原始分數，random 只有 0.1771。兩者的差距同樣是 fold 間分數尺度不同造成的，也說明 §3.10 先轉 rank 的做法是必要的。
+- **重現性**：random、S_img 與 ablation csv 的逐 fold pAUC 一致（45 fold 中 42 個完全相同，其餘差 ≤ 5e-4，應為 GPU 非決定性）。C_soft_best 45 個 fold 都有小差異（平均 0.18154 vs 0.18137，|差| 平均 0.0009），原因未查明，可能是這次的影像 cluster 標籤與 §3.8 不完全相同；差異量不影響上述結論。
+
+結果表：`data/artifacts/ablation_author_pooled_pauc.csv`（摘要）、`ablation_author_pooled_pauc_per_seed.csv`（每個 seed）。
+
 ---
 
 ## 4. 良性異質性診斷
@@ -506,6 +542,8 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 
 **seed 間多樣化抽樣（§3.10）**：以病人或 GBDT 特徵群做 Dirichlet 加權，模型之間的差異變大，但單一模型的損失抵消了集成的好處；9-seed 集成最好也只和 baseline 打平（0.1838）。
 
+**Pooled OOF（§3.11）**：pooled pAUC 比逐 fold 平均低 0.002–0.012，原因是 fold 模型之間分數尺度不同（轉成 fold 內 rank 後兩者一致）。pooled 下也沒有任何設定顯著贏過 random，結論不變；pooled 波動大，主要指標維持逐 fold 平均。
+
 **外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。部位別先驗（黑色素瘤、BCC、SCC 的相對腫瘤密度，§6.4）同樣持平；pooled 的下降與隨機部位常數（安慰劑）相同，外部數值沒有額外價值。MILK10k 影像模型的多類機率（§6.5）在 TBP 影像上有獨立的訊號（惡性 AUC 0.73–0.75，與既有影像分數 Spearman ≈ 0.1），但遠弱於 in-domain 影像分數（0.93），加進 GBDT 同樣持平；只用臨床近拍（`clin`）或兩種影像都用（`both`）沒有差別。
 
 **整體**：依風險挑、分群配額、機率抽樣、seed 間多樣化都試過了，**沒有任何一種「選哪些良性」的方式贏過 random**。良性預算（每 fold 約 96k 張）已經夠大，random 對良性分佈的覆蓋已經很好，良性抽樣不是這個 GBDT 的瓶頸。
@@ -538,6 +576,7 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 | `notebooks/top-model.author-cfixes.ipynb` | 以 C 為底的修法（群內機率抽樣 / tabular 分數）＋多指標 |
 | `notebooks/top-model.author-metrics-S.ipynb`、`tools/build_author_metrics_s.py` | S（= Kaggle `wb360-bds-S`）的 6 項指標（seed 1–5），併入 §3.9 的比較 |
 | `notebooks/top-model.author-dirichlet.ipynb` | seed 間多樣化抽樣（病人 / 特徵群 Dirichlet 權重）＋集成評估 |
+| `notebooks/top-model.author-pooled.ipynb`、`tools/build_author_pooled.py` | pooled OOF pAUC vs 逐 fold 平均（重跑 random / S_img / C_soft_best 並保存 OOF） |
 | `notebooks/top-model.author-external.ipynb` | 外部資料特徵（CI5 發生率、ITA）：描述性分析＋標準 CV / LOHO ablation |
 | `notebooks/kaggle/` | Kaggle 提交用 notebook，以及產生它們的腳本 |
 | `notebooks/extract_latents_*.py`、`pretrain_old_data.py`、`train_competition.py` | 影像模型預訓練、latent 抽取 |
@@ -549,6 +588,7 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 | `tools/build_author_cfixes.py`、`tools/build_author_dirichlet.py` | 產生 C 系修法、seed 間多樣化抽樣的 notebook |
 | `data/artifacts/ablation_author_metrics_*.csv`、`ablation_author_cfixes_*.csv` | 多指標：逐 fold 結果、平均、vs baseline（S 為 `ablation_author_metrics_S_*.csv`） |
 | `data/artifacts/ablation_author_dirichlet_per_fold.csv`、`ablation_author_dirichlet_summary_foldrank.csv` | 多樣化抽樣：逐 fold pAUC、集成結果 |
+| `data/artifacts/ablation_author_pooled_pauc.csv`、`ablation_author_pooled_pauc_per_seed.csv` | pooled OOF：摘要、每個 seed 的 pooled pAUC |
 | `data/artifacts/author_fixes/fixes_vs_random.png` | 修法 vs random 的 paired 差異圖 |
 | `tools/external_features.py`、`tools/build_author_external.py` | 外部特徵（CI5 發生率、ITA；`python tools/external_features.py <CI5-XII 解壓目錄>` 重建發生率表）、產生外部特徵 notebook |
 | `data/external/ci5_xii_melanoma_rates.csv` | CI5-XII 黑色素瘤發生率（登記處 × 性別 × 5 歲組；cases、person-years） |
