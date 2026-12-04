@@ -44,7 +44,7 @@
 
 ### 評估
 - `StratifiedGroupKFold(5)`（group = patient），seed 1–9 → **45 folds**，與原方案的 `optimise_catboost` 相同切法。
-- 模型：CatBoost（GPU、2000 iterations、原方案 Optuna 參數），242 個特徵。
+- 模型：CatBoost（GPU、2000 iterations、原方案 Optuna 參數），242 個特徵。Kaggle 提交是 CatBoost + LightGBM + XGBoost 的 rank 平均；三種模型與集成的 CV 見 §3.12。
 - 指標：競賽 pAUC（TPR ≥ 0.8，範圍 0–0.2）。
 - 比較：與 reference 在同一 (seed, fold) 上做 paired t-test，並報告勝率（45 folds 中贏的比例）。
 - pAUC 一律是**逐 fold 計算再平均**，不是把 OOF 合併後算一次；兩種算法的比較見 §3.11。
@@ -316,6 +316,35 @@ p 為與 random 同 seed 的 paired t-test（n = 9）。seed 1–5 的舊 OOF（
 
 結果表：`data/artifacts/ablation_author_pooled_pauc.csv`（摘要）、`ablation_author_pooled_pauc_per_seed.csv`（每個 seed）。
 
+### 3.12 三種 GBDT 與集成（`top-model.author-gbdt3.ipynb`）
+
+其他 CV 都只用 CatBoost，但 Kaggle 提交是 CatBoost + LightGBM + XGBoost 的 rank 平均。這裡對主要比較組重跑 seed 1–9 × 5 fold：
+- 每個 (seed, fold) 只抽樣一次，三種模型用**同一份**抽樣後的訓練資料。CatBoost 設定同 ablation csv；LightGBM / XGBoost 用 Kaggle notebook 的參數（`lgb_params` / `xgb_params`），random_state = seed，LightGBM 在本機用 CPU。
+- 集成：同一 fold 內三個模型的驗證預測各轉 percentile rank 後平均（= Kaggle 的 `get_model_predictions` 再 /3）。
+- 與 Kaggle 的差異：Kaggle 三種模型各用不同的 fold 切法（seed×10+17 / seed×10+88），訓練時對影像分數加 N(0, 0.1) 雜訊。這裡三種模型共用 fold、不加雜訊（與 CatBoost CV 相同），才能逐 fold 集成，只比較抽樣方法。
+
+| 設定 | CatBoost | LightGBM | XGBoost | **集成** | 集成 − random（p） | 集成勝率 |
+|---|---|---|---|---|---|---|
+| baseline_imblearn | 0.1825 | 0.1812 | 0.1808 | 0.1822 | +0.0001（0.57） | 0.67 |
+| random | 0.1824 | 0.1812 | 0.1804 | 0.1821 | — | — |
+| A_img_k10 | 0.1825 | 0.1815 | 0.1804 | 0.1823 | +0.0002（0.32） | 0.53 |
+| B_risk_only | 0.1726* | 0.1694* | 0.1678* | 0.1728* | −0.0094（< 0.001） | 0.02 |
+| C_img_best | 0.1822 | 0.1805* | 0.1802 | 0.1820 | −0.0002（0.38） | 0.49 |
+| S_img（= Kaggle `wb360-bds-S`） | 0.1821 | **0.1818** | 0.1803 | **0.1824** | +0.0003（0.22） | 0.51 |
+| C_soft_best（= Kaggle `wb360-bds-Csoft`） | 0.1815* | 0.1785* | 0.1791* | 0.1808* | −0.0014（< 0.001） | 0.13 |
+
+\* 與 random 同 (seed, fold) 成對比較 p < 0.05。
+
+**解讀**
+- **結論與只用 CatBoost 相同**：B、C_soft_best 在每一種模型和集成下都顯著輸 random；其他設定都在 random ± 0.001 內，只有 C_img_best 在 LightGBM 下顯著（−0.0007）。
+- **集成沒有比 CatBoost 單模型好**：CV 用的 CatBoost（2000 iterations）最強，LightGBM 約低 0.001、XGBoost 約低 0.002，所以三者 rank 平均通常比 CatBoost 單模型略低（−0.0002 到 −0.0008），只有 S_img（+0.0004）和 B 略有增益。
+- **S_img 的排名依模型而變**：CatBoost 排第 5，但 LightGBM（+0.0006，p = 0.08）和集成排第 1；集成的優勢來自 LightGBM。這和 S 在 Kaggle Private LB 最高的方向一致，但差距不顯著，仍在雜訊範圍內（§3.5）。
+- **C_soft_best 在 LightGBM 下損失最大**（−0.0028，45 fold 只贏 1 個）。它的良性預算是 2 倍、正例數不變，200 iterations 的 LightGBM 可能比較吃虧。
+- **各模型的排序大致一致**：7 個方法的 Spearman，CatBoost vs XGBoost 0.96、CatBoost vs 集成 0.61；後三名（C_img_best、C_soft_best、B）在每種模型下都一樣，變動的只有彼此差 ≤ 0.0004 的前四名。
+- **重現性**：CatBoost 與 ablation csv 核對，baseline、random、A、B、S_img 重現（B 45 fold 全同，其餘 ≥ 40 fold 相同，差 ≤ 6e-4）。**C_img_best（44/45 fold）和 C_soft_best（45/45）幾乎每個 fold 都不同**，平均只差 0.0001–0.0002。兩者正是用 29 群 `cluster_img`（MiniBatchKMeans）的設定；A 用另外算的 k = 10 分群，可以重現。這支持 §3.11 的推測：這次的 29 群標籤與原本的不完全相同。差異量不影響結論。
+
+結果表：`data/artifacts/ablation_author_gbdt3_per_fold.csv`（逐 fold，四種模型）、`ablation_author_gbdt3_summary.csv`（摘要、vs random / baseline）。
+
 ---
 
 ## 4. 良性異質性診斷
@@ -544,6 +573,8 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 
 **Pooled OOF（§3.11）**：pooled pAUC 比逐 fold 平均低 0.002–0.012，原因是 fold 模型之間分數尺度不同（轉成 fold 內 rank 後兩者一致）。pooled 下也沒有任何設定顯著贏過 random，結論不變；pooled 波動大，主要指標維持逐 fold 平均。
 
+**三種 GBDT 與集成（§3.12）**：換成 LightGBM、XGBoost 或 Kaggle 式三模型集成，結論不變：B、C_soft_best 一律顯著較差，其他設定都和 random 打平。S_img 在 LightGBM 與集成下排第一（集成 +0.0003，p = 0.22），但不顯著。集成並沒有比 CatBoost 單模型好。
+
 **外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。部位別先驗（黑色素瘤、BCC、SCC 的相對腫瘤密度，§6.4）同樣持平；pooled 的下降與隨機部位常數（安慰劑）相同，外部數值沒有額外價值。MILK10k 影像模型的多類機率（§6.5）在 TBP 影像上有獨立的訊號（惡性 AUC 0.73–0.75，與既有影像分數 Spearman ≈ 0.1），但遠弱於 in-domain 影像分數（0.93），加進 GBDT 同樣持平；只用臨床近拍（`clin`）或兩種影像都用（`both`）沒有差別。
 
 **整體**：依風險挑、分群配額、機率抽樣、seed 間多樣化都試過了，**沒有任何一種「選哪些良性」的方式贏過 random**。良性預算（每 fold 約 96k 張）已經夠大，random 對良性分佈的覆蓋已經很好，良性抽樣不是這個 GBDT 的瓶頸。
@@ -577,6 +608,7 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 | `notebooks/top-model.author-metrics-S.ipynb`、`tools/build_author_metrics_s.py` | S（= Kaggle `wb360-bds-S`）的 6 項指標（seed 1–5），併入 §3.9 的比較 |
 | `notebooks/top-model.author-dirichlet.ipynb` | seed 間多樣化抽樣（病人 / 特徵群 Dirichlet 權重）＋集成評估 |
 | `notebooks/top-model.author-pooled.ipynb`、`tools/build_author_pooled.py` | pooled OOF pAUC vs 逐 fold 平均（重跑 random / S_img / C_soft_best 並保存 OOF） |
+| `notebooks/top-model.author-gbdt3.ipynb`、`tools/build_author_gbdt3.py` | 主要比較組的 CatBoost / LightGBM / XGBoost 與三模型集成 CV（共用抽樣，保存 OOF） |
 | `notebooks/top-model.author-external.ipynb` | 外部資料特徵（CI5 發生率、ITA）：描述性分析＋標準 CV / LOHO ablation |
 | `notebooks/kaggle/` | Kaggle 提交用 notebook，以及產生它們的腳本 |
 | `notebooks/extract_latents_*.py`、`pretrain_old_data.py`、`train_competition.py` | 影像模型預訓練、latent 抽取 |
@@ -589,6 +621,7 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 | `data/artifacts/ablation_author_metrics_*.csv`、`ablation_author_cfixes_*.csv` | 多指標：逐 fold 結果、平均、vs baseline（S 為 `ablation_author_metrics_S_*.csv`） |
 | `data/artifacts/ablation_author_dirichlet_per_fold.csv`、`ablation_author_dirichlet_summary_foldrank.csv` | 多樣化抽樣：逐 fold pAUC、集成結果 |
 | `data/artifacts/ablation_author_pooled_pauc.csv`、`ablation_author_pooled_pauc_per_seed.csv` | pooled OOF：摘要、每個 seed 的 pooled pAUC |
+| `data/artifacts/ablation_author_gbdt3_per_fold.csv`、`ablation_author_gbdt3_summary.csv` | 三種 GBDT 與集成：逐 fold pAUC、摘要 |
 | `data/artifacts/author_fixes/fixes_vs_random.png` | 修法 vs random 的 paired 差異圖 |
 | `tools/external_features.py`、`tools/build_author_external.py` | 外部特徵（CI5 發生率、ITA；`python tools/external_features.py <CI5-XII 解壓目錄>` 重建發生率表）、產生外部特徵 notebook |
 | `data/external/ci5_xii_melanoma_rates.csv` | CI5-XII 黑色素瘤發生率（登記處 × 性別 × 5 歲組；cases、person-years） |
