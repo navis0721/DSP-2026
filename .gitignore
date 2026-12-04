@@ -164,6 +164,7 @@ cython_debug/
 # ===== project-specific (DSP-2026) =====
 # raw data / images / weights (large, ISIC license)
 data/original/
+data/external/milk10k/
 data/artifacts/author/
 data/artifacts/*.parquet
 data/artifacts/oof_forecasts_eva_base.csv

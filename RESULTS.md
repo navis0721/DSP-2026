@@ -2,9 +2,9 @@
 
 > 基底：ISIC 2024 第一名方案（[ilyanovo/isic-2024](https://github.com/ilyanovo/isic-2024)）的 tabular stage（CatBoost / LightGBM / XGBoost + 影像模型 OOF 特徵）。
 > 本 repo 在其上研究：**把良性欠採樣從 `RandomUnderSampler` 換成「考慮多樣性 / 風險」的抽樣，能不能提升 pAUC**，以及失敗的原因。
-> 另外也測試了引入外部資料的特徵（族群發生率、膚色 ITA，見 §6）。
+> 另外也測試了引入外部資料的特徵（族群發生率、膚色 ITA、部位別先驗、MILK10k 影像模型，見 §6）。
 >
-> 最後更新：2026-12-02
+> 最後更新：2026-12-04
 
 ## 目錄
 1. [方法與實驗設定](#1-方法與實驗設定)
@@ -12,7 +12,7 @@
 3. [結果：BDS ablation](#3-結果bds-ablation)
 4. [良性異質性診斷](#4-良性異質性診斷)
 5. [BDS 失敗原因診斷](#5-bds-失敗原因診斷)
-6. [外部資料特徵：族群發生率、膚色 ITA、部位別先驗](#6-外部資料特徵族群發生率膚色-ita部位別先驗)
+6. [外部資料特徵：族群發生率、膚色 ITA、部位別先驗、MILK10k 影像模型](#6-外部資料特徵族群發生率膚色-ita部位別先驗milk10k-影像模型)
 7. [結論與下一步](#7-結論與下一步)
 8. [檔案索引](#8-檔案索引)
 
@@ -325,7 +325,7 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 
 ---
 
-## 6. 外部資料特徵：族群發生率、膚色 ITA、部位別先驗
+## 6. 外部資料特徵：族群發生率、膚色 ITA、部位別先驗、MILK10k 影像模型
 來源：`notebooks/top-model.author-external.ipynb`（產生器 `tools/build_author_external.py`，特徵在 `tools/external_features.py`）；描述圖 `data/artifacts/author_external_desc.png`
 
 `attribution`（醫院）是唯一能直接連到外部資料的欄位，但 train 只有 7 家醫院，任何醫院層級的外部特徵最多只有 7 種值。公開的 `test-metadata.csv` 範例中還出現了 train 沒有的 **FNQH Cairns**，因此要另外檢查特徵能不能泛化到沒看過的醫院。
@@ -428,6 +428,68 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 [^vaud]: Franceschi S, Levi F, Randimbison L, La Vecchia C. Site distribution of different types of skin cancer: new aetiological clues. *Int J Cancer* 1996;67(1):24–28.
 [^saar]: Stang A, et al. Nonmelanoma skin cancer in the Federal State of Saarland, Germany, 1995–1999. *Br J Cancer* 2003;89. PMC2394312.
 
+### 6.5 MILK10k 影像模型的多類機率
+來源：影像模型 `notebooks/train_milk10k.py`；ablation `notebooks/top-model.author-milk10k.ipynb`（產生器 `tools/build_author_milk10k.py`）
+
+**資料**：MILK10k[^milk]（ISIC 2025 challenge 訓練集）有 5,240 個病灶，每個病灶一張臨床近拍、一張皮膚鏡（600×450），標籤是 11 類 one-hot。BCC 占 48%（2,522），NV 746、BKL 544、SCCKA 473、MEL 450、AKIEC 303，其餘 5 類各 9–52 例。下載自 `https://isic-archive.s3.amazonaws.com/challenges/milk10k/`，放在 `data/external/milk10k/`（未納入 repo）。和 ISIC 2024 沒有相同的 `isic_id`；MILK10k 沒有病人 ID，無法檢查是否為同一病人。
+
+**影像模型**：EVA02-small（`eva02_small_patch14_336.mim_in22k_ft_in1k`，輸入 224px）＋ 11 類 head，只用 MILK10k 訓練，所以 ISIC 2024 特徵不需要 OOF。
+- 以病灶為單位做 5-fold（同一病灶的兩張圖在同一 fold，依診斷分層）；ISIC 2024 的特徵是 5 個 fold 模型的平均。
+- 模擬 TBP 的增強：隨機裁切 → 縮到 96–160px 再放大 → JPEG 壓縮、模糊、色偏（ISIC 2024 影像約 110–160px）。
+- CE 加 1/√頻率的類別權重、label smoothing 0.1；AdamW lr 5e-5、最多 20 epoch、依「縮到 128px 的驗證集」macro AUC early stop。
+- 兩個版本：`both`（兩種影像都當樣本）、`clin`（只用臨床近拍，domain 較接近 TBP；輸出檔的 tag 是 `clinical`）。
+
+MILK10k 5-fold CV（只看臨床近拍、縮到 128px）：
+
+| 版本 | macro AUC（11 類） | 惡性 AUC | MEL AUC |
+|---|---|---|---|
+| `both` | 0.854 | 0.811 | 0.908 |
+| `clin` | 0.869 | 0.831 | 0.913 |
+
+縮到 128px 只讓分數降約 0.002–0.006。惡性 AUC 偏低，是因為 MILK10k 的良性幾乎都經過切片，本來就是難例。
+
+**特徵**（前綴 `mk_{both|clin}__`）：合併組機率 `g_mel`、`g_bcc`、`g_scc`（SCCKA+AKIEC）、`g_benign`；`malig`（MEL+BCC+SCCKA+MAL_OTH）；病人內 z-score `*_pz`（malig、g_mel、g_bcc、g_scc；單一病灶的病人 = 0）；`c_*` 為 11 類原始機率。MAL_OTH 只有 9 個訓練病例，不單獨使用。
+
+**描述性分析**（ISIC 2024，單變量）：
+
+| 特徵 | 整體 AUC | melanoma | BCC | SCC | pAUC | Spearman vs `oof_eva_score` |
+|---|---|---|---|---|---|---|
+| `oof_eva_score`（ISIC 2024 OOF） | 0.933 | 0.922 | 0.935 | 0.954 | 0.159 | 1 |
+| `mk_both__malig` | 0.734 | 0.590 | 0.837 | 0.814 | 0.052 | 0.14 |
+| `mk_clin__malig` | 0.754 | 0.626 | 0.842 | 0.835 | 0.057 | 0.12 |
+| `mk_both__g_mel` / `g_bcc` / `g_scc`（各自對應的類型） | — | 0.821 | 0.812 | 0.858 | — | 0.01 / 0.02 / 0.17 |
+
+MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機率對應類型的 AUC 0.81–0.86），而且和既有影像分數幾乎無關；院內 AUC 與整體相近（0.73–0.75）。但強度遠低於 ISIC 2024 自己訓練的影像模型。
+
+**模型 ablation**（設定同 §6.3；`base_rerun` 與沿用的 base 一致）：
+
+| 設定 | 標準 CV pAUC | Δ vs base（p） | LOHO 各院加權平均 Δ | LOHO pooled pAUC | Δ pooled（± SE） |
+|---|---|---|---|---|---|
+| base | 0.1825 | — | — | 0.1716 | — |
+| +both_raw | 0.1826 | +0.0000（0.81） | +0.0001 | 0.1702 | −0.0014 ± 0.0041 |
+| +clin_raw | 0.1824 | −0.0001（0.54） | +0.0001 | 0.1637 | −0.0079 ± 0.0026 |
+| +both（＋病人內 z） | 0.1825 | +0.0000（0.90） | +0.0001 | 0.1676 | −0.0040 ± 0.0050 |
+| +clin（＋病人內 z） | 0.1822 | −0.0003（0.14） | −0.0000 | 0.1675 | −0.0041 ± 0.0023 |
+| +both_11 | 0.1825 | −0.0000（0.94） | −0.0002 | 0.1682 | −0.0034 ± 0.0038 |
+| +clin_11 | 0.1824 | −0.0001（0.70） | +0.0001 | 0.1687 | −0.0029 ± 0.0006 |
+| +both+clin | 0.1825 | −0.0001（0.65） | −0.0003 | 0.1684 | −0.0032 ± 0.0023 |
+| 安慰劑（+both 的特徵整塊在病灶間打亂） | 0.1830 | +0.0004（0.01） | +0.0002 | 0.1679 | −0.0037 ± 0.0031 |
+
+`clin` 直接對 `both` 配對：標準 CV −0.0003 ± 0.0002（p = 0.06），LOHO pooled −0.0001 ± 0.0039（p = 0.98）。
+
+結果表：`data/artifacts/ablation_author_milk10k_summary.csv`、`ablation_author_milk10k_loho_per_hospital.csv`、`ablation_author_milk10k.csv`、描述性分析 `ablation_author_milk10k_desc.csv`；影像模型 CV：`milk10k_eva_{both,clinical}_cv_summary.csv`。
+
+**解讀**
+- **標準 CV 與 LOHO 院內排序都持平**，所有版本都在雜訊範圍內：安慰劑本身就得到 +0.0004（p = 0.01），表示這個 pipeline 的雜訊約 ±0.0004。
+- **LOHO pooled 的下降與安慰劑相同**（−0.003 到 −0.008 對 −0.0037），和 §6.3、§6.4 一樣是「多加特徵」的一般現象，不是 MILK10k 特有的問題。
+- **單獨訊號 `clin` 較好，但沒有轉換成 GBDT 增益**；在 GBDT 裡 `both` 只是在雜訊邊緣略好。
+- **模型有用到這些特徵，但只是取代別的特徵**：seed 1 fold 0 的重要度中，`mk_*__malig` 排第 11–14、`mk_both__g_bcc_pz` 排第 12，但 `oof_eva_score`（28）與 `oof_edgenext_score`（24）遠遠領先。pAUC 看的高靈敏度區段，in-domain 影像分數（AUC 0.93）已經涵蓋，外部模型（AUC 0.75）補不上。
+- 注意：`clin` 版本的訓練 log（`notebooks/train_milk10k_clin.log`）被兩個同時執行的 process 寫入而混雜；權重與輸出完整（5 個 fold 都有），數字以 `milk10k_eva_clinical_cv_summary.csv` 為準。
+
+**小結**：MILK10k 影像模型的多類機率在 TBP 影像上有真實、與既有分數無關的訊號，但當 GBDT 特徵沒有帶來增益，不納入正式特徵。若要繼續使用 MILK10k，較有機會的是用它預訓練或做 multi-task，再在 ISIC 2024 上 fine-tune 影像模型本身（需重跑 OOF）。
+
+[^milk]: MILK10k（MILK study team），ISIC Archive，doi:10.34970/648456. https://challenge.isic-archive.com/landing/milk10k/
+
 ---
 
 ## 7. 結論與下一步
@@ -444,7 +506,7 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 
 **seed 間多樣化抽樣（§3.10）**：以病人或 GBDT 特徵群做 Dirichlet 加權，模型之間的差異變大，但單一模型的損失抵消了集成的好處；9-seed 集成最好也只和 baseline 打平（0.1838）。
 
-**外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。部位別先驗（黑色素瘤、BCC、SCC 的相對腫瘤密度，§6.4）同樣持平；pooled 的下降與隨機部位常數（安慰劑）相同，外部數值沒有額外價值。
+**外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。部位別先驗（黑色素瘤、BCC、SCC 的相對腫瘤密度，§6.4）同樣持平；pooled 的下降與隨機部位常數（安慰劑）相同，外部數值沒有額外價值。MILK10k 影像模型的多類機率（§6.5）在 TBP 影像上有獨立的訊號（惡性 AUC 0.73–0.75，與既有影像分數 Spearman ≈ 0.1），但遠弱於 in-domain 影像分數（0.93），加進 GBDT 同樣持平；只用臨床近拍（`clin`）或兩種影像都用（`both`）沒有差別。
 
 **整體**：依風險挑、分群配額、機率抽樣、seed 間多樣化都試過了，**沒有任何一種「選哪些良性」的方式贏過 random**。良性預算（每 fold 約 96k 張）已經夠大，random 對良性分佈的覆蓋已經很好，良性抽樣不是這個 GBDT 的瓶頸。
 
@@ -495,5 +557,8 @@ seed 1–9 × 5 fold，baseline / random 同時重跑並保存 OOF。**集成方
 | `tools/site_features.py`、`tools/build_author_site.py` | 部位特徵（`python tools/site_features.py <CI5-XIId 解壓目錄>` 重建三張表）、產生部位先驗 notebook |
 | `data/external/ci5_xii_melanoma_site_rates.csv`、`melanoma_rtd_uthsc2024.csv`、`kc_rtd_subramaniam2017.csv` | CI5-XII 黑色素瘤部位別病例與人年；UTHSC 2024 黑色素瘤部位病例數與 %BSA；Subramaniam 2017 BCC/SCC 部位病例數與 RTD（年齡、性別分層） |
 | `data/artifacts/ablation_author_site*.csv` | 部位先驗：逐 fold 結果、摘要、LOHO 逐院結果 |
+| `notebooks/train_milk10k.py` | MILK10k 上訓練 EVA02-small 11 類模型（5-fold，TBP 模擬增強），輸出 ISIC 2024 多類機率特徵 |
+| `notebooks/top-model.author-milk10k.ipynb`、`tools/build_author_milk10k.py` | MILK10k 特徵（`both` / `clin`）＋安慰劑：描述性分析＋標準 CV / LOHO ablation |
+| `data/artifacts/ablation_author_milk10k*.csv`、`milk10k_eva_*_cv_summary.csv` | MILK10k：逐 fold 結果、摘要、LOHO 逐院結果、描述性分析；影像模型的 MILK10k CV |
 
-未納入 repo：原始資料與影像（`data/original/`、`notebooks/images/`、`external_images_resized/`、`kaggle_dataset/`）、模型權重（`models/`）、OOF parquet、診斷用的 pickle 快取、log。
+未納入 repo：原始資料與影像（`data/original/`、`data/external/milk10k/`、`notebooks/images/`、`external_images_resized/`、`kaggle_dataset/`）、模型權重（`models/`）、OOF parquet、診斷用的 pickle 快取、log。
