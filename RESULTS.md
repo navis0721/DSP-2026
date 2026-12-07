@@ -424,6 +424,55 @@ S − random（集成；括號為 p、S 較好的 fold 比例）：
 
 結果：`data/artifacts/phone_m3/cv_fold_metrics.csv`（逐 (setting, model, seed, fold) 的指標）、`summary.csv`（S vs random 的差值、p、勝率；`tools/phone_m3_compare.py`）；OOF `oof_{mode}_{random,S}.parquet` 未納入 repo。
 
+**保留醫院欄位（`DROP_ATTRIBUTION=False`）**：組員的 `wb360-bds-S.ipynb` 改成保留 `attribution`（醫院 one-hot，+7 個特徵）後，以同一流程重跑（`build_phone_m3.py --keep-attribution`），並加跑真實 25 欄（`real_subset`，random）作為 §3.15 的對照。
+
+| WB360 設定 | 抽樣 | 集成 pAUC | AUROC | Spec@90 | NNT@80 | NNT@90 | PatTop15 | CatBoost pAUC | 不保留醫院時的集成 pAUC / NNT@90 |
+|---|---|---|---|---|---|---|---|---|---|
+| 真實 25 欄 | random | 0.1775 | 0.9732 | 0.9277 | 39.1 | 85.0 | 0.768 | 0.1769 | 0.1762 / 92.6 |
+| 25 項重建特徵 | random | 0.1757 | 0.9706 | 0.9175 | 42.9 | 96.6 | 0.727 | 0.1747 | 0.1739 / 105.3 |
+| 25 項重建特徵 | S_img | 0.1757 | 0.9706 | 0.9146 | 41.8 | 100.1 | 0.723 | 0.1743 | 0.1737 / 108.4 |
+| 無 WB360 | random | 0.1717 | 0.9639 | 0.8940 | 59.4 | 124.8 | 0.642 | 0.1714 | 0.1698 / 132.6 |
+| 無 WB360 | S_img | 0.1721 | 0.9644 | 0.8950 | 57.5 | 123.7 | 0.639 | 0.1709 | 0.1701 / 133.2 |
+
+S − random（集成）：
+- 25 項重建特徵：pAUC −0.0000（p = 0.87，51%）、NNT@80 −1.2（0.23）、NNT@90 +3.5（0.16）、PatTop15 −0.004（0.31）。
+- 無 WB360：pAUC +0.0004（0.10，62%）、NNT@80 −2.0（0.14）、NNT@90 −1.0（0.66）。
+- 單模型：25 項重建特徵下 XGBoost 顯著較差（pAUC −0.0019，p = 0.001）；CatBoost 不再顯著（−0.0005，p = 0.37，不保留醫院時 −0.0014，p = 0.02）；其餘打平。
+
+**解讀**：醫院欄位讓三種 WB360 設定的集成 pAUC 一致提高約 0.0015–0.002、NNT@90 下降約 8，但 M3 vs random 的結論不變（打平）。保留醫院時重建特徵補回真實 25 欄增益的 69%（0.1717 → 0.1757，真實 0.1775；不保留醫院時 64%）。
+
+結果：`data/artifacts/phone_m3_attr/cv_fold_metrics.csv`、`summary.csv`（`tools/phone_m3_compare.py --attr`）；`data/artifacts/phone_m3/cv_fold_metrics.csv` 也補上不保留醫院的 `real_subset|random`。
+
+### 3.15 重建特徵下掉出病人前 15 名的惡性病灶（`tools/phone_top15_drop.py`、`tools/plot_phone_top15.py`）
+
+問題：重建特徵找回了大部分 pAUC，但每位病人只看風險最高的 15 個病灶時，敏感度（PatTop15）仍明顯下降。哪些惡性病灶在改用重建特徵後掉出前 15？
+
+設定：比較 §3.14 的 `real_subset` 與 `pred_wb360`（皆 random 抽樣；同一套特徵欄位、模型與 split，只差 25 個 WB360 欄位是真實值還是 Stage-1 `edgenext_spatial_v4` 的 OOF 預測）。每個 seed 的集成分數 = cb / lgb / xgb OOF 各自 pct-rank 後平均，在病人內排序取前 15。惡性病灶依 9 個 seed 中進入前 15 的比例分類：`stable_in`（真實 ≥ 5/9、重建 ≥ 5/9）、`dropped`（真實 ≥ 5/9、重建 ≤ 4/9）、`gained`（反之）、`stable_out`。重建誤差 e = (預測 − 真實) / SD(真實)。drop rate = dropped / (dropped + stable_in)。
+
+| | 保留醫院欄位 | 不保留醫院欄位 |
+|---|---|---|
+| PatTop15（集成，逐 fold 平均）真實 → 重建 | 76.8% → 72.7% | 77.2% → 72.8% |
+| 惡性病灶（n = 393）stable_in / dropped / gained / stable_out | 274 / 31 / 8 / 80 | 277 / 26 / 11 / 79 |
+| 每個 seed 少抓的惡性病灶 | 16.4（4.2%） | 17.3（4.4%） |
+| drop rate：前胸腹 / 上肢 / 頭頸 / 背 / 下肢 | 17% / 18% / 8% / 6% / 5% | 15% / 14% / 6% / 6% / 3% |
+| drop rate：SCC / BCC / 黑色素瘤 | 15% / 12% / 6% | 15% / 10% / 4% |
+| 長徑中位數 dropped vs stable_in（Mann–Whitney p） | 3.9 vs 5.5 mm（0.050） | 3.3 vs 5.4 mm（0.016） |
+| 病人病灶數中位數 dropped vs stable_in（p） | 793 vs 415（0.0001） | 770 vs 420（0.002） |
+| drop rate：病灶數 ≥ 1000 的病人 | 26%（12/46） | 22%（10/46） |
+| 醫院 drop rate 最高 | Frazer 17%（11/63） | Frazer 18%（11/62） |
+| 誤差顯著較大的特徵（Bonferroni，p < 0.002） | `norm_color`（p < 0.001）、`radial_color_std_max`（ratio 1.54，p = 0.002） | `norm_color`（p = 0.001） |
+
+兩個版本的 dropped 名單高度重疊：不保留醫院的 26 個中有 25 個在保留醫院時也掉出。本地 frozen 基底的 PatTop15 數值和題目引用的 75.4% → 71.7%（Kaggle 版 pipeline）不同，但下降幅度相近（約 4 個百分點）。
+
+**解讀**
+- **掉出的是「小、偏前胸腹與上肢、屬於病灶很多的病人」的 BCC / SCC**：典型例子是 1–2 mm 的 BCC / 原位 SCC，真實特徵下排病人內第 1–2 名，重建後掉到第 40–120 名。黑色素瘤較少掉出（6%）。
+- **形狀特徵最難重建**：4 個形狀特徵（`eccentricity`、`area_perim_ratio`、`norm_border`、`symm_2axis`）在惡性病灶上的 R² 只有 0.42–0.61（顏色 / 亮度特徵多在 0.85 以上）。dropped 病灶的形狀誤差是 stable_in 的 1.35–1.46 倍，且方向一致偏正（例如 `eccentricity` 平均 +0.50 SD vs +0.13、`area_perim_ratio` +0.56 vs +0.12）：重建把小病灶預測得比較「不規則」，病人內百分位被往上推，失去和周圍良性的差異。個別差異因樣本少（31 個）未達 Bonferroni。
+- **顏色變異特徵是另一個來源**：`norm_color`、`radial_color_std_max`（保留醫院時兩者都 Bonferroni 顯著）在 dropped 病灶上誤差較大且偏負，重建低估了惡性病灶的顏色不均。
+- **病人病灶數多時影響最大**：病灶 ≥ 1000 的病人 drop rate 約 22–26%，因為前 15 名的競爭者多，小幅的分數變動就足以擠出去。
+- **醫院欄位不改變這個模式**：整體位準略升，dropped 名單幾乎相同。
+
+圖（`data/artifacts/phone_top15{,_attr}/`）：`fig1_rank_shift.png`（每個惡性病灶在病人內的名次，真實 vs 重建）、`fig2_drop_rate.png`（依部位、診斷、大小、病人病灶數的 drop rate）、`fig3_feature_error.png`（25 個特徵在惡性病灶上的 R²，以及 dropped vs stable_in 的平均絕對誤差）。表：`lesion_top15.csv`（全部惡性病灶的分類、名次、部位、大小、25 欄誤差）、`dropped_malignant.csv`（掉出名單與誤差最大的 3 個特徵）、`feature_error_compare.csv`、`patTop15_per_seed.csv`。
+
 ---
 
 ## 4. 良性異質性診斷
@@ -667,7 +716,9 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 
 **全部設定的三模型集成多指標（§3.13）**：author 資料上 25 組抽樣設定都改用三模型集成重跑，§3.9 的指標沒有任何設定在排序指標上顯著贏 baseline；S_img 仍排第一但不顯著。加大良性預算（`random_b2` / `random_b4`）在 CatBoost 下打平、在集成下顯著較差，因為 Kaggle 的 LightGBM / XGBoost 參數是依 1× 的良性比例調的。
 
-**手機篩檢情境（§3.14）**：只用 25 項影像重建的 WB360 特徵或完全不用 WB360 時，M3（S_img）與 random 仍然打平（集成 pAUC −0.0002 / +0.0003，NNT@90 +3.1 / +0.6，皆不顯著；CatBoost 單模型在 25 項重建特徵下顯著較差 −0.0014）。NNT 的差異來自特徵（NNT@90 完整約 75、重建約 105、無 WB360 約 133），不是抽樣。
+**手機篩檢情境（§3.14）**：只用 25 項影像重建的 WB360 特徵或完全不用 WB360 時，M3（S_img）與 random 仍然打平（集成 pAUC −0.0002 / +0.0003，NNT@90 +3.1 / +0.6，皆不顯著；CatBoost 單模型在 25 項重建特徵下顯著較差 −0.0014）。NNT 的差異來自特徵（NNT@90 完整約 75、重建約 105、無 WB360 約 133），不是抽樣。保留醫院欄位後三種設定一致提升（集成 pAUC +0.0015–0.002、NNT@90 約 −8），M3 仍與 random 打平。
+
+**重建特徵下掉出前 15 的惡性病灶（§3.15）**：PatTop15 真實 → 重建約 77% → 73%，每個 seed 少抓 16–17 個惡性。掉出的多是病灶很多的病人身上的小型（中位數 3–4 mm）BCC / SCC，集中在前胸腹與上肢；形狀特徵（R² 0.42–0.61）與顏色變異特徵的重建誤差在這些病灶上較大。保不保留醫院欄位，名單幾乎相同。
 
 **外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平（S_img 抽樣 + 三模型集成下也持平）；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。部位別先驗（黑色素瘤、BCC、SCC 的相對腫瘤密度，§6.4）同樣持平；pooled 的下降與隨機部位常數（安慰劑）相同，外部數值沒有額外價值。MILK10k 影像模型的多類機率（§6.5）在 TBP 影像上有獨立的訊號（惡性 AUC 0.73–0.75，與既有影像分數 Spearman ≈ 0.1），但遠弱於 in-domain 影像分數（0.93），加進 GBDT 同樣持平；只用臨床近拍（`clin`）或兩種影像都用（`both`）沒有差別。
 
@@ -708,6 +759,9 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 | `notebooks/top-model.author-ext-soft.ipynb`、`tools/build_author_ext_soft.py` | S_img 抽樣 + 外部特徵（CI5 發生率、ITA）的三模型集成 CV（§6.3，只看 pAUC） |
 | `tools/build_phone_m3.py`、`tools/phone_m3_compare.py` | 手機篩檢情境（`pred_wb360` 25 項重建特徵 / `no_wb360`）× 抽樣（random / S_img）的三模型 CV 與配對比較（§3.14；`pred_wb360` 需要 `wb360-reg-models-v4/oof_pred_wb360.parquet`） |
 | `data/artifacts/phone_m3/cv_fold_metrics.csv`、`summary.csv` | §3.14：逐 fold 多指標、S vs random 摘要 |
+| `data/artifacts/phone_m3_attr/cv_fold_metrics.csv`、`summary.csv` | §3.14 保留醫院欄位版（`build_phone_m3.py --keep-attribution`；含 `real_subset`） |
+| `tools/phone_top15_drop.py`、`tools/plot_phone_top15.py` | §3.15：真實 vs 重建特徵的病人前 15 名比對、掉出名單與重建誤差分析、簡報圖（`--attr` = 保留醫院欄位版） |
+| `data/artifacts/phone_top15/`、`data/artifacts/phone_top15_attr/` | §3.15：惡性病灶分類表、掉出名單、特徵誤差比較、3 張圖 |
 | `notebooks/top-model.author-external.ipynb` | 外部資料特徵（CI5 發生率、ITA）：描述性分析＋標準 CV / LOHO ablation |
 | `notebooks/kaggle/` | Kaggle 提交用 notebook，以及產生它們的腳本 |
 | `notebooks/extract_latents_*.py`、`pretrain_old_data.py`、`train_competition.py` | 影像模型預訓練、latent 抽取 |

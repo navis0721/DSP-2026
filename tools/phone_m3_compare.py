@@ -2,10 +2,11 @@
 彙整 tools/build_phone_m3.py 的 data/artifacts/phone_m3/cv_fold_metrics.csv，逐 fold 配對比較 M3（S_img）vs random。
 
     cd /mnt/nas/users/lyx/isic-2024
-    /mnt/nas/users/lyx/miniconda3/envs/DL/bin/python tools/phone_m3_compare.py
+    /mnt/nas/users/lyx/miniconda3/envs/DL/bin/python tools/phone_m3_compare.py [--attr]   # --attr：讀寫 data/artifacts/phone_m3_attr/
 同一 MODE 下 random 與 S 的 CV split 相同（StratifiedGroupKFold 的 seed 相同、df_train 列順序相同），所以可逐 (seed, fold) 配對 t 檢定，
 與 RESULTS.md §3.12/§3.13 相同。輸出 data/artifacts/phone_m3/summary.csv。
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,10 @@ MODES = {'pred_wb360': '25 項重建特徵（pred_wb360）', 'no_wb360': '無 WB
 
 
 def main():
+    global DIR
+    if '--attr' in sys.argv:                      # 保留醫院欄位的版本（build_phone_m3.py --keep-attribution）
+        DIR = ROOT / 'data/artifacts/phone_m3_attr'
+    print('DIR =', DIR.relative_to(ROOT))
     A = pd.read_csv(DIR / 'cv_fold_metrics.csv')
     out = []
     for mk, mdesc in MODES.items():
