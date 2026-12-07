@@ -10,7 +10,7 @@ tools/build_wb360_feature_importance.py（不做 test 推論、不收 feature im
 同一 MODE 下 random 與 S 的 split 相同，可逐 (seed, fold) 配對。
 
     cd /mnt/nas/users/lyx/isic-2024
-    /mnt/nas/users/lyx/miniconda3/envs/DL/bin/python tools/build_phone_m3.py --modes no_wb360 \
+    /mnt/nas/users/lyx/miniconda3/envs/DL/bin/python tools/build_phone_m3.py [--keep-attribution] --modes no_wb360 \
         [--modes pred_wb360 --wb-oof data/external/wb360-reg-models-v4/oof_pred_wb360.parquet]
 
 輸出（data/artifacts/phone_m3/）：
@@ -44,9 +44,14 @@ OUT = ROOT / 'data/artifacts/phone_m3'
 MODELS = ('cb', 'lgb', 'xgb')
 SEED_RULE = {'cb': lambda s: s, 'lgb': lambda s: s * 10 + 17, 'xgb': lambda s: s * 10 + 88}
 
-# DROP_ATTRIBUTION = True（frozen 基底）：任何 MODE 都再拿掉 attribution
-fi.DEP_FORBIDDEN = fi.DEP_FORBIDDEN + ['attribution']
-fi.DEP_ANY = fi.DEP_ANY + ['attribution']
+
+
+def set_drop_attribution(drop):
+    """DROP_ATTRIBUTION = True（frozen 基底預設）：任何 MODE 都再拿掉 attribution（醫院）。False = 保留醫院 one-hot。"""
+    base_forbidden = [c for c in fi.DEP_FORBIDDEN if c != 'attribution']
+    base_any = [c for c in fi.DEP_ANY if c != 'attribution']
+    fi.DEP_FORBIDDEN = base_forbidden + (['attribution'] if drop else [])
+    fi.DEP_ANY = base_any + (['attribution'] if drop else [])
 
 
 # ------------------------------------------------------------------ Kaggle wb360-bds-S 的 [BDS] cell（S 用到的部分）
@@ -155,8 +160,15 @@ def main():
     ap.add_argument('--samplers', nargs='+', default=['random', 'S'])
     ap.add_argument('--seeds', type=int, default=9)
     ap.add_argument('--wb-oof', default=None, help='wb360-reg-models-v4/oof_pred_wb360.parquet（pred_wb360 用）')
+    ap.add_argument('--keep-attribution', action='store_true',
+                    help='DROP_ATTRIBUTION = False：保留醫院欄位，輸出到 data/artifacts/phone_m3_attr/')
     a = ap.parse_args()
+    global OUT
+    set_drop_attribution(not a.keep_attribution)
+    if a.keep_attribution:
+        OUT = ROOT / 'data/artifacts/phone_m3_attr'
     OUT.mkdir(parents=True, exist_ok=True)
+    print('DROP_ATTRIBUTION =', not a.keep_attribution, '| OUT =', OUT.relative_to(ROOT), flush=True)
     mpath = OUT / 'cv_fold_metrics.csv'
 
     for mode in a.modes:
@@ -165,7 +177,10 @@ def main():
         t0 = time.time()
         df_train, feature_cols, cat_cols, _ = fi.build_features(mode, a.wb_oof)
         feats = [c for c in feature_cols if c not in fi.COLUMNS_TO_DROP]
-        assert not any('attribution' in c for c in feats)
+        if not a.keep_attribution:
+            assert 'attribution' not in cat_cols and 'attribution' not in feature_cols
+        else:
+            assert 'attribution' in fi.CAT_COLS0 and len(cat_cols) > 0
         print(f'[{mode}] {len(df_train)} rows, {len(feats)} features ({time.time() - t0:.0f}s)', flush=True)
         for sampler in a.samplers:
             oof, splits = run(mode, sampler, df_train, feats, cat_cols, a.seeds)
