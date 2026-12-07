@@ -178,3 +178,6 @@ catboost_info/
 *.log
 notebooks/kaggle/submission.csv
 data/artifacts/author_fixes/*.parquet
+data/artifacts/phone_m3/*.parquet
+data/artifacts/wb360_fi/train_meta_pred_wb360.csv
+data/external/wb360-reg-models*/

@@ -389,6 +389,41 @@ p 為與 random 同 seed 的 paired t-test（n = 9）。seed 1–5 的舊 OOF（
 
 結果表：`data/artifacts/ablation_author_gbdt3_metrics_summary.csv`（`model` = cb / lgb / xgb / ens；mean、vs baseline / random / S_img 的差值、p、勝率）、逐 fold `ablation_author_gbdt3_metrics_per_fold.csv`（`tools/gbdt3_metrics.py`）。
 
+### 3.14 手機篩檢情境：25 項重建特徵 / 無 WB360 下的 M3（S_img）vs random（`tools/build_phone_m3.py`）
+
+問題：M3（S_img）的抽樣機率來自影像模型（EdgeNeXt、EVA02 的 OOF 平均），不需要 WB360。在拿不到真實 3D-TBP 尺寸與座標的手機情境下，套用 M3 是否仍有改善？
+
+設定：重現組員 Kaggle 基底 `wb360-reproduce-frozen.ipynb` 的 tabular 訓練（`DROP_ATTRIBUTION=True`、`USE_MILK=False`；特徵工程、`columns_to_drop`、三種 GBDT 參數、seed 規則與影像分數加噪同 `tools/build_wb360_feature_importance.py`），只換 WB360 MODE 與抽樣：
+- `pred_wb360`：25 項無尺度 WB360 欄位改用 Stage-1 `edgenext_spatial_v4` 由影像預測（train 用其 OOF，`wb360-reg-models-v4/oof_pred_wb360.parquet`），尺寸 / 3D 座標 / 位置相關特徵全部移除（113 個特徵）。
+- `no_wb360`：所有依賴 WB360 的特徵都移除（22 個特徵）。
+- random = 原本的 `RandomOverSampler(0.003)` + `RandomUnderSampler(0.01)`；S = Kaggle `wb360-bds-S` 的 `SoftConfig('S_img', alpha=3.0, mix=0.5)`（不加權）。
+
+seed 1–9 × 5 fold；三個模型各自的 split 同 notebook（cb = s、lgb = 10s+17、xgb = 10s+88），集成 = CatBoost 的 fold 上三模型 OOF（同 seed 序號）的 fold 內 rank 平均。同一 MODE 下 random 與 S 的 split 相同，逐 (seed, fold) 配對 t 檢定（45 fold）。指標定義同 §3.9。
+
+| WB360 設定 | 抽樣 | 集成 pAUC | AUROC | Spec@80 | Spec@90 | NNT@80 | NNT@90 | PatTop15 | CatBoost pAUC | CatBoost NNT@90 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 25 項重建特徵 | random | 0.1739 | 0.9684 | 0.9652 | 0.9102 | 46.0 | 105.3 | 0.728 | 0.1731 | 109.7 |
+| 25 項重建特徵 | S_img | 0.1737 | 0.9683 | 0.9651 | 0.9074 | 46.1 | 108.4 | 0.725 | 0.1718\* | 110.2 |
+| 無 WB360 | random | 0.1698 | 0.9611 | 0.9502 | 0.8872 | 65.8 | 132.6 | 0.640 | 0.1694 | 135.4 |
+| 無 WB360 | S_img | 0.1701 | 0.9614 | 0.9506 | 0.8869 | 65.3 | 133.2 | 0.636 | 0.1692 | 134.8 |
+| 完整特徵（§3.13，參考） | baseline_imblearn | 0.1822 | 0.9784 | 0.9747 | 0.9358 | 34.0 | 75.6 | 0.771 | 0.1825 | — |
+| 完整特徵（§3.13，參考） | S_img | 0.1824 | 0.9786 | 0.9746 | 0.9393 | 34.3 | 71.5 | 0.775 | 0.1821 | — |
+
+\* S vs random 配對 p < 0.05。完整特徵兩列是 §3.13 的 author pipeline（保留 `attribution`），只作方向參考，不和上面四列逐 fold 配對。
+
+S − random（集成；括號為 p、S 較好的 fold 比例）：
+- 25 項重建特徵：pAUC −0.0002（0.55，44%）、NNT@80 +0.2（0.88）、NNT@90 +3.1（0.31，51%）、Spec@90 −0.0028（0.27）。
+- 無 WB360：pAUC +0.0003（0.23，58%）、NNT@80 −0.5（0.70）、NNT@90 +0.6（0.84，33%）。
+
+**解讀**
+- **兩種手機設定下，M3 都沒有帶來 pAUC 或 NNT 的改善**：集成的所有排序指標都和 random 打平（p ≥ 0.23）。25 項重建特徵時 NNT@90 甚至往壞的方向（105 → 108，不顯著）。
+- **單模型下 M3 有時顯著較差**：25 項重建特徵時 CatBoost pAUC −0.0014（p = 0.02，S 只贏 24% fold）、XGBoost −0.0011（p = 0.02）；無 WB360 時 XGBoost −0.0012（p = 0.02）。LightGBM 兩種設定都打平。和 §3.12 一樣，集成把單模型的差異抹平。
+- **完整特徵下 M3 本來就只是和 random 打平**（§3.13），所以「與完整特徵相近的改善」並不存在；手機情境下的結果和完整特徵一致：M3 ≈ random。
+- **NNT 的差異來自特徵，不是抽樣**：NNT@90 完整特徵約 75、25 項重建特徵約 105、無 WB360 約 133。25 項重建特徵大約補回移除 WB360 損失的一半（pAUC 0.170 → 0.174，完整 0.182）；換抽樣方式在三種設定下都沒有可測量的效果。
+- **原因**：M3 的 risk 只依影像 OOF，與 WB360 無關，三種設定下抽到的良性分布相同；而 §3.7 已顯示往高 risk 傾斜沒有可利用的空間（傾斜越少越接近 random）。缺少 WB360 時 GBDT 更依賴影像分數，但這也沒有讓 M3 的抽樣變得有用。
+
+結果：`data/artifacts/phone_m3/cv_fold_metrics.csv`（逐 (setting, model, seed, fold) 的指標）、`summary.csv`（S vs random 的差值、p、勝率；`tools/phone_m3_compare.py`）；OOF `oof_{mode}_{random,S}.parquet` 未納入 repo。
+
 ---
 
 ## 4. 良性異質性診斷
@@ -632,6 +667,8 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 
 **全部設定的三模型集成多指標（§3.13）**：author 資料上 25 組抽樣設定都改用三模型集成重跑，§3.9 的指標沒有任何設定在排序指標上顯著贏 baseline；S_img 仍排第一但不顯著。加大良性預算（`random_b2` / `random_b4`）在 CatBoost 下打平、在集成下顯著較差，因為 Kaggle 的 LightGBM / XGBoost 參數是依 1× 的良性比例調的。
 
+**手機篩檢情境（§3.14）**：只用 25 項影像重建的 WB360 特徵或完全不用 WB360 時，M3（S_img）與 random 仍然打平（集成 pAUC −0.0002 / +0.0003，NNT@90 +3.1 / +0.6，皆不顯著；CatBoost 單模型在 25 項重建特徵下顯著較差 −0.0014）。NNT 的差異來自特徵（NNT@90 完整約 75、重建約 105、無 WB360 約 133），不是抽樣。
+
 **外部資料特徵（§6）**：CI5 族群發生率（醫院 × 性別 × 年齡）與 ITA 膚色在標準 CV 持平（S_img 抽樣 + 三模型集成下也持平）；leave-one-hospital-out 的 pooled pAUC 反而下降，醫院層級的發生率常數最嚴重（−0.0157）。發生率在院內幾乎等於年齡，ITA 主要反映各醫院的相機校正。部位別先驗（黑色素瘤、BCC、SCC 的相對腫瘤密度，§6.4）同樣持平；pooled 的下降與隨機部位常數（安慰劑）相同，外部數值沒有額外價值。MILK10k 影像模型的多類機率（§6.5）在 TBP 影像上有獨立的訊號（惡性 AUC 0.73–0.75，與既有影像分數 Spearman ≈ 0.1），但遠弱於 in-domain 影像分數（0.93），加進 GBDT 同樣持平；只用臨床近拍（`clin`）或兩種影像都用（`both`）沒有差別。
 
 **整體**：依風險挑、分群配額、機率抽樣、seed 間多樣化都試過了，**沒有任何一種「選哪些良性」的方式贏過 random**。良性預算（每 fold 約 96k 張）已經夠大，random 對良性分佈的覆蓋已經很好，良性抽樣不是這個 GBDT 的瓶頸。
@@ -669,6 +706,8 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 | `notebooks/top-model.author-gbdt3-more.ipynb`、`tools/build_author_gbdt3_more.py` | 其餘 18 組 author 抽樣設定（§3.1 C_img、§3.7、§3.8、預算、§3.10 Dirichlet）的三模型集成 CV（保存 OOF） |
 | `tools/gbdt3_metrics.py` | 由三模型 OOF 計算 §3.9 指標 + Sens@Spec90/95（§3.13；cb / lgb / xgb / 集成） |
 | `notebooks/top-model.author-ext-soft.ipynb`、`tools/build_author_ext_soft.py` | S_img 抽樣 + 外部特徵（CI5 發生率、ITA）的三模型集成 CV（§6.3，只看 pAUC） |
+| `tools/build_phone_m3.py`、`tools/phone_m3_compare.py` | 手機篩檢情境（`pred_wb360` 25 項重建特徵 / `no_wb360`）× 抽樣（random / S_img）的三模型 CV 與配對比較（§3.14；`pred_wb360` 需要 `wb360-reg-models-v4/oof_pred_wb360.parquet`） |
+| `data/artifacts/phone_m3/cv_fold_metrics.csv`、`summary.csv` | §3.14：逐 fold 多指標、S vs random 摘要 |
 | `notebooks/top-model.author-external.ipynb` | 外部資料特徵（CI5 發生率、ITA）：描述性分析＋標準 CV / LOHO ablation |
 | `notebooks/kaggle/` | Kaggle 提交用 notebook，以及產生它們的腳本 |
 | `notebooks/extract_latents_*.py`、`pretrain_old_data.py`、`train_competition.py` | 影像模型預訓練、latent 抽取 |
