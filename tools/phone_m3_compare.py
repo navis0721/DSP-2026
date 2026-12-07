@@ -16,7 +16,8 @@ from scipy.stats import ttest_rel
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'data/artifacts/phone_m3'
 METRICS = ['pAUC', 'AUROC', 'Spec@80', 'Spec@90', 'NNT@80', 'NNT@90', 'PatTop15']
-MODES = {'pred_wb360': '25 項重建特徵（pred_wb360）', 'no_wb360': '無 WB360（no_wb360）'}
+MODES = {'original': '完整特徵（original）', 'real_subset': '真實 25 欄（real_subset）',
+         'pred_wb360': '25 項重建特徵（pred_wb360）', 'no_wb360': '無 WB360（no_wb360）'}
 
 
 def main():
@@ -45,6 +46,8 @@ def main():
     for model in ('ens', 'cb'):
         print(f'\n=== {model}（seed 1–9 × 5 fold 平均；p = 配對 t 檢定，win_S = S 較好的 fold 比例）===')
         for mk, mdesc in MODES.items():
+            if mk not in set(T['mode']):
+                continue
             print(f'\n-- {mdesc}')
             print(T[(T['mode'] == mk) & (T.model == model)].drop(columns=['mode', 'model'])
                   .to_string(index=False, float_format=lambda v: f'{v:.4f}'))
