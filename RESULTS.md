@@ -419,27 +419,37 @@ S − random（集成；括號為 p、S 較好的 fold 比例）：
 - **兩種手機設定下，M3 都沒有帶來 pAUC 或 NNT 的改善**：集成的所有排序指標都和 random 打平（p ≥ 0.23）。25 項重建特徵時 NNT@90 甚至往壞的方向（105 → 108，不顯著）。
 - **單模型下 M3 有時顯著較差**：25 項重建特徵時 CatBoost pAUC −0.0014（p = 0.02，S 只贏 24% fold）、XGBoost −0.0011（p = 0.02）；無 WB360 時 XGBoost −0.0012（p = 0.02）。LightGBM 兩種設定都打平。和 §3.12 一樣，集成把單模型的差異抹平。
 - **完整特徵下 M3 本來就只是和 random 打平**（§3.13），所以「與完整特徵相近的改善」並不存在；手機情境下的結果和完整特徵一致：M3 ≈ random。
-- **NNT 的差異來自特徵，不是抽樣**：NNT@90 完整特徵約 75、25 項重建特徵約 105、無 WB360 約 133。25 項重建特徵大約補回移除 WB360 損失的一半（pAUC 0.170 → 0.174，完整 0.182）；換抽樣方式在三種設定下都沒有可測量的效果。
+- **NNT 的差異來自特徵，不是抽樣**：NNT@90 完整特徵約 75、25 項重建特徵約 105、無 WB360 約 133。25 項重建特徵大約補回移除 WB360 損失的三分之一（pAUC 0.170 → 0.174，完整 0.182）；換抽樣方式在三種設定下都沒有可測量的效果。
 - **原因**：M3 的 risk 只依影像 OOF，與 WB360 無關，三種設定下抽到的良性分布相同；而 §3.7 已顯示往高 risk 傾斜沒有可利用的空間（傾斜越少越接近 random）。缺少 WB360 時 GBDT 更依賴影像分數，但這也沒有讓 M3 的抽樣變得有用。
 
 結果：`data/artifacts/phone_m3/cv_fold_metrics.csv`（逐 (setting, model, seed, fold) 的指標）、`summary.csv`（S vs random 的差值、p、勝率；`tools/phone_m3_compare.py`）；OOF `oof_{mode}_{random,S}.parquet` 未納入 repo。
 
-**保留醫院欄位（`DROP_ATTRIBUTION=False`）**：組員的 `wb360-bds-S.ipynb` 改成保留 `attribution`（醫院 one-hot，+7 個特徵）後，以同一流程重跑（`build_phone_m3.py --keep-attribution`），並加跑真實 25 欄（`real_subset`，random）作為 §3.15 的對照。
+**保留醫院欄位（`DROP_ATTRIBUTION=False`）**：組員的 `wb360-bds-S.ipynb` 改成保留 `attribution`（醫院 one-hot，+7 個特徵）後，以同一流程重跑（`build_phone_m3.py --keep-attribution`）。這次四種 WB360 設定（完整特徵 `original`、真實 25 欄 `real_subset`、25 項重建特徵、無 WB360）都跑了 random 與 S_img，全部在同一個本地 pipeline 內逐 fold 配對；`real_subset|random` 同時是 §3.15 的對照。
 
 | WB360 設定 | 抽樣 | 集成 pAUC | AUROC | Spec@90 | NNT@80 | NNT@90 | PatTop15 | CatBoost pAUC | 不保留醫院時的集成 pAUC / NNT@90 |
 |---|---|---|---|---|---|---|---|---|---|
+| 完整特徵 | random | 0.1821 | 0.9784 | 0.9362 | 33.3 | 75.1 | 0.774 | 0.1818 | —（§3.13 author：0.1822 / 75.6） |
+| 完整特徵 | S_img | 0.1825 | 0.9788 | 0.9371 | 33.5 | 74.2 | 0.778 | 0.1817 | —（§3.13 author：0.1824 / 71.5） |
 | 真實 25 欄 | random | 0.1775 | 0.9732 | 0.9277 | 39.1 | 85.0 | 0.768 | 0.1769 | 0.1762 / 92.6 |
+| 真實 25 欄 | S_img | 0.1779 | 0.9736 | 0.9274 | 39.5 | 85.7 | 0.761 | 0.1767 | — |
 | 25 項重建特徵 | random | 0.1757 | 0.9706 | 0.9175 | 42.9 | 96.6 | 0.727 | 0.1747 | 0.1739 / 105.3 |
 | 25 項重建特徵 | S_img | 0.1757 | 0.9706 | 0.9146 | 41.8 | 100.1 | 0.723 | 0.1743 | 0.1737 / 108.4 |
 | 無 WB360 | random | 0.1717 | 0.9639 | 0.8940 | 59.4 | 124.8 | 0.642 | 0.1714 | 0.1698 / 132.6 |
 | 無 WB360 | S_img | 0.1721 | 0.9644 | 0.8950 | 57.5 | 123.7 | 0.639 | 0.1709 | 0.1701 / 133.2 |
 
-S − random（集成）：
-- 25 項重建特徵：pAUC −0.0000（p = 0.87，51%）、NNT@80 −1.2（0.23）、NNT@90 +3.5（0.16）、PatTop15 −0.004（0.31）。
-- 無 WB360：pAUC +0.0004（0.10，62%）、NNT@80 −2.0（0.14）、NNT@90 −1.0（0.66）。
-- 單模型：25 項重建特徵下 XGBoost 顯著較差（pAUC −0.0019，p = 0.001）；CatBoost 不再顯著（−0.0005，p = 0.37，不保留醫院時 −0.0014，p = 0.02）；其餘打平。
+完整特徵本來就保留 `attribution`（`original` 不移除任何欄位），所以沒有「不保留醫院」的本地版本；最後一欄列 §3.13 的 author pipeline 數字作參考。本地 random 0.1821 與 §3.13 的 0.1822 一致，確認本地 pipeline 重現了 author 結果。
 
-**解讀**：醫院欄位讓三種 WB360 設定的集成 pAUC 一致提高約 0.0015–0.002、NNT@90 下降約 8，但 M3 vs random 的結論不變（打平）。保留醫院時重建特徵補回真實 25 欄增益的 69%（0.1717 → 0.1757，真實 0.1775；不保留醫院時 64%）。
+S − random（集成；括號為 p、S 較好的 fold 比例）：
+- 完整特徵：pAUC +0.0004（p = 0.12，56%）、NNT@80 +0.2（0.83）、NNT@90 −1.0（0.65）、PatTop15 +0.004（0.36）。
+- 真實 25 欄：pAUC +0.0003（0.23，58%）、NNT@80 +0.4（0.57）、NNT@90 +0.7（0.80）、PatTop15 −0.007（0.13）。
+- 25 項重建特徵：pAUC −0.0000（0.87，51%）、NNT@80 −1.2（0.23）、NNT@90 +3.5（0.16）、PatTop15 −0.004（0.31）。
+- 無 WB360：pAUC +0.0004（0.10，62%）、NNT@80 −2.0（0.14）、NNT@90 −1.0（0.66）。
+- 單模型：四種設定 × 三個模型中，只有 25 項重建特徵下的 XGBoost 顯著（較差：pAUC −0.0019，p = 0.001）；CatBoost 在重建特徵下不再顯著（−0.0005，p = 0.37，不保留醫院時 −0.0014，p = 0.02）；沒有任何單模型顯著較好。
+
+**解讀**
+- **四種設定下 M3 都和 random 打平**：集成 pAUC 差異都在 −0.0000 到 +0.0004（p ≥ 0.10），NNT 也沒有一致的方向。完整特徵下 S_img 的 +0.0004 和 §3.13 的 author 結果（+0.0002）相同，都不顯著。所以「手機情境能否保有完整特徵下的 M3 改善」的前提不成立：完整特徵下本來就沒有可測量的改善。
+- **醫院欄位讓三種手機設定的集成 pAUC 一致提高約 0.0015–0.002、NNT@90 下降約 8**，但 M3 vs random 的結論不變。
+- **特徵才是差異來源**：集成 pAUC 完整 0.1821 > 真實 25 欄 0.1775 > 重建 0.1757 > 無 WB360 0.1717；NNT@90 75 → 85 → 97 → 125。以無 WB360 → 完整特徵的差距為 100%，真實 25 欄補回 56%、重建特徵補回 38%；重建特徵補回了真實 25 欄增益的 69%（不保留醫院時 64%）。
 
 結果：`data/artifacts/phone_m3_attr/cv_fold_metrics.csv`、`summary.csv`（`tools/phone_m3_compare.py --attr`）；`data/artifacts/phone_m3/cv_fold_metrics.csv` 也補上不保留醫院的 `real_subset|random`。
 
@@ -716,7 +726,7 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 
 **全部設定的三模型集成多指標（§3.13）**：author 資料上 25 組抽樣設定都改用三模型集成重跑，§3.9 的指標沒有任何設定在排序指標上顯著贏 baseline；S_img 仍排第一但不顯著。加大良性預算（`random_b2` / `random_b4`）在 CatBoost 下打平、在集成下顯著較差，因為 Kaggle 的 LightGBM / XGBoost 參數是依 1× 的良性比例調的。
 
-**手機篩檢情境（§3.14）**：只用 25 項影像重建的 WB360 特徵或完全不用 WB360 時，M3（S_img）與 random 仍然打平（集成 pAUC −0.0002 / +0.0003，NNT@90 +3.1 / +0.6，皆不顯著；CatBoost 單模型在 25 項重建特徵下顯著較差 −0.0014）。NNT 的差異來自特徵（NNT@90 完整約 75、重建約 105、無 WB360 約 133），不是抽樣。保留醫院欄位後三種設定一致提升（集成 pAUC +0.0015–0.002、NNT@90 約 −8），M3 仍與 random 打平。
+**手機篩檢情境（§3.14）**：只用 25 項影像重建的 WB360 特徵或完全不用 WB360 時，M3（S_img）與 random 仍然打平（集成 pAUC −0.0002 / +0.0003，NNT@90 +3.1 / +0.6，皆不顯著；CatBoost 單模型在 25 項重建特徵下顯著較差 −0.0014）。NNT 的差異來自特徵（NNT@90 完整約 75、重建約 105、無 WB360 約 133），不是抽樣。保留醫院欄位後三種手機設定一致提升（集成 pAUC +0.0015–0.002、NNT@90 約 −8）；在保留醫院的同一 pipeline 內，完整特徵、真實 25 欄、重建、無 WB360 四種設定的 M3 都與 random 打平（集成 pAUC 差 −0.0000 到 +0.0004，p ≥ 0.10）。
 
 **重建特徵下掉出前 15 的惡性病灶（§3.15）**：PatTop15 真實 → 重建約 77% → 73%，每個 seed 少抓 16–17 個惡性。掉出的多是病灶很多的病人身上的小型（中位數 3–4 mm）BCC / SCC，集中在前胸腹與上肢；形狀特徵（R² 0.42–0.61）與顏色變異特徵的重建誤差在這些病灶上較大。保不保留醫院欄位，名單幾乎相同。
 
@@ -759,7 +769,7 @@ MILK10k 的分數能轉移到 TBP 影像，也能分辨惡性類型（各組機�
 | `notebooks/top-model.author-ext-soft.ipynb`、`tools/build_author_ext_soft.py` | S_img 抽樣 + 外部特徵（CI5 發生率、ITA）的三模型集成 CV（§6.3，只看 pAUC） |
 | `tools/build_phone_m3.py`、`tools/phone_m3_compare.py` | 手機篩檢情境（`pred_wb360` 25 項重建特徵 / `no_wb360`）× 抽樣（random / S_img）的三模型 CV 與配對比較（§3.14；`pred_wb360` 需要 `wb360-reg-models-v4/oof_pred_wb360.parquet`） |
 | `data/artifacts/phone_m3/cv_fold_metrics.csv`、`summary.csv` | §3.14：逐 fold 多指標、S vs random 摘要 |
-| `data/artifacts/phone_m3_attr/cv_fold_metrics.csv`、`summary.csv` | §3.14 保留醫院欄位版（`build_phone_m3.py --keep-attribution`；含 `real_subset`） |
+| `data/artifacts/phone_m3_attr/cv_fold_metrics.csv`、`summary.csv` | §3.14 保留醫院欄位版（`build_phone_m3.py --keep-attribution`；四種 WB360 設定 × random / S_img） |
 | `tools/phone_top15_drop.py`、`tools/plot_phone_top15.py` | §3.15：真實 vs 重建特徵的病人前 15 名比對、掉出名單與重建誤差分析、簡報圖（`--attr` = 保留醫院欄位版） |
 | `data/artifacts/phone_top15/`、`data/artifacts/phone_top15_attr/` | §3.15：惡性病灶分類表、掉出名單、特徵誤差比較、3 張圖 |
 | `notebooks/top-model.author-external.ipynb` | 外部資料特徵（CI5 發生率、ITA）：描述性分析＋標準 CV / LOHO ablation |
