@@ -164,6 +164,7 @@ cython_debug/
 # ===== project-specific (DSP-2026) =====
 # raw data / images / weights (large, ISIC license)
 data/original/
+data/external/milk10k/
 data/artifacts/author/
 data/artifacts/*.parquet
 data/artifacts/oof_forecasts_eva_base.csv
@@ -177,3 +178,6 @@ catboost_info/
 *.log
 notebooks/kaggle/submission.csv
 data/artifacts/author_fixes/*.parquet
+data/artifacts/phone_m3/*.parquet
+data/artifacts/wb360_fi/train_meta_pred_wb360.csv
+data/external/wb360-reg-models*/

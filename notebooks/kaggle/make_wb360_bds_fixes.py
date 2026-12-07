@@ -15,12 +15,60 @@ BDS 三種修法（tools/build_author_fixes.py / RESULTS.md §3.7）的 Kaggle �
   1. [BDS] cell 多了 SoftConfig / soft 抽樣（與 build_author_fixes.py 相同），bds_resample 依 CFG.strategy 分派
   2. Btab：在 columns_to_drop 定義之後插入一格 [BDS-TAB]，於 kernel 內用 5-fold CatBoost 算 tabular-only OOF 分數
      （排除 predictions_* 影像特徵與 old_set_* 舊資料模型特徵），寫進 BDS_META['risk_tab']。
-Input 與 wb360-bds-{A,B,C} 完全相同，不需要新的 dataset。
+  3. 這四份的設定都不用 cluster（cluster_col=None），[BDS] cell 只在 CFG.cluster_col 有值時才讀
+     isic2024-bds-clusters-author（OPTIONAL_CLUSTERS），所以 Input 與 wb360-aligned-submission-fastall.ipynb 相同，
+     不需要額外 dataset。抽樣邏輯與 seed 不變，結果與讀 dataset 的版本相同。
 """
 import copy
 import json
 
 import make_wb360_bds_notebooks as wb
+
+# True：[BDS] cell 只在 CFG.cluster_col 有值時才找 / 讀 isic2024-bds-clusters-author。
+# make_wb360_bds_cfixes.py（C 系列，cluster 標籤改內嵌）呼叫 main() 前會設成 False，保留原本的讀檔程式碼給它替換。
+OPTIONAL_CLUSTERS = True
+
+CLUSTERS_FIND_OLD = (
+    "_hits = [p for d in range(1, 5) for p in glob.glob('/kaggle/input/' + '*/' * d + 'train_img_clusters_author.parquet')]\n"
+    "assert _hits, '找不到 train_img_clusters_author.parquet：請把 isic2024-bds-clusters-author dataset 加進 Input'\n"
+    "BDS_DIR = os.path.dirname(sorted(_hits)[0])\n"
+    "print('BDS_DIR =', BDS_DIR)\n")
+CLUSTERS_META_OLD = '''_cl = pd.read_parquet(f'{BDS_DIR}/train_img_clusters_author.parquet').set_index('isic_id')
+BDS_META = pd.DataFrame({
+    'target': df_train['target'].to_numpy(),
+    'patient_id': df_train['patient_id'].to_numpy(),
+    # Benign ranking score：兩個影像模型 OOF 預測的平均（OOF -> 沒有 target leakage）
+    'risk': df_train[['predictions_eva', 'predictions_edg']].mean(axis=1).to_numpy(),
+    'cluster_img': _ids.map(_cl['cluster_img']).to_numpy(),
+    'cl_img_k10': _ids.map(_cl['cl_img_k10']).to_numpy(),
+})
+
+CFG = eval(SAMPLING_EXPR)
+if CFG is not None and CFG.cluster_col:
+    assert BDS_META[CFG.cluster_col].notna().all(), 'train 有影像沒有 cluster 標籤'
+'''
+CLUSTERS_META_NEW = '''BDS_META = pd.DataFrame({
+    'target': df_train['target'].to_numpy(),
+    'patient_id': df_train['patient_id'].to_numpy(),
+    # Benign ranking score：兩個影像模型 OOF 預測的平均（OOF -> 沒有 target leakage）
+    'risk': df_train[['predictions_eva', 'predictions_edg']].mean(axis=1).to_numpy(),
+})
+
+CFG = eval(SAMPLING_EXPR)
+# 影像 cluster 標籤只有用到 cluster 的設定（A / C 系列）才需要；本設定若 cluster_col=None 就不讀，也不需要該 dataset
+if CFG is not None and CFG.cluster_col:
+    _hits = [p for d in range(1, 5) for p in glob.glob('/kaggle/input/' + '*/' * d + 'train_img_clusters_author.parquet')]
+    assert _hits, '找不到 train_img_clusters_author.parquet：請把 isic2024-bds-clusters-author dataset 加進 Input'
+    BDS_DIR = os.path.dirname(sorted(_hits)[0])
+    print('BDS_DIR =', BDS_DIR)
+    _cl = pd.read_parquet(f'{BDS_DIR}/train_img_clusters_author.parquet').set_index('isic_id')
+    BDS_META['cluster_img'] = _ids.map(_cl['cluster_img']).to_numpy()
+    BDS_META['cl_img_k10'] = _ids.map(_cl['cl_img_k10']).to_numpy()
+    assert BDS_META[CFG.cluster_col].notna().all(), 'train 有影像沒有 cluster 標籤'
+'''
+MD_CLUSTERS_OLD = "額外 Input：dataset `isic2024-bds-clusters-author`（`train_img_clusters_author.parquet`：作者 EVA02 latent 的影像 cluster 標籤）。\n"
+MD_CLUSTERS_NEW = ("**不需要額外 Input**：本設定不用影像 cluster，Input 與 `wb360-aligned-submission-fastall.ipynb` 相同"
+                   "（只有 `CFG.cluster_col` 有值時才會讀 `isic2024-bds-clusters-author`）。\n")
 
 FIXES = {
     'S': dict(
@@ -149,6 +197,13 @@ def main():
     orig = (wb.CELL_BDS, wb.MD_BDS, wb.HERE)
     try:
         assert wb.CELL_BDS.count(DISPATCH_OLD) == 1 and wb.CELL_BDS.count(META_ANCHOR) == 1
+        if OPTIONAL_CLUSTERS:
+            assert wb.CELL_BDS.count(CLUSTERS_FIND_OLD) == 1 and wb.CELL_BDS.count(CLUSTERS_META_OLD) == 1
+            assert wb.MD_BDS.count(MD_CLUSTERS_OLD) == 1
+            assert all('cluster_col' not in a['cfg'] for a in FIXES.values()), '有設定用到 cluster，不能拿掉 dataset 說明'
+            wb.CELL_BDS = (wb.CELL_BDS.replace(CLUSTERS_FIND_OLD, '')
+                           .replace(CLUSTERS_META_OLD, CLUSTERS_META_NEW))
+            wb.MD_BDS = wb.MD_BDS.replace(MD_CLUSTERS_OLD, MD_CLUSTERS_NEW)
         wb.CELL_BDS = (wb.CELL_BDS.replace(DISPATCH_OLD, DISPATCH_NEW)
                        .replace("\n\n# sampler 需要的欄位", SOFT_CODE + "\n# sampler 需要的欄位", 1))
         assert 'class SoftConfig' in wb.CELL_BDS
